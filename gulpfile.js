@@ -155,19 +155,28 @@ gulp.task('combine-samplelist', function() {
 });
     
 gulp.task('generate-routes', function(done) {
-    var jsonFiles = glob.sync('./src/**/sample.json');
-    var imports = '',
+    // Dynamically skip all src/ai-*/sample.json files except those that are standalone components
+    var jsonFiles = glob.sync('./src/**/sample.json').filter(function(f) {
+        var normalized = f.replace(/\\/g, '/');
+        // Exclude any src/ai-<anything>/ EXCEPT: ai-powered (unified), ai-assistview, ai-smart-paste, ai-smart-textarea
+        return !/\/src\/ai-(?!powered\/|assistview\/|smart-paste\/|smart-textarea\/)[\w-]+\/sample\.json$/.test(normalized);
+    });
+    var imports = '', 
     routs = ["{path: '/', redirect: '/tailwind3/grid/grid-overview'}"];
     jsonFiles.forEach(file => {
         var curJson = require(__dirname + '/' + file);
         curJson.samples.forEach(curSample => {
-            var path = curJson.directory + '/' + curSample.url;
+            // Use sample's own 'dir' if present (for unified entries like ai-powered), else use parent directory
+            var sampleDir = curSample.dir || curJson.directory;
+            var path = sampleDir + '/' + curSample.url;
             var aData = {}
-            imports = imports + 'import ' + curJson.name.split(' ').join('') + curSample.url.split('-').join('') + ' from \'./' + path + '.vue\'; \n';
+            // Strip spaces AND hyphens from component name to produce a valid JS identifier
+            var compVarName = curJson.name.replace(/[\s\-]/g, '') + curSample.url.split('-').join('');
+            imports = imports + 'import ' + compVarName + ' from \'./' + path + '.vue\'; \n';
             aData["eCompName"] = curJson.name;
             aData["eSampleName"] = curSample.name;
             aData["eCategoryName"] = curSample.category;
-            routs.push('{ path: \'/:theme/' + path + '.html\', component: ' + curJson.name.split(' ').join('') + curSample.url.split('-').join('') + ', meta: ' + JSON.stringify(aData) + ' }\n');
+            routs.push('{ path: \'/:theme/' + path + '.html\', component: ' + compVarName + ', meta: ' + JSON.stringify(aData) + ' }\n');
         });
     });
     fs.writeFileSync("./src/router.config.ts", imports + 'export default [' + routs + '];');
