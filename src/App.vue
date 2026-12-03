@@ -2599,7 +2599,7 @@ const updatesourceTab = (): void => {
                 data: '',
                 content: sourceFiles[i].displayName
             });
-            updateStackBlitz();
+            // updateStackBlitz();
         }
     }
     Promise.all(sourcePromise).then((results: Object[]): void => {
@@ -2611,6 +2611,10 @@ const updatesourceTab = (): void => {
             sObj[index].data = sampleContent;
         })
         sourceTabItems = sObj;
+    
+    }).catch((error: unknown) => {
+        const sourcePaths = sourceFiles.map((sourceFile: { path: string }) => sourceFile.path).join(', ');
+        console.error('Failed to load sample source files for ' + curDir + ': ' + sourcePaths, error);
     })
 
     ajaxvue.send().then((value: Object): void => {
