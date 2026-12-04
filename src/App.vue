@@ -2612,11 +2612,8 @@ const updatesourceTab = (): void => {
         })
         sourceTabItems = sObj;
     
-    }).catch((error: unknown) => {
-        const sourcePaths = sourceFiles.map((sourceFile: { path: string }) => sourceFile.path).join(', ');
-        console.error('Failed to load sample source files for ' + curDir + ': ' + sourcePaths, error);
     })
-
+    
     ajaxvue.send().then((value: Object): void => {
         let controlSec: Element = <HTMLElement>document.getElementById('control-content');
         let comp: Element = <HTMLElement>controlSec.querySelector('.property-panel-section');
