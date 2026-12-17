@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div>
-      <ejs-chart ref="chart" :theme='theme' style='display:block' align='center' id='chartcontainer' :title='title'
+      <ejs-chart ref="chart" :theme='theme' :load='load' style='display:block' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :tooltip='tooltip' :legendSettings='legendSettings'
         :chartArea='chartArea' :width='width' :titleStyle='titleStyle' :subTitle='subTitle'>
         <e-series-collection>
@@ -209,6 +209,7 @@ export default {
     });
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
   }
 };
 </script>

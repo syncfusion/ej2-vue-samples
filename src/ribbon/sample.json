@@ -2,6 +2,7 @@
     "name": "Ribbon",
     "directory": "ribbon",
     "category": "Navigation",
+    "type": "update",
     "ftName": "ribbon",
     "samples": [
         {
@@ -17,6 +18,14 @@
             "category": "Ribbon",
             "api":{ "Ribbon":["tabs", "fileMenu", "activeLayout"] },
             "description": "This sample demonstrates the simplified mode functionality of the Syncfusion<sup>®</sup> Vue Ribbon component."
+        },
+        {
+            "url": "overflow-priority",
+            "name": "Overflow Priority",
+            "category": "Ribbon",
+            "type": "new",
+            "api":{ "Ribbon":["tabs", "activeLayout"], "RibbonItem": ["overflowPriority"] },
+            "description": "This sample demonstrates the overflow priority functionality in simplified mode of the Syncfusion<sup>®</sup> Vue Ribbon component."
         },
         {
             "url": "backstage",

@@ -613,6 +613,7 @@ export default {
 
   #ribbon-resize #header_footer .e-ribbon-group-overflow-ddb {
       min-width: 10ch;
+      height: 85px;
   }
 
   @font-face {
@@ -695,10 +696,10 @@ export default {
   }
 
   .bootstrap5\.3.e-bigger #ribbonPlaceHolder .e-toast-content:last-child {
-    padding: 0px;
+      padding: 0px;
   }
 
   .bootstrap5\.3.e-bigger #ribbonPlaceHolder .e-toast-content:first-child {
-    padding: 10px;
+      padding: 10px;
   }
 </style>

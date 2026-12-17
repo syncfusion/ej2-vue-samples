@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
         <div align='center'>
-            <ejs-accumulationchart style='display:block' :theme='theme' id='pie-border-container' :chartArea='chartArea'
+            <ejs-accumulationchart style='display:block' :theme='theme' :load='load' id='pie-border-container' :chartArea='chartArea'
                 :pointRender='pointRender' :tooltip='tooltip' :subTitle='subtitle'
                 :enableBorderOnMouseMove='false' :enableAnimation='enableAnimation' :width='width' :title='title' :legendSettings='legend'>
                 <e-accumulation-series-collection>
@@ -89,6 +89,9 @@ export default {
         accumulationchart: [PieSeries, AccumulationTooltip, AccumulationDataLabel, AccumulationAnnotation]
     },
     methods: {
+        load: function (args) {
+            loadChartTheme(args);
+        },
         pointRender: function (args) {
            roundedCornnerPointRender(args);
         }

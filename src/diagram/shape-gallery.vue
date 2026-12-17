@@ -10,6 +10,8 @@
         :nodes="nodes"
         :getNodeDefaults="getNodeDefaults"
         :snapSettings="snapSettings"
+        @created="created"
+        @load="load"
       ></ejs-diagram>
     </div>
     <div id="action-description">
@@ -173,9 +175,19 @@ export default {
     diagram: [BpmnDiagrams],
   },
   mounted: function () {
-    let diagram = this.$refs.diagramObject.ej2Instances;
-    diagram.fitToPage();
+    this.diagram = this.$refs.diagramObject.ej2Instances;
   },
+  methods: {
+    created() {
+      this.diagramCreated = true;
+      setTimeout(() => this.diagram.fitToPage(), 10);
+    },
+    load() {
+      if (this.diagramCreated) {
+        this.diagram.fitToPage();
+      }
+    }
+  }
 };
 
 function getNodes() {

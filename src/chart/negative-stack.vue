@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width' :tooltip='tooltip' :tooltipRender='tooltipRender' :axisLabelRender='axisLabelRender' :legendSettings='legendSettings'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='StackingBar' xName='age' yName='femalePercentValue' name='Female' :marker='femaleMarker' columnWidth=0.5 legendShape='Rectangle' :cornerRadius='cornerRadius'> </e-series>
@@ -150,6 +150,7 @@ export default {
     chart: [StackingBarSeries, Legend, Category, Tooltip, DataLabel, Highlight]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
 
         tooltipRender: function (args) {
             let ageGroup = args.point.x;

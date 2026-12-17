@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="col-lg-8 control-section sb-property-border">
-      <ejs-chart ref="chart" :theme='theme' style='display:block;' id='chartcontainer' :primaryXAxis='primaryXAxis'
+      <ejs-chart ref="chart" :theme='theme' :load='load' style='display:block;' id='chartcontainer' :primaryXAxis='primaryXAxis'
         :primaryYAxis='primaryYAxis' :title='title' :tooltip='tooltip' :legendSettings='legendSettings'>
         <e-series-collection>
           <e-series :dataSource='data' :isClosed='isClosed' :type='seriesType' drawType='Line' xName='Month'
@@ -168,6 +168,7 @@ export default {
     chart: [Tooltip, Legend, PolarSeries, Category, LineSeries, RadarSeries, Highlight]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     isClosedFunc: function (e) {
       let element = e.target;
       this.isClosed = element.checked;

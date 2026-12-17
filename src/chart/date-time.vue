@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-      <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :tooltip='tooltip'
+      <ejs-chart :load='load' style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :tooltip='tooltip'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea' :width='width'>
         <e-series-collection>
           <e-series :dataSource='seriesData' type='Line' xName='Period' yName='MaxTemp' name='Warmest' width=2
@@ -120,6 +120,7 @@ export default {
     chart: [LineSeries, Legend, DateTime, DataLabel, Highlight, Tooltip]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
   },
 
 };

@@ -214,6 +214,7 @@ export default {
     },
     methods: {
         load: function (args) {
+            loadChartTheme(args);
             this.updateClearInterval();
             this.intervalId = setInterval(() => {
                 let container = document.getElementById('data-sorting-container');

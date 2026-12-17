@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="col-md-8 control-section sb-property-border">
-      <ejs-chart ref="chart" :theme='theme' style='display:block' align='center' id='chartcontainer' :title='title'
+      <ejs-chart ref="chart" :theme='theme' :load='load' style='display:block' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea' :tooltip='tooltip' :legendSettings='legendSettings'>
         <e-series-collection>
           <e-series :dataSource='seriesData1' type='Column' xName='x' yName='y' name='All sources' columnSpacing=0.1
@@ -151,6 +151,7 @@ export default {
     });
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     xChange: function (args) {
       let x = document.getElementById("xIndex");
       let primaryXAxis = extend({}, this.primaryXAxis);

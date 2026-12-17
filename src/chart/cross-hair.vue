@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-      <ejs-chart
+      <ejs-chart :load='load'
         style='display:block'
         :theme='theme'
         align='center'
@@ -387,6 +387,7 @@ export default {
     };
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     getBorderColor() {
       const themeIndex = this.themes.indexOf(this.theme.toLowerCase());
       return this.borderColor[themeIndex] || '#000000';

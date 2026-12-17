@@ -50,9 +50,10 @@ export default {
                 uploadUrl: hostUrl + 'api/FileManager/Upload',
                 downloadUrl: hostUrl + 'api/FileManager/Download'
             },
-            toolbarSettings: { items: ['NewFolder', 'SortBy', 'Cut', 'Copy', 'Paste', 'Delete', 'Refresh', 'Download', 'Rename', 'Selection', 'View', 'Details']},
+            toolbarSettings: { items: ['NewFolder', 'SortBy', 'Cut', 'Copy', 'Paste', 'Move', 'Delete', 'Refresh', 'Download', 'Rename', 'Selection', 'View', 'Details']},
             contextMenuSettings: {
-                file: ["Cut", "Copy", "|", "Delete", "Download", "Rename", "|", "Details"],
+                file: ["Cut", "Copy", "Move", "|", "Delete", "Download", "Rename", "|", "Details"],
+                folder: ["Cut", "Copy", "Paste", "Move", "|", "Delete", "Download", "Rename", "|", "Details"],
                 layout: ["SortBy", "View", "Refresh", "|", "Paste",  "|", "NewFolder", "|", "Details", "|", "SelectAll"],
                 visible: true
             },

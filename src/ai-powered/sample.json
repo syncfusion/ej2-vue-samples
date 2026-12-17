@@ -37,7 +37,6 @@
             "url": "chart-assist",
             "name": "Chart Assist",
             "category": "Chart",
-            "type": "new",
             "ignoreOnBuild": true,
             "dir": "ai-chart",
             "sourceFiles": [
@@ -52,7 +51,6 @@
             "url": "data-preprocessing",
             "name": "Data Preprocessing",
             "category": "Chart",
-            "type": "new",
             "dir": "ai-chart",
             "ignoreOnBuild": true,
             "sourceFiles": [
@@ -64,7 +62,6 @@
             "url": "stock-forecasting",
             "name": "Stock Forecasting",
             "category": "Chart",
-            "type": "new",
             "dir": "ai-chart",
             "ignoreOnBuild": true,
             "sourceFiles": [

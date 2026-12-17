@@ -24,6 +24,8 @@
         :enableVirtualMaskRow="true"
         :domVirtualizationSettings="{ rowBuffer: 20 }"
         :pageSettings="{ pageSize: 100 }"
+        :filterSettings="{ type: 'CheckBox' }"
+        :allowFiltering="true"
         :allowSorting="true"
         clipMode="EllipsisWithTooltip"
       >
@@ -171,6 +173,7 @@ import {
   ColumnDirective,
   ColumnsDirective,
   DomVirtualization,
+  Filter,
   Sort
 } from '@syncfusion/ej2-vue-treegrid';
 
@@ -198,6 +201,7 @@ export default {
   provide: {
     treegrid: [
       DomVirtualization,
+      Filter,
       Sort
     ]
   },

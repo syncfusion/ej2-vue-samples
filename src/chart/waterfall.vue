@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
         <div align='center'>
-            <ejs-chart style='display:block' align='center' :theme='theme' id='waterfallContainer' :title='title'
+            <ejs-chart style='display:block' align='center' :theme='theme' :load='load' id='waterfallContainer' :title='title'
                 :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea' :width='width'
                 :tooltip='tooltip' :legendSettings='legendSettings' :animation='animation' :textRender="textRender">
                 <e-series-collection>
@@ -137,6 +137,7 @@ let theme = loadChartTheme();
         chart: [WaterfallSeries, Category, Legend, Tooltip, DateTime, Zoom, Logarithmic, Crosshair, DataLabel]
     },
     methods: {
+        load: function (args) { loadChartTheme(args); },
     },
   
   };

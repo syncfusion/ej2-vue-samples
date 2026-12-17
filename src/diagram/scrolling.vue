@@ -10,11 +10,33 @@
         </div>
   
         <div class="sb-mobile-diagram" >
-            <ejs-diagram style='display:block' id="diagram" ref="diagramObject" :width='width' :height='height' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :rulerSettings='rulerSettings' :scrollSettings='scrollSettings' :pageSettings="pageSettings" :created='created' :dragEnter='dragEnter'></ejs-diagram>
+            <ejs-diagram style='display:block' id="diagram" ref="diagramObject" :width='width' :height='height' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :rulerSettings='rulerSettings' :scrollSettings='scrollSettings' :pageSettings="pageSettings" :nodes='flowNodes' :connectors='flowConnectors' :created='created' :dragEnter='dragEnter'></ejs-diagram>
         </div>
         <div id="properties" class="property-section" >
               <div class="property-panel-header">
                   Properties
+              </div>
+             <div class="row db-prop-row" style="padding-top: 10px;">
+                  <div class="col-xs-7 db-col-left">
+                      <div style="margin-top: 5px;">
+                          <span>Restrict Negative Axis Drag</span>
+                      </div>
+                  </div>
+                  <div class="col-xs-5 db-col-right">
+                      <div class="db-text-input">
+                          <ejs-checkbox id="restrictNegativeAxis" :checked="false" :change="restrictNegativeAxisFn"></ejs-checkbox>
+                      </div>
+                  </div>
+              </div>
+               <div style="padding-top: 20px;">
+                  <div class="row db-prop-row">
+                      <div class="col-xs-5 db-col-right db-diagram-scroll-text">
+                              <span class="db-spacing-text">Ruler Unit</span>
+                          </div>
+                          <div class="col-xs-7 db-col-left" style="padding-top: 10px;">
+                                  <ejs-dropdownlist id="rulerUnit" :dataSource="rulerUnitDatasource" :value="rulerUnitWaterMark" :change="rulerUnitChange"> </ejs-dropdownlist>
+                          </div>
+                      </div>
               </div>
               <div class="row db-prop-row">        
                   <div class="col-xs-5 db-col-right db-diagram-scroll-text">
@@ -128,7 +150,7 @@
     </div>
     <div id="action-description">
       <p>
-        This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area.
+        This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area. The Restrict Negative Axis Drag option prevents panning into negative coordinates, and the Ruler Unit option changes the ruler measurement unit.
       </p>
     </div>
     <div id="description">
@@ -136,6 +158,10 @@
   
       <p>The scrollSettings <code>scrollLimit</code> property allows you to define the scrollable region of a Diagram. You may scroll inside the designated region if the scrollLimit is set to <code>limited</code>. When the scrollLimit is set to <code>Diagram</code>, you can scroll within the Diagram content. When the scrollLimit is set to <code>Infinity</code>, it allows infinite scrolling.</p>
   
+      <p>The scrollSettings <code>restrictNegativeAxis</code> property prevents the diagram from being dragged into negative axis coordinates. Enable the <b>Restrict Negative Axis Drag</b> checkbox to toggle it at runtime.</p>
+
+      <p>The rulerSettings <code>measurementUnit</code> property defines the unit used by the rulers. Use the <b>Ruler Unit</b> dropdown to switch between <code>Pixel</code>, <code>Point</code>, <code>Inch</code>, <code>Centimeter</code>, and <code>Millimeter</code>.</p>
+
       <p>The scrollSettings <code>autoScrollBorder</code> property is used to specify the distance from the edge of a control at which auto-scrolling should occur.</p>
     </div>
   </div>
@@ -354,6 +380,24 @@ let flowshapes = [
   { id: "Delay", shape: { type: "Flow", shape: "Delay" } }
 ];
 
+//Default order processing flowchart
+let flowNodes = [
+  { id: 'start', offsetX: 300, offsetY: 60, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Received' }] },
+  { id: 'inventory', offsetX: 300, offsetY: 160, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Check Inventory' }] },
+  { id: 'decision', offsetX: 300, offsetY: 270, width: 130, height: 70, shape: { type: 'Flow', shape: 'Decision' }, annotations: [{ content: 'Item Available?' }] },
+  { id: 'pack', offsetX: 180, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Pack Order' }] },
+  { id: 'backorder', offsetX: 420, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Backorder Item' }] },
+  { id: 'end', offsetX: 300, offsetY: 500, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Fulfilled' }] },
+];
+let flowConnectors = [
+  { id: 'c1', sourceID: 'start', targetID: 'inventory', type: 'Orthogonal' },
+  { id: 'c2', sourceID: 'inventory', targetID: 'decision', type: 'Orthogonal' },
+  { id: 'c3', sourceID: 'decision', targetID: 'pack', type: 'Orthogonal', annotations: [{ content: 'Yes' }] },
+  { id: 'c4', sourceID: 'decision', targetID: 'backorder', type: 'Orthogonal', annotations: [{ content: 'No' }] },
+  { id: 'c5', sourceID: 'pack', targetID: 'end', type: 'Orthogonal' },
+  { id: 'c6', sourceID: 'backorder', targetID: 'end', type: 'Orthogonal' },
+];
+
 //Initializes basicShapes symbols for the symbol palette
 let basicShapes = [
    {
@@ -441,6 +485,7 @@ export default {
       created: (args) => {
         var scrollElement = this.$refs.scrollableArea;
         scrollElement.className = "disabledbutton";
+        this.$refs.diagramObject.ej2Instances.fitToPage({ region: 'Content' });
       },
       //Sets the default values of a node
       getNodeDefaults: (node) => {
@@ -464,7 +509,8 @@ export default {
       //Sets the default values of a connector
       getConnectorDefaults:getConnectorDefaults,
     rulerSettings : {
-        showRulers : true
+        showRulers : true,
+        measurementUnit: 'Pixel'
       },
       scrollSettings : {
         scrollLimit : 'Infinity',
@@ -474,6 +520,20 @@ export default {
       },
       pageSettings: { width: 1500, height: 1500 },
       waterMark : "Infinity",
+      flowNodes: flowNodes,
+      flowConnectors: flowConnectors,
+      rulerUnitWaterMark : "Pixel",
+      rulerUnitDatasource : [
+        { text: 'Pixel', value: 'Pixel' }, { text: 'Point', value: 'Point' },
+        { text: 'Inch', value: 'Inch' }, { text: 'Centimeter', value: 'Centimeter' },
+        { text: 'Millimeter', value: 'Millimeter' }
+      ],
+      restrictNegativeAxisFn : (args) => {
+        diagramInstance.scrollSettings.restrictNegativeAxis = args.checked;
+      },
+      rulerUnitChange : (args) => {
+        diagramInstance.rulerSettings.measurementUnit = args.value;
+      },
       scrollLimitDatasource : [{ text: 'Infinity', value: 'Infinity' }, { text: 'Diagram', value: 'Diagram' },
        { text: 'Limited', value: 'Limited' }
       ],

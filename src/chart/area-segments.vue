@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart :load='load' style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :tooltip='tooltip' :chartArea='chartArea' :width='width' :legendSettings='legend' :annotations='annotations'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='MultiColoredArea' xName='XValue' segmentAxis='X' yName='YValue' name='US' width=2 :segments='segments'>
@@ -184,6 +184,7 @@ export default {
     chart: [DateTime, Tooltip, ChartAnnotation, MultiColoredAreaSeries]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
    },
 
  

@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' align='center' :theme='theme' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart style='display:block' align='center' :theme='theme' :load='load' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width' :tooltip='tooltip' :legendSettings='legend' :legendClick='legendClick' :tooltipRender='tooltipRender'>
             <e-series-collection>
                 <e-series :dataSource='seriesData1' type='StackingColumn100' xName='x' yName='y' name='India' columnWidth=0.4 :border='border' legendShape='Rectangle'> </e-series>
@@ -172,6 +172,7 @@ export default {
   },
 
   methods: {
+        load: function (args) { loadChartTheme(args); },
         legendClick: function (args) {
             if (args.series.index === 0) {
                 if (args.chart.series[3].visible) {

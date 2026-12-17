@@ -2,7 +2,7 @@
     <div>
         <div class="col-lg-8 control-section">
             <div id="historyControlSection" class="content-wrapper" style="width: 100%">
-                <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :historyChange="historyChange" :nodes='nodes' :connectors='connectors' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings'></ejs-diagram>
+                <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :historyChange="historyChange" :nodes='nodes' :connectors='connectors' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' @created='created' @load='load'></ejs-diagram>
             </div>
         </div>
         <div id="historyPropertySection" class="col-lg-4 property-section" style="padding-right: 0px">
@@ -230,7 +230,6 @@ export default {
     },
     mounted: function() {
         diagram = this.$refs.diagramObj.ej2Instances;
-        diagram.fitToPage();
         undoList = this.$refs.undoList.ej2Instances;
         redoList = this.$refs.redoList.ej2Instances;
         undoButton = this.$refs.undo.ej2Instances;
@@ -255,6 +254,17 @@ export default {
         clear.element.onclick = () => {
             diagram.clearHistory();
             updateHistoryLists();
+        }
+    },
+    methods: {
+        created() {
+            this.diagramCreated = true;
+            setTimeout(() => diagram.fitToPage(), 10);
+        },
+        load() {
+            if (this.diagramCreated) {
+                diagram.fitToPage();
+            }
         }
     }
 }

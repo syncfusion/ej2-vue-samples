@@ -11,9 +11,7 @@
         :promptChanged="toggleButtons"
         :speechToTextSettings="speechToTextSettings"
         :attachmentSettings="attachmentSettings"
-        :footerToolbarSettings="footerToolbarSettings"
-        bannerTemplate="bannerTemplate"
-      >
+        bannerTemplate="bannerTemplate" :showConversationHistory="true">
         <template v-slot:bannerTemplate>
           <div class="banner-content">
             <div class="gemini-header">
@@ -49,7 +47,6 @@
       <li>Custom banner template displaying branded assistant visuals and contextual messaging.</li>
       <li>Simulated AI response handling using the <code>promptRequest</code> callback.</li>
       <li>File attachment support with configurable save and remove endpoints.</li>
-      <li>Footer toolbar customization with attachment actions and a model selector.</li>
       <li>Speech-to-text input for hands-free interaction.</li>
       <li>Dropdown-based AI model switching (Fast, Thinking, Pro).</li>
     </ul>
@@ -84,14 +81,6 @@ export default {
       attachmentSettings: {
         saveUrl: 'https://services.syncfusion.com/vue/production/api/FileUploader/Save',
         removeUrl: 'https://services.syncfusion.com/vue/production/api/FileUploader/Remove'
-      },
-      footerToolbarSettings: {
-        toolbarPosition: 'Bottom',
-        items: [
-          { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left' },
-          { align: 'Right', template: '<button id="geminiModelDropdown">Fast</button>' },
-          { iconCss: 'e-icons e-assist-speech-to-text', align: 'Right' }
-        ]
       }
     };
   },
@@ -234,14 +223,6 @@ export default {
 
   .gemini-aiassist #gemini_aiassistview {
     border: none;
-  }
-
-  .gemini-aiassist .banner-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    height: 150px;
-    padding-bottom: 0;
   }
 
   .gemini-aiassist .gemini-header {

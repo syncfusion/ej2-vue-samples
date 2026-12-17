@@ -28,6 +28,11 @@
         <code> dataSourceSettings->allowLabelFilter</code> and <code> dataSourceSettings->allowValueFilter</code> to true.
     </p>
     <p>
+        Fields can also be grouped into nested folders in the field list by setting a <code>/</code> delimited path
+        to the <code>groupName</code> property in <code>dataSourceSettings->fieldMapping</code>, for example
+        <code>Sales Metrics/Orders</code>.
+    </p>
+    <p>
         <strong>NOTE:</strong> To enable calculated field, inject
         <code> CalculatedField</code>
     </p><br />
@@ -86,7 +91,15 @@ export default {
         filters: [
           { name: "Product_Categories", caption: "Product Categories" }
         ],
-        enableSorting: true
+        enableSorting: true,
+        fieldMapping: [
+          { name: "Country", groupName: "Geography/Location" },
+          { name: "Products", groupName: "Product Details/Catalog" },
+          { name: "Product_Categories", groupName: "Product Details/Catalog" },
+          { name: "In_Stock", groupName: "Sales Metrics/Inventory" },
+          { name: "Sold", groupName: "Sales Metrics/Orders" },
+          { name: "Amount", groupName: "Sales Metrics/Orders" }
+        ]
       },
       gridSettings: { columnWidth: 140 },
       enableFieldSearching: true,

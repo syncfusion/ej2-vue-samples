@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="col-md-8 control-section sb-property-border">
-      <ejs-chart ref="chart" style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
+      <ejs-chart ref="chart" style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :tooltip='tooltip' :legendSettings='legendSettings'>
         <e-series-collection>
           <e-series :dataSource='seriesData' :type='seriesType' xName='Country' yName='Population' name='Population' width=2
@@ -155,6 +155,7 @@ export default {
     });
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     polarType: function (args) {
       this.seriesType = SelectSeriesType.value;
     }

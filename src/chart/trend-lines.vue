@@ -1,6 +1,6 @@
 <template>
     <div class="control-section">
-        <ejs-chart ref='chart' align='center' id='trendline' :theme='theme' :primaryXAxis='primaryXAxis'
+        <ejs-chart ref='chart' align='center' id='trendline' :theme='theme' :load='load' :primaryXAxis='primaryXAxis'
             :primaryYAxis='primaryYAxis' :chartArea='chartArea' :title='title' :legendSettings='legendSettings'
             :tooltip='tooltip' :width='width'>
             <e-series-collection>
@@ -157,6 +157,7 @@ export default {
     },
 
     methods: {
+        load: function (args) { loadChartTheme(args); },
     },
 
 

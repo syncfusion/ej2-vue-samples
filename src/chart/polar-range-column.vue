@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="col-md-8 control-section sb-property-border">
-      <ejs-chart ref="chart" :theme="theme" style="display:block" align="center" id="chartcontainer" :title="title"
+      <ejs-chart ref="chart" :theme="theme" :load="load" style="display:block" align="center" id="chartcontainer" :title="title"
         :primaryXAxis="primaryXAxis" :legendSettings="legendSettings" :primaryYAxis="primaryYAxis" :tooltip='tooltip'>
         <e-series-collection>
           <e-series :dataSource="seriesData" :type="seriesType" xName="Month" name="Germany" drawType="RangeColumn" tooltipMappingName="MinTemp"
@@ -147,6 +147,7 @@ export default {
     });
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     polarType: function (args) {
       this.seriesType = SelectSeriesType.value;
     }

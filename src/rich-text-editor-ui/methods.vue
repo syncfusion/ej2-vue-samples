@@ -6,6 +6,7 @@
                     <div class="default-section">
                         <ejs-richtexteditor-ui
                             ref="editor"
+                            :extensions="extensions"
                             placeholder="Type or paste content here to try the API methods..."
                             :toolbarSettings="toolbarSettings">
                         </ejs-richtexteditor-ui>
@@ -33,6 +34,15 @@
                         <button
                             class="e-btn e-primary method-btn"
                             @click="getHtml">
+                            Invoke
+                        </button>
+                    </div>
+
+                    <div class="method-item">
+                        <span class="method-name">getMarkdown</span>
+                        <button
+                            class="e-btn e-primary method-btn"
+                            @click="getMarkdown">
                             Invoke
                         </button>
                     </div>
@@ -99,6 +109,10 @@
                 an HTML string.
             </li>
             <li>
+                <code>getMarkdown()</code> &mdash; returns the editor content as
+                a Markdown string. Requires the <code>markdownExtension</code>.
+            </li>
+            <li>
                 <code>getText()</code> &mdash; returns the editor content as
                 plain text.
             </li>
@@ -125,7 +139,16 @@
 
 <script>
 import {
-    RichTextEditorUIComponent
+    RichTextEditorUIComponent,
+    basicExtension,
+    backgroundColorExtension,
+    fontColorExtension,
+    tableExtension,
+    checklistExtension,
+    imageExtension,
+    videoExtension,
+    audioExtension,
+    markdownExtension
 } from '@syncfusion/ej2-vue-richtexteditor-ui';
 
 export default {
@@ -137,10 +160,27 @@ export default {
 
     data() {
         return {
+            extensions: [
+                basicExtension,
+                backgroundColorExtension,
+                fontColorExtension,
+                tableExtension,
+                checklistExtension,
+                imageExtension,
+                videoExtension,
+                audioExtension,
+                markdownExtension
+            ],
             methodsOutput: '',
 
             toolbarSettings: {
-                items: ['Bold','Italic','Underline','|','FontColor','BackgroundColor','|','Formats','|','NumberFormatList','BulletFormatList','|','Undo','Redo'
+                items: [
+                    'Bold', 'Italic', 'Underline', '|',
+                    'FontColor', 'BackgroundColor', '|',
+                    'Formats', '|',
+                    'Link', 'Image', 'Video', 'Audio', 'Table', '|',
+                    'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
+                    'Undo', 'Redo'
                 ]
             }
         };
@@ -165,6 +205,11 @@ export default {
         getHtml() {
             const editor = this.getEditor();
             this.log(editor.getHtml());
+        },
+
+        getMarkdown() {
+            const editor = this.getEditor();
+            this.log(editor.getMarkdown());
         },
 
         getText() {

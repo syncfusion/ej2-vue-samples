@@ -148,9 +148,11 @@
                         <div class="mail-editor">
                             <ejs-richtexteditor-ui
                                 ref="editor"
+                                :extensions="extensions"
                                 placeholder="Compose your email..."
                                 :toolbarSettings="toolbarSettings"
-                                :slashCommandSettings="slashCommandSettings">
+                                :slashCommandSettings="slashCommandSettings"
+                                :dialogSettings="dialogSettings">
                             </ejs-richtexteditor-ui>
                         </div>
 
@@ -168,13 +170,52 @@
             :timeOut="2500"
             :showCloseButton="true">
         </ejs-toast>
+
+        <div id="action-description">
+            <p>
+                This sample showcases an email composer built with the Rich Text Editor UI
+                component. Users can select recipients using the MultiSelect component, enter
+                a subject, compose rich email content, insert links, images and tables, use
+                Slash Commands for quick content creation, and send or discard the email.
+            </p>
+        </div>
+
+        <div id="description">
+            <p>
+                The Rich Text Editor UI is combined with the MultiSelect and Toast components
+                to provide a complete email authoring experience.
+            </p>
+
+            <ul>
+                <li>
+                    <code>Recipients</code> - Select one or more recipients using the MultiSelect component in the To and Cc fields.
+                </li>
+                <li>
+                    <code>Subject</code> - Specify the subject of the email message.
+                </li>
+                <li>
+                    <code>Slash Command</code> - Type <code>/</code> within the editor to quickly access content insertion and formatting commands.
+                </li>
+                <li>
+                    <code>Send Mail</code> - Collect recipient information, subject, and editor content, display a success toast, and clear the composer.
+                </li>
+                <li>
+                    <code>Discard</code> - Clear the recipients, subject, and editor content without sending the email.
+                </li>
+                <li>
+                    <code>dialogSettings.target</code> - Set to <code>'body'</code> to host the built-in dialogs on
+                    <code>document.body</code> instead of inside the editor container, so that the insert image and table
+                    dialogs are not clipped by the composer layout.
+                </li>
+            </ul>
+        </div>
     </div>
 </template>
 
 <script>
 import {
     RichTextEditorUIComponent,
-    SlashCommand
+    basicExtension, slashCommandExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, calloutExtension, checklistExtension, collapsibleExtension
 } from '@syncfusion/ej2-vue-richtexteditor-ui';
 
 import { MultiSelectComponent } from '@syncfusion/ej2-vue-dropdowns';
@@ -190,6 +231,7 @@ export default {
 
     data() {
         return {
+            extensions: [basicExtension, slashCommandExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, calloutExtension, checklistExtension, collapsibleExtension],
             subject: '',
 
             fields: {
@@ -197,12 +239,21 @@ export default {
                 value: 'EmailId'
             },
 
-            slashCommandSettings: {
-                enable: true
+
+            dialogSettings: {
+                target: 'body'
             },
 
             toolbarSettings: {
-                items: ['Undo','Redo','|','Bold','Italic','Underline','Strikethrough','|','FontColor','BackgroundColor','|','Formats','Alignment','|','FontName','FontSize','|','NumberFormatList','BulletFormatList','|','Table','Image','Link','|','Subscript','Superscript'
+                items: [
+                    'Undo', 'Redo', '|',
+                    'Bold', 'Italic', 'Underline', 'Strikethrough', '|',
+                    'FontColor', 'BackgroundColor', '|',
+                    'Formats', 'Alignment', '|',
+                    'FontName', 'FontSize', '|',
+                    'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
+                    'Table', 'Image', 'Link', '|',
+                    'Subscript', 'Superscript'
                 ]
             },
 
@@ -223,10 +274,6 @@ export default {
                 { Name: 'William', Eimg: '10', EmailId: 'william@gmail.com' }
             ]
         };
-    },
-
-    provide: {
-        'richtexteditor-ui': [SlashCommand]
     },
 
     methods: {

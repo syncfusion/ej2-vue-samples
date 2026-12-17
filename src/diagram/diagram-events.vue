@@ -5,7 +5,7 @@
        <div id="palette-icon" ref="paletteIcon" role="button" class="e-ddb-icons1 e-toggle-palette"></div>
      </div>
     <div class="col-lg-8 control-section">
-      <div id="diagramEventsControlSection" class="content-wrapper diagramEvents-ControlSection" style="width:100%;background: white">
+      <div id="diagramEventsControlSection" class="content-wrapper diagramEvents-ControlSection" style="width:100%;">
         <div id="palette-space" class="sb-mobile-palette" ref="paletteSpace">
           <ejs-symbolpalette id="symbolpalette" :expandMode='expandMode' :palettes='palettes' :width='palettewidth' :height='paletteheight'  :getSymbolInfo='getSymbolInfo' :symbolMargin='symbolMargin' :symbolHeight='symbolHeight' :symbolWidth='symbolWidth' :getNodeDefaults='palettegetNodeDefaults' :getConnectorDefaults='getConnectorDefaults'></ejs-symbolpalette>
         </div>

@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width' :tooltip='tooltip' :legendSettings='legend'>
             <e-series-collection>
                 <e-series :dataSource='series1' type='Scatter' xName='Breadth' yName='Circumference' name='18-20 Years' width=2 :marker='marker'> </e-series>
@@ -109,6 +109,9 @@ export default {
     chart: [ScatterSeries, Legend, Tooltip, Highlight ]
   },
   methods: {
+    load: function (args) {
+      loadChartTheme(args);
+    },
    
  },
  

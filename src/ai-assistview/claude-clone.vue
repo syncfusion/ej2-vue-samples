@@ -6,13 +6,10 @@
         ref="claudeAIAssistViewRef"
         :showHeader="false"
         :promptPlaceholder="promptPlaceholder"
-        :enableStreaming="true"
         :enableAttachments="true"
         :promptRequest="onPromptRequest"
         :attachmentSettings="attachmentSettings"
-        :footerToolbarSettings="footerToolbarSettings"
-        bannerTemplate="bannerTemplate"
-      >
+        bannerTemplate="bannerTemplate" :showConversationHistory="true">
         <template v-slot:bannerTemplate>
           <div class="banner-content">
             <div class="claude-header">
@@ -51,7 +48,6 @@
       <li>Custom banner template displaying branded assistant visuals and contextual messaging.</li>
       <li>Simulated AI response handling using the <code>promptRequest</code> callback.</li>
       <li>File attachment support with configurable save and remove endpoints.</li>
-      <li>Footer toolbar customization with attachment actions and a model selector.</li>
       <li>Dropdown-based AI model switching (Opus, Sonnet, Haiku, Extended thinking).</li>
     </ul>
   </div>
@@ -86,13 +82,6 @@ export default {
       attachmentSettings: {
         saveUrl: 'https://services.syncfusion.com/vue/production/api/FileUploader/Save',
         removeUrl: 'https://services.syncfusion.com/vue/production/api/FileUploader/Remove'
-      },
-      footerToolbarSettings: {
-        toolbarPosition: 'Bottom',
-        items: [
-          { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left' },
-          { align: 'Right', template: '<button id="claudeModelDropdown">Opus 4.6</button>' }
-        ]
       }
     };
   },

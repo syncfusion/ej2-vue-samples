@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
         <div align='center'>
-            <ejs-chart style='display:block' align='center' :theme='theme' id='HorizontalWaterfallContainer' :title='title'
+            <ejs-chart style='display:block' align='center' :theme='theme' :load='load' id='HorizontalWaterfallContainer' :title='title'
                 :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea' :width='width'
                 :tooltip='tooltip' :legendSettings='legendSettings' :animation='animation'
                 isTransposed=true :legendRender='legendRender'>
@@ -105,6 +105,9 @@
         chart: [WaterfallSeries, Category, Legend, Tooltip, DateTime, Zoom, Logarithmic, DataLabel]
     },
     methods: {
+        load: function (args) {
+            loadChartTheme(args);
+        },
         legendRender(args) {
             if (args.text === 'JAN') {
                 args.text = 'Increase';

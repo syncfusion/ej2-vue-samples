@@ -44,8 +44,8 @@
             </td>
             <td style="width: 70%; padding:10px 10px 10px 0px">
                 <div>
-                    <textarea id="hiddencolumns" style="resize: none;height:65px;background-color: #fff; padding: 6px" 
-                    class="form-control" aria-label="Hidden columns"></textarea>
+                    <textarea id="hiddencolumns" style="resize: none;height:65px; padding: 6px" 
+                    class="e-input" aria-label="Hidden columns"></textarea>
                 </div>
             </td>
         </tr>

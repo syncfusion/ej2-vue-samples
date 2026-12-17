@@ -4,6 +4,7 @@
       <ejs-chart
         style="display:block"
         :theme="theme"
+        :load="load"
         ref="chart"
         align="center"
         id="chartcontainerR"
@@ -64,7 +65,6 @@ import { Browser } from "@syncfusion/ej2-base";
 import { ChartComponent, SeriesDirective, SeriesCollectionDirective, BarSeries, Category, DataLabel, Tooltip, Legend } from "@syncfusion/ej2-vue-charts";
 
 import { loadChartTheme, roundedPointRender } from "./theme-color";
-let theme = loadChartTheme();
 
 export default {
   components: {
@@ -73,6 +73,7 @@ export default {
     'e-series': SeriesDirective
   },
   data: function() {
+    let theme = loadChartTheme();
     return {
       theme: theme,
       seriesData: [
@@ -136,6 +137,9 @@ export default {
     chart: [BarSeries, Legend, DataLabel, Category, Tooltip]
   },
   methods: {
+    load: function (args) {
+      loadChartTheme(args);
+    }
   }
 };
 </script>

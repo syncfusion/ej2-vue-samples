@@ -235,12 +235,8 @@ color:white;
     width: calc(100% - 75px);
 }
 
-.sdk-wrapper {
+.fluent2-highcontrast .sdk-wrapper {
     background:none;
-}
-.fluent2-highcontrast .sf-axe-msg.e-message {
-    background-color: #1C1B1F;
-    border: 1px solid #FFFFFF;
 }
 .fluent2-highcontrast .sf-axe-desc{
     font-size: 14px !important;

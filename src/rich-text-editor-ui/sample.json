@@ -3,7 +3,7 @@
     "directory": "rich-text-editor-ui",
     "category": "File Viewers & Editors",
     "ftName": "rich-text-editor-ui",
-    "type": "preview",
+    "type": "update",
     "samples": [
         {
             "url": "basic-editing",
@@ -11,63 +11,313 @@
             "description": "This demo shows how to render the Modern Rich Text Editor component with a minimum configuration setting.",
             "category": "Editor",
             "sourceFiles": [
-                { "displayName": "basic-editing.vue", "path": "src/rich-text-editor-ui/basic-editing.vue" },
-                { "displayName": "basic-editing-content.ts", "path": "src/rich-text-editor-ui/basic-editing-content.ts" }
+                {
+                    "displayName": "basic-editing.vue",
+                    "path": "src/rich-text-editor-ui/basic-editing.vue"
+                },
+                {
+                    "displayName": "basic-editing-content.ts",
+                    "path": "src/rich-text-editor-ui/basic-editing-content.ts"
+                }
             ]
         },
         {
             "url": "full-featured-editing",
             "name": "Full-Featured Editing",
-            "description": "This demo shows how to render the Modern Rich Text Editor component with a minimum configuration setting.",
+            "type": "update",
+            "description": "This demo shows how to render the Modern Rich Text Editor with the standard extension set, including the everyday toolbar, quick toolbar, slash commands, Format Painter and Mention.",
             "category": "Editor",
             "sourceFiles": [
-                { "displayName": "full-featured-editing.vue", "path": "src/rich-text-editor-ui/full-featured-editing.vue" },
-                { "displayName": "full-featured-content.ts", "path": "src/rich-text-editor-ui/full-featured-content.ts" }
+                {
+                    "displayName": "full-featured-editing.vue",
+                    "path": "src/rich-text-editor-ui/full-featured-editing.vue"
+                },
+                {
+                    "displayName": "full-featured-content.ts",
+                    "path": "src/rich-text-editor-ui/full-featured-content.ts"
+                }
             ]
         },
         {
             "url": "inline-editing",
             "name": "Inline Editing",
+            "type": "update",
             "description": "An inline Modern Rich Text Editor sample configured for in-place editing with a compact toolbar.",
             "category": "Editor",
             "sourceFiles": [
-                { "displayName": "inline-editing.vue", "path": "src/rich-text-editor-ui/inline-editing.vue" },
-                { "displayName": "inline-editing-content.ts", "path": "src/rich-text-editor-ui/inline-editing-content.ts" }
+                {
+                    "displayName": "inline-editing.vue",
+                    "path": "src/rich-text-editor-ui/inline-editing.vue"
+                },
+                {
+                    "displayName": "inline-editing-content.ts",
+                    "path": "src/rich-text-editor-ui/inline-editing-content.ts"
+                }
+            ]
+        },
+        {
+            "url": "markdown-editor",
+            "name": "Markdown Editor",
+            "type": "new",
+            "description": "This demo shows how to create and edit Markdown content using the Modern Rich Text Editor with a real-time Markdown source preview and Markdown import and export functionality.",
+            "category": "Editor",
+            "sourceFiles": [
+                {
+                    "displayName": "markdown-editor.vue",
+                    "path": "src/rich-text-editor-ui/markdown-editor.vue"
+                }
+            ]
+        },
+        {
+            "url": "ai-assistant",
+            "name": "AI Assistant",
+            "type": "new",
+            "description": "This demo shows how to add an AI Assistant to the Rich Text Editor UI with AI chat, AI commands, document and selection context, and Insert or Replace of responses, using your own AI backend.",
+            "category": "AI & Productivity",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-assistant.vue",
+                    "path": "src/rich-text-editor-ui/ai-assistant.vue"
+                }
+            ]
+        },
+        {
+            "url": "find-replace",
+            "name": "Find and Replace",
+            "type": "new",
+            "description": "This demo shows how to find and replace text in the Modern Rich Text Editor using search options such as Match Case, Match Whole Word, and Find in Selection.",
+            "category": "Editing & Productivity",
+            "sourceFiles": [
+                {
+                    "displayName": "find-replace.vue",
+                    "path": "src/rich-text-editor-ui/find-replace.vue"
+                }
+            ]
+        },
+        {
+            "url": "slash-commands",
+            "name": "Slash Commands",
+            "type": "update",
+            "description": "This demo shows how to enable the Slash Commands feature in the Modern Rich Text Editor component, which lets users open a command palette by typing \"/\" to quickly insert and format content.",
+            "category": "Editing & Productivity"
+        },
+        {
+            "url": "paste-cleanup",
+            "name": "Paste Cleanup",
+            "type": "new",
+            "description": "This demo explains how to clean up HTML when pasting content from Microsoft Word, Visual Studio Code, or a web page in the Rich Text Editor UI component.",
+            "category": "Editing & Productivity",
+            "sourceFiles": [
+                {
+                    "displayName": "paste-cleanup.vue",
+                    "path": "src/rich-text-editor-ui/paste-cleanup.vue"
+                },
+                {
+                    "displayName": "paste-cleanup-content.json",
+                    "path": "src/rich-text-editor-ui/paste-cleanup-content.json"
+                }
+            ]
+        },
+        {
+            "url": "format-painter",
+            "name": "Format Painter",
+            "type": "new",
+            "description": "This demo shows how to copy the formatting of a selection and apply it to other content with the Format Painter in the Modern Rich Text Editor. Use the include and exclude settings to control which marks, blocks and attributes are copied.",
+            "category": "Editing & Productivity",
+            "sourceFiles": [
+                {
+                    "displayName": "format-painter.vue",
+                    "path": "src/rich-text-editor-ui/format-painter.vue"
+                },
+                {
+                    "displayName": "format-painter-content.ts",
+                    "path": "src/rich-text-editor-ui/format-painter-content.ts"
+                }
+            ]
+        },
+        {
+            "url": "comments",
+            "name": "Comments & Review",
+            "type": "new",
+            "description": "This demo explains how to add collaborative comments to selected content in the  Rich Text Editor UI component.",
+            "category": "Collaboration & Review",
+            "sourceFiles": [
+                {
+                    "displayName": "comments.vue",
+                    "path": "src/rich-text-editor-ui/comments.vue"
+                }
+            ]
+        },
+        {
+            "url": "mention",
+            "name": "Mention",
+            "type": "new",
+            "description": "This demo shows how to mention users in the Modern Rich Text Editor. Type @ and select a user from the suggestion list, which shows each user with an avatar.",
+            "category": "Collaboration & Review",
+            "sourceFiles": [
+                {
+                    "displayName": "mention.vue",
+                    "path": "src/rich-text-editor-ui/mention.vue"
+                }
+            ]
+        },
+        {
+            "url": "track-changes",
+            "name": "Track Changes",
+            "type": "new",
+            "description": "This demo shows how to review tracked changes in the Rich Text Editor UI component. The editor opens with pending insertions, deletions, replacements, formatting, alignment and block changes by three authors.",
+            "category": "Collaboration & Review",
+            "sourceFiles": [
+                {
+                    "displayName": "track-changes.vue",
+                    "path": "src/rich-text-editor-ui/track-changes.vue"
+                },
+                {
+                    "displayName": "track-changes-content.ts",
+                    "path": "src/rich-text-editor-ui/track-changes-content.ts"
+                }
+            ]
+        },
+        {
+            "url": "version-history",
+            "name": "Version History",
+            "type": "new",
+            "description": "This demo shows how to save and restore versions of a document in the Modern Rich Text Editor. Open the History panel from the VersionHistory toolbar item and select a user to record who saves each version.",
+            "category": "Collaboration & Review",
+            "sourceFiles": [
+                {
+                    "displayName": "version-history.vue",
+                    "path": "src/rich-text-editor-ui/version-history.vue"
+                }
+            ]
+        },
+        {
+            "url": "word-import-export",
+            "name": "Word Import & Export",
+            "type": "new",
+            "description": "This demo shows how to import Word documents into the Rich Text Editor UI component and export its content as a Word document.",
+            "category": "Import & Export",
+            "sourceFiles": [
+                {
+                    "displayName": "word-import-export.vue",
+                    "path": "src/rich-text-editor-ui/word-import-export.vue"
+                }
+            ]
+        },
+        {
+            "url": "html-import-export",
+            "name": "HTML Import & Export",
+            "type": "new",
+            "description": "This demo shows how to import HTML files into the Rich Text Editor UI component and export its content as an HTML file.",
+            "category": "Import & Export",
+            "sourceFiles": [
+                {
+                    "displayName": "html-import-export.vue",
+                    "path": "src/rich-text-editor-ui/html-import-export.vue"
+                }
+            ]
+        },
+        {
+            "url": "markdown-import-export",
+            "name": "Markdown Import & Export",
+            "type": "new",
+            "description": "This demo shows how to import Markdown files into the Rich Text Editor UI component and export its content as a Markdown file.",
+            "category": "Import & Export",
+            "sourceFiles": [
+                {
+                    "displayName": "markdown-import-export.vue",
+                    "path": "src/rich-text-editor-ui/markdown-import-export.vue"
+                }
+            ]
+        },
+        {
+            "url": "pdf-export",
+            "name": "PDF Export",
+            "type": "new",
+            "description": "This demo shows how to export Rich Text Editor UI content as a PDF document.",
+            "category": "Import & Export",
+            "sourceFiles": [
+                {
+                    "displayName": "pdf-export.vue",
+                    "path": "src/rich-text-editor-ui/pdf-export.vue"
+                }
+            ]
+        },
+        {
+            "url": "insert-media",
+            "name": "Insert Media",
+            "type": "new",
+            "description": "This demo shows how to insert video and audio into the Modern Rich Text Editor and customize them using the quick toolbar.",
+            "category": "Content Insertion",
+            "sourceFiles": [
+                {
+                    "displayName": "insert-media.vue",
+                    "path": "src/rich-text-editor-ui/insert-media.vue"
+                }
+            ]
+        },
+        {
+            "url": "insert-special-characters",
+            "name": "Insert Special Characters",
+            "type": "new",
+            "description": "This demo shows how to add a custom command to the Modern Rich Text Editor toolbar that opens a special character picker and inserts the selected character at the caret position through the public insertContent command.",
+            "category": "Content Insertion",
+            "sourceFiles": [
+                {
+                    "displayName": "insert-special-characters.vue",
+                    "path": "src/rich-text-editor-ui/insert-special-characters.vue"
+                }
             ]
         },
         {
             "url": "toolbar",
             "name": "Toolbar",
             "description": "This demo shows how to configure the toolbar type and position of the Modern Rich Text Editor component.",
-            "category": "Features",
+            "category": "UI Customization & Layout",
             "sourceFiles": [
-                { "displayName": "toolbar.vue", "path": "src/rich-text-editor-ui/toolbar.vue" },
-                { "displayName": "toolbar-content.ts", "path": "src/rich-text-editor-ui/toolbar-content.ts" }
+                {
+                    "displayName": "toolbar.vue",
+                    "path": "src/rich-text-editor-ui/toolbar.vue"
+                },
+                {
+                    "displayName": "toolbar-content.ts",
+                    "path": "src/rich-text-editor-ui/toolbar-content.ts"
+                }
             ]
         },
         {
-            "url": "slash-commands",
-            "name": "Slash Commands",
-            "description": "This demo shows how to enable the Slash Commands feature in the Modern Rich Text Editor component, which lets users open a command palette by typing \"/\" to quickly insert and format content.",
-            "category": "Features"
+            "url": "resizable-editor",
+            "name": "Resizable Editor",
+            "type": "new",
+            "description": "This demo shows how to enable the resize feature in the Rich Text Editor UI component, which lets users resize the editor container by dragging the handle placed at the bottom corner of the editor.",
+            "category": "UI Customization & Layout",
+            "sourceFiles": [
+                {
+                    "displayName": "resizable-editor.vue",
+                    "path": "src/rich-text-editor-ui/resizable-editor.vue"
+                }
+            ]
         },
         {
             "url": "properties",
             "name": "Properties",
+            "type": "update",
             "description": "This demo shows how to render the Modern Rich Text Editor component with a minimum configuration setting.",
-            "category": "API"
+            "category": "API Reference"
         },
         {
             "url": "methods",
             "name": "Methods",
-            "description": "This demo shows how to programmatically interact with the Modern Rich Text Editor component using its public methods such as getHtml, getText, getSelection, selectAll, focus, blur, save, updateToolbarItems and the commands() helper.",
-            "category": "API"
+            "type": "update",
+            "description": "This demo shows how to programmatically interact with the Modern Rich Text Editor component using its public methods such as getHtml, getText, getDocument, focusIn and focusOut.",
+            "category": "API Reference"
         },
         {
             "url": "events",
             "name": "Events",
+            "type": "update",
             "description": "This demo explains client-side events of Modern Rich Text Editor that is triggered on editing and formatting operations with an event tracer.",
-            "category": "API"
+            "category": "API Reference"
         },
         {
             "url": "email-composer",
@@ -82,17 +332,41 @@
             "category": "Use Cases"
         },
         {
+            "url": "form-validation",
+            "name": "Form Validation",
+            "type": "new",
+            "description": "This demo shows how the Modern Rich Text Editor component integrates with HTML forms using the `enableFormSupport` property and Syncfusion's `FormValidator`.",
+            "category": "Use Cases"
+        },
+        {
             "url": "html-preview",
             "name": "HTML Preview ",
             "description": "The online HTML editor is a demo that provides LIVE experience for both content and HTML editing with Modern Rich Text Editor features in a real-world scenario.",
             "category": "Use Cases"
         },
         {
+            "url": "custom-extension",
+            "name": "Custom Extension",
+            "type": "new",
+            "description": "This demo shows how to add a custom chart node and toolbar command to the Rich Text Editor UI component.",
+            "category": "Use Cases",
+            "sourceFiles": [
+                {
+                    "displayName": "custom-extension.vue",
+                    "path": "src/rich-text-editor-ui/custom-extension.vue"
+                },
+                {
+                    "displayName": "custom-extension-content.json",
+                    "path": "src/rich-text-editor-ui/custom-extension-content.json"
+                }
+            ]
+        },
+        {
             "url": "editor-in-dialog",
             "name": "Editor in Dialog",
             "description": "This demo showcases the Modern Rich Text Editor component integrated inside a Dialog component, allowing users to compose formatted messages in a modal dialog with send and cancel buttons.",
             "category": "Integration"
-        }, 
+        },
         {
             "url": "chat-ui",
             "name": "Chat UI",

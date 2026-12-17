@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
         <div align='center'>
-            <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
+            <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title'
                 :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :tooltip='tooltip' :chartArea='chartArea'
                 :width='width' :pointRender='pointRender' :legendSettings='legendSettings'>
                 <e-series-collection>
@@ -111,7 +111,9 @@ export default {
         chart: [ColumnSeries, Category, Legend, Tooltip, DataLabel]
     },
     methods: {
-
+        load: function (args) {
+            loadChartTheme(args);
+        }
     },
 
 };

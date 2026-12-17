@@ -6,11 +6,32 @@
       </div>
     </div>
   </div>
+
+  <div id="action-description">
+    <p>This sample demonstrates the Chat UI component integrated with the Rich Text Editor UI component, where the
+      editor is placed in the chat footer to compose and send rich messages.</p>
+  </div>
+
+  <div id="description">
+    <p>The Rich Text Editor UI is hosted inside the chat footer, where the available width is limited by the chat
+      panel. The built-in dialogs are therefore hosted on the document body so that they are not clipped by the
+      narrow footer.</p>
+    <ul>
+      <li>
+        <code>dialogSettings.target</code> - Set to <code>'body'</code> to host the built-in dialogs on
+        <code>document.body</code> instead of inside the editor container.
+      </li>
+      <li>
+        <code>slashCommandSettings.enable</code> - Enables Slash Command support, allowing users to access
+        editor commands by typing <code>/</code> within the editor.
+      </li>
+    </ul>
+  </div>
 </template>
 
 <script>
 import { ChatUI } from '@syncfusion/ej2-interactive-chat';
-import { RichTextEditorUI } from '@syncfusion/ej2-richtexteditor-ui';
+import { RichTextEditorUI, basicExtension, slashCommandExtension, fontSizeExtension, codeBlockExtension, backgroundColorExtension, fontColorExtension, imageExtension, calloutExtension, checklistExtension, collapsibleExtension, tableExtension } from '@syncfusion/ej2-vue-richtexteditor-ui';
 
 export default {
   name: 'ChatRichTextEditor',
@@ -155,25 +176,29 @@ export default {
 
     initializeRTE() {
       this.chatRTE = new RichTextEditorUI({
+        extensions: [basicExtension, slashCommandExtension, fontSizeExtension, codeBlockExtension, backgroundColorExtension, fontColorExtension, imageExtension, calloutExtension, checklistExtension, collapsibleExtension, tableExtension],
         placeholder: 'Type a message...',
 
         valueFormat: 'html',
 
-        slashCommandSettings: {
-          enable: true
+
+        dialogSettings: {
+          target: 'body'
         },
 
         toolbarSettings: {
           position: 'Bottom',
 
-          items: ['Bold','Italic','Underline','Strikethrough','|','BulletFormatList','NumberFormatList','|','Formats','FontColor','FontSize','BackgroundColor','|','Quote','Link','CodeBlock','Image','|',{
+          items: ['Bold','Italic','Underline','Strikethrough','|','BulletFormatList','NumberFormatList','Checklist','|','Formats','FontColor','FontSize','BackgroundColor','|','Quote','Link','CodeBlock','Image','Table','|',{
               align: 'Right',
               id: 'send_tbar',
               tooltipText: 'Send Message',
               actionId: 'sendMessage',
-              prefixIcon: 'e-icons e-send'
+              prefixIcon: 'e-icons e-send',
+              overflow: 'Show'
             }
-          ]
+          ],
+          type: 'Expanded'
         },
 
         created: () => {

@@ -6,44 +6,14 @@
                     id="aiAssistView"
                     ref="aiassist"
                     bannerTemplate="bannerTemplate"
-                    responseAnimationTemplate="responseAnimationTemplate"
-                    :enableStreaming="true"
+                    conversationStorage="Memory"
                     :promptSuggestions="suggestions"
-                    :toolbarSettings="toolbarSettings"
-                    :promptRequest="onPromptRequest"
-                >
+                    :promptRequest="onPromptRequest" :showConversationHistory="true">
                     <template v-slot:bannerTemplate>
                         <div class="banner-content">
                             <div class="e-icons e-assistview-icon"></div>
                             <h3>AI Assistance</h3>
-                            <i>Explore different loading indicator types displayed while AI-generated responses are being processed.</i>
-                        </div>
-                    </template>
-
-                    <template v-slot:responseAnimationTemplate>
-                        <div v-if="selectedLoadingType === 'dot'" class="assistview-dot-loading">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <div v-else-if="selectedLoadingType === 'spinner'" class="assistview-spinner-loading">
-                            <div class="spinner"></div>
-                        </div>
-
-                        <div v-else-if="selectedLoadingType === 'text'" class="assistview-status-loading">
-                            <span class="status-1">🧠 Understanding request...</span>
-                            <span class="status-2">✍️ Drafting response...</span>
-                            <span class="status-3">🚀 Almost ready...</span>
-                        </div>
-
-                        <div v-else class="assistview-text-indicator">
-                            <span>Generating</span>
-                            <div class="assistview-dots">
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                            </div>
+                            <p>Explore different loading indicator types displayed while AI-generated responses are being processed.</p>
                         </div>
                     </template>
                 </ejs-aiassistview>
@@ -82,7 +52,7 @@
 
         <div id="description">
             <p>
-                In this example, a custom loading indicator can be rendered while the AI response is being generated. The selected loading type is shown before the actual response is rendered using the <code>responseAnimationTemplate</code> property and removed once the response is added.
+                In this example, the property pane switches loading indicator styles. The <code>responseAnimationTemplate</code> property is no longer part of AI AssistView, so those animations are not bound to the control.
             </p>
 
             <ul>
@@ -93,7 +63,7 @@
             </ul>
 
             <p>
-                Switch the dropdown items in the property pane to preview each loading animation and use the <code>toolbarSettings</code> property to add custom toolbar items such as a right-aligned Refresh button.
+                Switch the dropdown items in the property pane to select a loading type.
             </p>
         </div>
     </div>
@@ -120,18 +90,7 @@ export default {
                 { text: 'Spinner', value: 'spinner' },
                 { text: 'Text', value: 'text' },
                 { text: 'Text with indicator', value: 'textIndicator' }
-            ],
-            toolbarSettings: {
-                items: [
-                    {
-                        iconCss: 'e-icons e-refresh',
-                        align: 'Right'
-                    }
-                ],
-                itemClicked: (args) => {
-                    this.toolbarItemClicked(args);
-                }
-            }
+            ]
         };
     },
 
@@ -153,15 +112,6 @@ export default {
                 aiAssist.promptSuggestions =
                     promptData?.suggestions || this.suggestions;
             }, 2000);
-        },
-
-        toolbarItemClicked(args) {
-            const aiAssist = this.$refs.aiassist.ej2Instances;
-
-            if (args.item.iconCss === 'e-icons e-refresh') {
-                aiAssist.prompts = [];
-                aiAssist.promptSuggestions = this.suggestions;
-            }
         }
     }
 };
@@ -171,6 +121,7 @@ export default {
     .loading-indicator-aiassistview {
         height: 600px;
         width: 100%;
+        max-width: 720px;
         margin: 0 auto;
     }
     .loading-indicator-property-section {
@@ -185,14 +136,7 @@ export default {
         }
     }
     /* Banner styling */
-    .loading-indicator-aiassistview .banner-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        align-items: center;
-        height: 330px;
-    }
+
     .loading-indicator-aiassistview .banner-content .e-assistview-icon:before {
         font-size: 35px;
     }

@@ -9,8 +9,9 @@
             "url": "overview",
             "name": "Overview",
             "category": "AI AssistView",
-            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "toolbarSettings", "footerToolbarSettings", "responseToolbarSettings", "attachmentSettings", "enableAttachments", "speechToTextSettings", "enableStreaming"] },
-            "description": "Combines streaming, attachments, speech-to-text, text-to-speech and regenerate functionality in one overview UI.",
+            "type": "update",
+            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "attachmentSettings", "enableAttachments", "speechToTextSettings", "responseToolbarSettings", "agentModeSettings", "showCitations", "contextWindowSettings", "conversationHistory", "showCheckpoints", "voiceSettings", "connectors", "skills", "allowCustomConnectors", "uiTemplates"] },
+            "description": "Combines streaming, generative UI, attachments, speech, agent modes, citations, history, plans, diagrams and skills and MCP connectors in one overview UI.",
             "sourceFiles": [
                 { "displayName": "overview.vue", "path": "src/ai-assistview/overview.vue" },
                 { "displayName": "promptResponseData.json", "path":"src/ai-assistview/promptResponseData.json" }
@@ -20,7 +21,7 @@
             "url": "default",
             "name": "Default Functionalities",
             "category": "AI AssistView",
-            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "toolbarSettings"] },
+            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate"] },
             "description": "Showcases the default combinations of the AiAssistView control.",
             "sourceFiles": [
                 { "displayName": "default.vue", "path":"src/ai-assistview/default.vue" },
@@ -28,21 +29,10 @@
             ]
         },
         {
-            "url": "custom-views",
-            "name": "Custom Views",
-            "category": "AI AssistView",
-            "api":{ "AIAssitView": ["views", "promptRequest"] },
-            "description": "Showcases the different views of the AiAssistView control",
-            "sourceFiles": [
-                { "displayName": "custom-views.vue", "path":"src/ai-assistview/custom-views.vue" },
-                { "displayName": "promptResponseData.json", "path":"src/ai-assistview/promptResponseData.json" }
-            ]
-        },
-        {
             "url": "streaming",
             "name": "Streaming Response",
             "category": "AI AssistView",
-            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "toolbarSettings"]},
+            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate"]},
             "description": "Showcases the AiAssistView control with its streaming support.",
             "sourceFiles": [
                 { "displayName": "streaming.vue", "path":"src/ai-assistview/streaming.vue" },
@@ -64,8 +54,8 @@
             "url": "generative-ui",
             "name": "Generative UI Responses",
             "category": "AI AssistView",
-            "api": { "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "toolbarSettings", "enableStreaming", "showClearButton", "registerToolUI"] },
-            "description": "Demonstrates rendering interactive generative UI tools (weather cards, charts, data grids) directly within AI responses using registerToolUI and block-based content structures.",
+            "api": { "AIAssitView": ["promptSuggestions", "bannerTemplate", "toolbarSettings", "uiTemplates"] },
+            "description": "Demonstrates rendering interactive generative UI tools (weather cards, charts, data grids) directly within AI responses using uiTemplates.",
             "sourceFiles": [
                 { "displayName": "generative-ui.vue", "path": "src/ai-assistview/generative-ui.vue" },
                 { "displayName": "promptResponseData.json", "path": "src/ai-assistview/promptResponseData.json" }
@@ -75,7 +65,7 @@
             "url": "thinking",
             "name": "Chain of Thoughts",
             "category": "AI AssistView",
-            "api":{ "AIAssitView":["promptRequest", "toolbarSettings", "bannerTemplate", "responseToolbarSettings", "stopRespondingClick"] },
+            "api":{ "AIAssitView":["bannerTemplate", "promptSuggestions", "showToolCalls", "provider"] },
             "description": "Demonstrates the AI generated thinking UI in the AiAssistView component",
             "sourceFiles": [
                 { "displayName": "thinking.vue", "path": "src/ai-assistview/thinking.vue" },
@@ -83,11 +73,126 @@
             ]
         },
         {
+            "url": "ai-model-picker",
+            "name": "Model Picker",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["models", "selectedModel", "promptRequest", "bannerTemplate", "conversationStorage"] },
+            "description": "Showcases the model picker of the AiAssistView control, used to choose the model that answers the next prompt.",
+            "sourceFiles": [
+                { "displayName": "ai-model-picker.vue", "path": "src/ai-assistview/ai-model-picker.vue" },
+                { "displayName": "featureData.js", "path": "src/ai-assistview/featureData.js" }
+            ]
+        },
+        {
+            "url": "ai-agent-modes",
+            "name": "Agent Modes",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["agentMode", "promptRequest", "bannerTemplate", "conversationStorage"] },
+            "description": "Showcases the agent modes of the AiAssistView control, used to choose Ask, Plan, Agent, or a custom agent for the next prompt.",
+            "sourceFiles": [
+                { "displayName": "ai-agent-modes.vue", "path": "src/ai-assistview/ai-agent-modes.vue" },
+                { "displayName": "featureData.js", "path": "src/ai-assistview/featureData.js" }
+            ]
+        },
+        {
+            "url": "ai-citations",
+            "name": "Citations",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["showCitations", "addPromptResponse", "promptRequest", "bannerTemplate"] },
+            "description": "Showcases citations in the AiAssistView control, rendering source references in a response as citation chips.",
+            "sourceFiles": [
+                { "displayName": "ai-citations.vue", "path": "src/ai-assistview/ai-citations.vue" },
+                { "displayName": "featureData.js", "path": "src/ai-assistview/featureData.js" }
+            ]
+        },
+        {
+            "url": "ai-context-window",
+            "name": "Context Window",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "conversationStorage"] },
+            "description": "Showcases the context window of the AiAssistView control, which shows how much of the model's context window the conversation uses.",
+            "sourceFiles": [
+                { "displayName": "ai-context-window.vue", "path": "src/ai-assistview/ai-context-window.vue" },
+                { "displayName": "featureData.js", "path": "src/ai-assistview/featureData.js" }
+            ]
+        },
+        {
+            "url": "ai-conversation-history",
+            "name": "Conversation History",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "conversationStorage"] },
+            "description": "Showcases the conversation history of the AiAssistView control, which keeps earlier conversations available from the history panel.",
+            "sourceFiles": [
+                { "displayName": "ai-conversation-history.vue", "path": "src/ai-assistview/ai-conversation-history.vue" },
+                { "displayName": "featureData.js", "path": "src/ai-assistview/featureData.js" }
+            ]
+        },
+        {
+            "url": "ai-quote",
+            "name": "Quote Reply",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "setQuotedText", "conversationStorage"] },
+            "description": "Demonstrates quoting selected answer text into the next prompt in the AiAssistView component.",
+            "sourceFiles": [
+                { "displayName": "ai-quote.vue", "path": "src/ai-assistview/ai-quote.vue" }
+            ]
+        },
+        {
+            "url": "ai-agent",
+            "name": "Agent Plans",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "showPlanProgress", "updatePlan", "updatePlanItem", "proposePlan", "planChanged", "setQuotedText", "conversationStorage"] },
+            "description": "Demonstrates agent plans under quote reply: a quoted answer becomes an editable plan the user approves before the assistant works through each step.",
+            "sourceFiles": [
+                { "displayName": "ai-agent.vue", "path": "src/ai-assistview/ai-agent.vue" }
+            ]
+        },
+        {
+            "url": "ai-checkpoints",
+            "name": "Checkpoints",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "showCheckpoints", "addCheckpoint", "addDiff", "checkpointRestore", "restoreCheckpoint", "conversationStorage"] },
+            "description": "Demonstrates checkpoints: a restore point is recorded before each README edit, and Restore puts the document back.",
+            "sourceFiles": [
+                { "displayName": "ai-checkpoints.vue", "path": "src/ai-assistview/ai-checkpoints.vue" }
+            ]
+        },
+        {
+            "url": "ai-math",
+            "name": "Math Equations",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "conversationStorage"] },
+            "description": "Demonstrates LaTeX formulas in AI AssistView answers, rendered with KaTeX.",
+            "sourceFiles": [
+                { "displayName": "ai-math.vue", "path": "src/ai-assistview/ai-math.vue" }
+            ]
+        },
+        {
+            "url": "ai-diagrams",
+            "name": "Mermaid Diagrams",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "conversationStorage"] },
+            "description": "Demonstrates Mermaid diagrams in AI AssistView answers, with Diagram, Code, Copy, and Open in canvas.",
+            "sourceFiles": [
+                { "displayName": "ai-diagrams.vue", "path": "src/ai-assistview/ai-diagrams.vue" }
+            ]
+        },
+        {
             "url": "loading-indicator",
             "name": "Loading Indicator",
             "category": "AI AssistView",
             "type": "new",
-            "api": { "AIAssistView": ["responseAnimationTemplate", "promptRequest", "promptSuggestions", "bannerTemplate", "toolbarSettings", "enableStreaming"], "DropDownList": ["change"] },
+            "api": { "AIAssistView": ["promptRequest", "promptSuggestions", "bannerTemplate"], "DropDownList": ["change"] },
             "description": "Demonstrates different loading indicator styles that are displayed while the AI AssistView component generates a response.",
             "sourceFiles": [
                 { "displayName": "loading-indicator.vue", "path": "src/ai-assistview/loading-indicator.vue" },
@@ -95,23 +200,11 @@
             ]
         },
         {
-            "url": "mention",
-            "name": "Mentions",
-            "category": "AI AssistView",
-            "type": "new",
-            "api": { "AIAssistView": ["mentions", "bannerTemplate", "promptSuggestions", "promptRequest", "toolbarSettings", "registerToolUI" ]},
-              "description": "Demonstrates the AIAssistView component with mention functionality, allowing users to trigger suggestion lists and enhance interactions with relevant references.",
-              "sourceFiles": [
-              { "displayName": "mention.vue", "path": "src/ai-assistview/mention.vue" },
-              { "displayName": "mentionData.json", "path": "src/ai-assistview/mentionData.json" }
-           ]
-        },
-	    {
             "url": "ai-telemetry",
             "name": "Telemetry",
             "category": "AI AssistView",
             "type": "new",
-            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "telemetrySettings"] },
+            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "showResponseMetrics"] },
             "description": "Showcases the telemetry feature of the AiAssistView control.",
             "sourceFiles": [
                 { "displayName": "ai-telemetry.js", "path":"src/ai-assistview/ai-telemetry.vue" },
@@ -123,7 +216,7 @@
             "name": "Template",
             "category": "AI AssistView",
             "type": "update",
-            "api":{ "AIAssitView": ["bannerTemplate", "promptItemTemplate", "responseItemTemplate", "promptSuggestionItemTemplate", "promptSuggestions", "promptSuggestionsHeader", "promptRequest"] },
+            "api":{ "AIAssitView": ["bannerTemplate", "promptItemTemplate", "responseItemTemplate", "promptSuggestions", "promptRequest", "toolbarSettings"] },
             "description": "Showcases the template properties of the AiAssistView control.",
             "sourceFiles": [
                 { "displayName": "template.vue", "path":"src/ai-assistview/template.vue" },
@@ -131,10 +224,255 @@
             ]
         },
         {
+            "url": "ai-connector",
+            "name": "Skills & Connectors",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": { "AIAssitView": ["connectors", "skills", "mcpServers", "tools", "allowCustomConnectors", "customConnectorAdd", "promptRequest", "promptSuggestions", "bannerTemplate", "conversationStorage"] },
+            "description": "Showcases Skills and MCP connectors in the AI AssistView, including the @ menu, slash skills and the Skills & connectors view.",
+            "sourceFiles": [
+                { "displayName": "ai-connector.vue", "path": "src/ai-assistview/ai-connector.vue" }
+            ]
+        },
+        {
+            "url": "custom-views",
+            "name": "Custom Views",
+            "category": "AI AssistView",
+            "api":{ "AIAssitView": ["views", "promptRequest"] },
+            "description": "Showcases the different views of the AiAssistView control",
+            "sourceFiles": [
+                { "displayName": "custom-views.vue", "path":"src/ai-assistview/custom-views.vue" },
+                { "displayName": "promptResponseData.json", "path":"src/ai-assistview/promptResponseData.json" }
+            ]
+        },
+        {
+            "url": "ai-primitives-agent-activity",
+            "name": "Agent Activity",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "AgentActivityPrimitive": [
+                    "status",
+                    "steps",
+                    "queuePosition",
+                    "waitReason",
+                    "allowPause",
+                    "allowStop",
+                    "allowRetry",
+                    "pause",
+                    "resume",
+                    "stop",
+                    "retry",
+                    "review"
+                ],
+                "ApprovalCardPrimitive": [
+                    "title",
+                    "risk",
+                    "preview",
+                    "decision"
+                ]
+            },
+            "description": "Demonstrates the Agent Activity primitive showing the live status, steps and progress of an agent run, with an approval card for review.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-primitives-agent-activity.vue",
+                    "path": "src/ai-assistview/ai-primitives-agent-activity.vue"
+                }
+            ]
+        },
+        {
+            "url": "ai-primitives-agent-selector",
+            "name": "Agent Selector",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "AgentSelectorPrimitive": [
+                    "agents",
+                    "value",
+                    "change"
+                ]
+            },
+            "description": "Demonstrates the Agent Selector primitive, a dropdown for choosing the agent that handles a message, shown next to the model selector in a composer.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-primitives-agent-selector.vue",
+                    "path": "src/ai-assistview/ai-primitives-agent-selector.vue"
+                }
+            ]
+        },
+        {
+            "url": "ai-primitives-agent-trace",
+            "name": "Agent Trace",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "AgentTracePrimitive": [
+                    "traceId",
+                    "title",
+                    "spans",
+                    "live",
+                    "upsertSpans",
+                    "nextError"
+                ]
+            },
+            "description": "Demonstrates the Agent Trace primitive showing completed, failed and live agent runs as a span tree with timeline, tokens and cost.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-primitives-agent-trace.vue",
+                    "path": "src/ai-assistview/ai-primitives-agent-trace.vue"
+                }
+            ]
+        },
+        {
+            "url": "ai-primitives-approval-card",
+            "name": "Approval Card",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "ApprovalCardPrimitive": [
+                    "title",
+                    "risk",
+                    "preview",
+                    "editMode",
+                    "state",
+                    "resolution",
+                    "decision",
+                    "edit"
+                ]
+            },
+            "description": "Demonstrates the Approval Card primitive for approving, editing or rejecting an agent action with Fields, Diff and Command previews.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-primitives-approval-card.vue",
+                    "path": "src/ai-assistview/ai-primitives-approval-card.vue"
+                }
+            ]
+        },
+        {
+            "url": "ai-primitives-citation-viewer",
+            "name": "Citation Viewer",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "CitationViewerPrimitive": [
+                    "attach",
+                    "sources"
+                ]
+            },
+            "description": "Demonstrates the Citation Viewer primitive turning [n] markers in an answer into citation chips with source details.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-primitives-citation-viewer.vue",
+                    "path": "src/ai-assistview/ai-primitives-citation-viewer.vue"
+                }
+            ]
+        },
+        {
+            "url": "ai-primitives-conversation-manager",
+            "name": "Conversation Manager",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "ConversationManagerPrimitive": [
+                    "conversations",
+                    "activeId",
+                    "navItems",
+                    "footerItems",
+                    "select",
+                    "create",
+                    "rename",
+                    "pin",
+                    "archive",
+                    "delete",
+                    "search",
+                    "import",
+                    "export"
+                ]
+            },
+            "description": "Demonstrates the Conversation Manager primitive, a chat history sidebar with search, pin, archive, delete with undo, branch, import and export.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-primitives-conversation-manager.vue",
+                    "path": "src/ai-assistview/ai-primitives-conversation-manager.vue"
+                }
+            ]
+        },
+        {
+            "url": "ai-primitives-model-selector",
+            "name": "Model Selector",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "ModelSelectorPrimitive": [
+                    "models",
+                    "value",
+                    "thinking"
+                ]
+            },
+            "description": "Demonstrates the Model Selector primitive, a dropdown trigger for choosing the model and thinking level in a chat composer.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-primitives-model-selector.vue",
+                    "path": "src/ai-assistview/ai-primitives-model-selector.vue"
+                }
+            ]
+        },
+        {
+            "url": "ai-primitives-prompt-input",
+            "name": "Prompt Input",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "PromptInputPrimitive": [
+                    "status",
+                    "allowAttachments",
+                    "allowDictation",
+                    "beforeSend",
+                    "beforeStop",
+                    "attachmentAdd"
+                ]
+            },
+            "description": "Demonstrates the Prompt Input primitive, a chat composer with attachments, dictation and a send-to-stop cycle.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-primitives-prompt-input.vue",
+                    "path": "src/ai-assistview/ai-primitives-prompt-input.vue"
+                }
+            ]
+        },
+        {
+            "url": "ai-primitives-tool-call",
+            "name": "Tool Call",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "ToolCallPrimitive": [
+                    "toolName",
+                    "status",
+                    "input",
+                    "output",
+                    "approval",
+                    "allowRetry",
+                    "allowCancel",
+                    "approvalResponse",
+                    "statusChange",
+                    "retry",
+                    "cancel"
+                ]
+            },
+            "description": "Demonstrates the Tool Call primitive showing an agent tool call through approval, progress, result, error and denied states.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-primitives-tool-call.vue",
+                    "path": "src/ai-assistview/ai-primitives-tool-call.vue"
+                }
+            ]
+        },
+        {
             "url": "ai-speech-To-Text",
             "name": "Speech to Text",
             "category": "Speech",
-            "api":{ "AIAssitView": ["promptRequest", "toolbarSettings", "speechToTextSettings", "bannerTemplate", "attachmentSettings", "promptToolbarSettings", "stopRespondingClick"] },
+            "api":{ "AIAssitView": ["promptRequest", "speechToTextSettings", "bannerTemplate", "attachmentSettings", "stopRespondingClick"] },
             "description": "Demonstrates the AI AssistView component integrated  the built-in Speech-to-Text functionality, enabling users to interact using voice input transcribed into text.",
             "sourceFiles": [
                 { "displayName": "ai-speech-To-Text.vue", "path":"src/ai-assistview/ai-speech-To-Text.vue" },
@@ -145,7 +483,7 @@
             "url": "ai-text-To-Speech",
             "name": "Text to Speech",
             "category": "Speech",
-            "api":{ "AIAssitView":["promptRequest", "toolbarSettings", "bannerTemplate", "responseToolbarSettings", "stopRespondingClick"] },
+            "api":{ "AIAssitView":["promptRequest", "responseToolbarSettings", "stopRespondingClick"] },
             "description": "Demonstrates the AiAssistView component integrated with Text-to-Speech functionality, allowing AI-generated responses to be vocalized for voice-based interaction.",
             "sourceFiles": [
                 { "displayName": "ai-text-To-Speech.vue", "path":"src/ai-assistview/ai-text-To-Speech.vue" },
@@ -153,25 +491,26 @@
             ]
         },
         {
-            "url": "dialog",
-            "name": "Notes Assistant",
-            "category": "Use Cases",
-            "api": { "AIAssitView": ["promptSuggestions", "prompts", "promptRequest", "toolbarSettings", "bannerTemplate", "responseToolbarSettings", "cssClass"] },
-            "description": "Showcases the AiAssistView control with other component integration",
+            "url": "ai-voice-mode",
+            "name": "Voice Mode",
+            "category": "Speech",
+            "type": "new",
+            "api": { "AIAssitView": ["voiceSettings", "promptRequest", "bannerTemplate", "conversationStorage"] },
+            "description": "Showcases voice mode of the AiAssistView control, a live voice conversation from the prompt input.",
             "sourceFiles": [
-                { "displayName": "dialog.vue", "path": "src/ai-assistview/dialog.vue" },
-                { "displayName": "promptResponseData.json", "path": "src/ai-assistview/promptResponseData.json" }
+                { "displayName": "ai-voice-mode.vue", "path": "src/ai-assistview/ai-voice-mode.vue" },
+                { "displayName": "featureData.js", "path": "src/ai-assistview/featureData.js" }
             ]
         },
         {
-            "url": "ai-model",
-            "name": "Multiple AI Conversation",
+            "url": "ai-split-view",
+            "name": "Split View",
             "category": "Use Cases",
-            "api": { "AIAssitView": ["bannerTemplate", "promptSuggestions", "promptRequest", "showHeader", "stopRespondingClick", "closeOnDocumentClick", "showBackdrop", "enableDock"] },
-            "description": "Showcases the AiAssistView control to integrate with Gemini, OpenAI Sample.",
+            "type": "new",
+            "api": { "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "conversationStorage"] },
+            "description": "Demonstrates split view with a maximum of 6 conversations arranged in 3 rows and 3 columns.",
             "sourceFiles": [
-                { "displayName": "ai-integrations.vue", "path": "src/ai-assistview/ai-model.vue" },
-                { "displayName": "ai-services.js", "path": "src/ai-assistview/service.js" }
+                { "displayName": "ai-split-view.vue", "path": "src/ai-assistview/ai-split-view.vue" }
             ]
         }
     ]

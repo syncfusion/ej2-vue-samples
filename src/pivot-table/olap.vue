@@ -13,6 +13,8 @@
           :allowExcelExport="allowExcelExport"
           :allowConditionalFormatting="allowConditionalFormatting"
           :allowPdfExport="allowPdfExport"
+          :allowHtmlExport="allowHtmlExport"
+          :allowImageExport="allowImageExport"
           :showToolbar="showToolbar"
           :allowCalculatedField="allowCalculatedField"
           :showFieldList="showFieldList"
@@ -145,6 +147,7 @@ import {
   Toolbar,
   PDFExport,
   ExcelExport,
+  HtmlExport,
   ConditionalFormatting
 } from "@syncfusion/ej2-vue-pivotview";
 import { extend, enableRipple } from "@syncfusion/ej2-base";
@@ -198,6 +201,8 @@ export default {
       allowConditionalFormatting: true,
       enableFieldSearching: true,
       allowPdfExport: true,
+      allowHtmlExport: true,
+      allowImageExport: true,
       enableValueSorting: true,
       displayOption: { view: "Both" },
       showToolbar: true,
@@ -375,6 +380,7 @@ export default {
       Toolbar,
       PDFExport,
       ExcelExport,
+      HtmlExport,
       ConditionalFormatting,
       GroupingBar
     ]

@@ -3,7 +3,7 @@
     <div id="wrapper-diagram" style="width: 100%">
       <ejs-diagram style="display: block" ref="diagramObject" id="diagram" :width="width" :height="height"
         :nodes="nodes" :snapSettings="snapSettings" :connectors="connectors" :rulerSettings="rulerSettings"
-        :constraints="constraints" :tool="tool"></ejs-diagram>
+        :constraints="constraints" :tool="tool" @created="created" @load="load"></ejs-diagram>
     </div>
     <div id="action-description">
       <p>
@@ -365,10 +365,17 @@ export default {
   },
   mounted: function () {
     diagramInstance = this.$refs.diagramObject.ej2Instances;
-    /**
-     * Adjusts the diagram view to fit the page .
-     */
-    diagramInstance.fitToPage();
   },
+  methods: {
+    created() {
+      this.diagramCreated = true;
+      setTimeout(() => diagramInstance.fitToPage(), 10);
+    },
+    load() {
+      if (this.diagramCreated) {
+        diagramInstance.fitToPage();
+      }
+    }
+  }
 };
 </script>

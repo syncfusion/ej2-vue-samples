@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width' :tooltip='tooltip' :legendSettings='legend' :stackLabels='stackLabels' :legendClick='legendClick' :tooltipRender='tooltipRender'>
             <e-series-collection>
                 <e-series :dataSource='seriesData1' type='StackingBar' xName='x' yName='y' name='Wind' columnWidth=0.6 :border='border' :marker='marker' legendShape='Rectangle'> </e-series>
@@ -125,6 +125,7 @@ export default {
     chart: [StackingBarSeries, Legend, Category, Tooltip, Highlight, DataLabel]
   },
   methods: {
+        load: function (args) { loadChartTheme(args); },
         legendClick: function (args) {
             if (args.series.index === 0) {
                 if (args.chart.series[2].visible) {

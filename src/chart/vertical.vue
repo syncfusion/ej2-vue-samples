@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
         <div align='center'>
-            <ejs-chart ref="chart" :theme='theme' style='display:block;' :chartArea='chartArea' :width='width'
+            <ejs-chart ref="chart" :theme='theme' :load='load' style='display:block;' :chartArea='chartArea' :width='width'
                 align='center' id='chart-vertical' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
                 :title='title' :legendSettings='legendSettings' :axes='axes' :tooltip='tooltip'
                 :isTransposed='isTransposed'>
@@ -104,6 +104,7 @@ export default {
         chart: [LineSeries, Legend, Tooltip, ColumnSeries, Category, Highlight]
     },
     methods: {
+        load: function (args) { loadChartTheme(args); },
     },
 };
 </script>

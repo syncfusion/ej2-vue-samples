@@ -2,6 +2,7 @@
     "name": "DatePicker",
     "directory": "datepicker",
     "category": "Calendars",
+    "type": "update",
     "samples": [{
             "url": "default",
             "name": "Default Functionalities",
@@ -56,6 +57,14 @@
             "category": "DatePicker",
             "api":{"DatePicker": [ "enableMask", "format" ]},
             "description": "This sample demonstrates the default functionalities of Vue DatePicker with mask support"
-        }        
+        },
+        {
+            "url": "search-navigation",
+            "name": "Search Navigation",
+            "type": "new",
+            "category": "DatePicker",
+            "api":{"DatePicker": [ "enableSearchNavigation", "searchNavigationDelay" ]},
+            "description": "This example demonstrates how the calendar popup navigates to a date typed in the input using enableSearchNavigation in a Vue DatePicker"
+        }
     ]
 }

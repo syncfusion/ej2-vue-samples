@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' align='center' :theme='theme' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart style='display:block' align='center' :theme='theme' :load='load' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width' :tooltip='tooltip' :legendSettings='legend'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='StepArea' xName='x' yName='y' name='Product Sales'  opacity = 0.1 :border = 'border' step='Center' noRisers=true> </e-series>
@@ -112,6 +112,7 @@ export default {
     chart: [StepAreaSeries, Tooltip, Highlight, DateTime]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
  
   },
  

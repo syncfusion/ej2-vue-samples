@@ -18,7 +18,7 @@
                         <div>Disable Rows</div>
                     </td>
                     <td style="width: 70%; padding-left:10px">
-                         <ejs-multiselect ref='rows' width='130px' id='multiselect-checkbox' :dataSource='ddldata' mode='CheckBox' :showDropDownIcon='true' :value='value' :select='onselect' :removed='removed' aria-label="Select Rows to Disable"></ejs-multiselect>
+                         <ejs-multiselect ref='rows' width='170px' id='multiselect-checkbox' :dataSource='ddldata' mode='CheckBox' :showDropDownIcon='true' :value='value' :select='onselect' :removed='removed' aria-label="Select Rows to Disable"></ejs-multiselect>
                     </td>
                 </tr>
             </table>

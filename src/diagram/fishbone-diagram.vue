@@ -6,7 +6,7 @@
     <div class="control-section fishbone-diagram">
         <ejs-diagram style='display:block' ref="diagramObject" id="diagram" :mode='mode' :width='width' :tool='tool'
             :height='height' :connectors='connectors' :nodes='nodes' :snapSettings='snapSettings'
-            :getConnectorDefaults='getConnectorDefaults'>
+            :getConnectorDefaults='getConnectorDefaults' @created='created' @load='load'>
         </ejs-diagram>
         
         <!-- Descriptions for the Action and the Diagram -->
@@ -217,7 +217,17 @@ export default {
     },
     mounted: function () {
         diagramInstance = this.$refs.diagramObject.ej2Instances;
-        diagramInstance.fitToPage("Width");
+    },
+    methods: {
+        created() {
+            this.diagramCreated = true;
+            setTimeout(() => diagramInstance.fitToPage("Width"), 10);
+        },
+        load() {
+            if (this.diagramCreated) {
+                diagramInstance.fitToPage("Width");
+            }
+        }
     }
 }
 

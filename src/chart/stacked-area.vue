@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width' :tooltip='tooltip' :legendSettings='legend'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='StackingArea' xName='x' yName='y' name='Bank Transfer' :border='border'> </e-series>
@@ -135,6 +135,7 @@ export default {
     chart: [StackingAreaSeries, Legend, DateTime, Tooltip, Highlight]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
    },
  
 };

@@ -3,10 +3,12 @@
     "directory": "file-manager",
     "category": "Navigation",
     "ftName" :"file-manager",
+    "type":"update",
     "samples": [{
         "url": "overview",
         "name": "Overview",
         "category": "File Manager",
+        "type":"update",
         "description":"This example demonstrates full view of the File Manager like a windows explorer UI  in a Vue File Manager",
         "api": { "FileManager": ["ajaxSettings", "view"] }
     },

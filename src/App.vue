@@ -542,7 +542,6 @@ import { AutoComplete } from '@syncfusion/ej2-vue-dropdowns'
 import { Button } from '@syncfusion/ej2-buttons';
 import { Toast } from '@syncfusion/ej2-notifications';
 import { MessageComponent as EjsMessage } from '@syncfusion/ej2-vue-notifications';
-import { ButtonComponent as EjsButton } from '@syncfusion/ej2-vue-buttons';
 import { Grid } from '@syncfusion/ej2-grids';
 import { DropDownList } from '@syncfusion/ej2-dropdowns';
 import { DataManager, Query } from '@syncfusion/ej2-data';
@@ -1005,7 +1004,6 @@ const getTreeviewList = (list: any[]): Controls[] | { [key: string]: Object }[] 
     return tempList;
 };
 
-
 const getSamples = (samples: any, groupPath?: string): any => {
     let tempSamples: any = [];
     let groupName: string = '';
@@ -1307,7 +1305,6 @@ const rendersbPopup = (): void => {
                             break;
                         }
                     }
-                    localStorage.setItem('selectedSdk', matchedSdk);
                     const sdkList = document.getElementById('sdklist');
                     if (sdkList) {
                         sdkList.querySelectorAll('li').forEach(li => li.classList.remove('active'));
@@ -1604,7 +1601,7 @@ const eventBinding = (): void => {
             stackForm.submit();
         }
     });
-        select('#sf-wcag-btn').addEventListener('click', () => {
+    select('#sf-wcag-btn').addEventListener('click', () => {
         runAxeReport();
     });
     let axeTooltip: Tooltip = new Tooltip({
@@ -2230,7 +2227,6 @@ function handleSdkSelectionMobile(e: any): void {
     openProductSdkInNewTab(sdkKey);
     return;
   }
-  localStorage.setItem('selectedSdk', sdkKey);
   // Update active highlight in the header popup list (keeps desktop & mobile in sync)
   const sdkList = document.getElementById('sdklist');
   if (sdkList) {
@@ -2259,7 +2255,6 @@ function processSdkSelection(sdkKey: string): void {
     const currentPath = location.hash.replace(/^#\/[^\/]+\//, '');
     const defaultPath = sdkDefaultPaths[sdkKey];
     const shouldRedirect = currentPath !== defaultPath;
-    localStorage.setItem('selectedSdk', sdkKey);
     if (!shouldRedirect) {
         headerAction('closePopup');
         applySdkFilter(sdkKey);
@@ -2599,7 +2594,7 @@ const updatesourceTab = (): void => {
                 data: '',
                 content: sourceFiles[i].displayName
             });
-            updateStackBlitz();
+            // updateStackBlitz();
         }
     }
     Promise.all(sourcePromise).then((results: Object[]): void => {

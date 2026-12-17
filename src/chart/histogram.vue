@@ -181,6 +181,7 @@ export default {
   },
   methods: {
     load: function (args) {
+      loadChartTheme(args);
       if (theme === 'HighContrast') {
         args.chart.series[0].marker.dataLabel.font.color = '#000000';
       }

@@ -2,7 +2,7 @@
 
 <div class="control-section">
     <div style="width:100%">
-        <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :layout='layout' :dataSourceSettings='dataSourceSettings' :tool='tool' :setNodeTemplate='setNodeTemplate'></ejs-diagram>
+        <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :layout='layout' :dataSourceSettings='dataSourceSettings' :tool='tool' :setNodeTemplate='setNodeTemplate' @created='created' @load='load'></ejs-diagram>
     </div>
 <div id="action-description">
     <p>
@@ -145,7 +145,17 @@ export default {
   },
   mounted: function() {
     diagramInstance = this.$refs.diagramObj.ej2Instances;
-    diagramInstance.fitToPage();
+  },
+  methods: {
+    created() {
+      this.diagramCreated = true;
+      setTimeout(() => diagramInstance.fitToPage(), 10);
+    },
+    load() {
+      if (this.diagramCreated) {
+        diagramInstance.fitToPage();
+      }
+    }
   }
 }
 

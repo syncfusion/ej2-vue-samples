@@ -3,7 +3,7 @@
     <div align="center">
       <ejs-chart
         style="display:block"
-        :theme="theme"
+        :theme="theme" :load="load"
         align="center"
         id="chartcontainer"
         :title="title"
@@ -222,6 +222,7 @@ export default {
     chart: [StackingColumnSeries, Category, DataLabel, Tooltip, Legend, Highlight]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     createSmartLabelSettings,
     hideTinyLabels(args) {
       if (!args.point || typeof args.point.y !== "number") {

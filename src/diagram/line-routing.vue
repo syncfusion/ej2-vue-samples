@@ -2,7 +2,7 @@
 <div class="control-section">
 <div style="width:100%">
     <ejs-diagram style='display:block'  ref="diagramObj" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors= connectors :getNodeDefaults='getNodeDefaults'
-                 :snapSettings='snapSettings' :constraints= 'constraints' :getConnectorDefaults= 'getConnectorDefaults'></ejs-diagram>
+                 :snapSettings='snapSettings' :constraints= 'constraints' :getConnectorDefaults= 'getConnectorDefaults' @created='created' @load='load'></ejs-diagram>
     </div>
 <div id="action-description">
     <p>
@@ -190,7 +190,17 @@ provide: {
 mounted: function() {
   // Initialize diagram instance and related components
   diagramInstance = this.$refs.diagramObj.ej2Instances;
-  diagramInstance.fitToPage();
+},
+methods: {
+  created() {
+    this.diagramCreated = true;
+    setTimeout(() => diagramInstance.fitToPage(), 10);
+  },
+  load() {
+    if (this.diagramCreated) {
+      diagramInstance.fitToPage();
+    }
+  }
 }
 }
 

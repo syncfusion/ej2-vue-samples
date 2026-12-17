@@ -3,59 +3,59 @@
   <div class="col-lg-9 control-section">
     <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :snapSettings='snapSettings' :rulerSettings='rulerSettings' :tool='tool'></ejs-diagram>
   </div>
-  <div class="col-lg-3 property-section diagram-drawingTool">
-    <div class="property-panel-header">
-      Properties
+    <div class="col-lg-3 property-section diagram-drawingTool">
+        <div class="property-panel-header">
+          Properties
+        </div>
+        <div class="row  property-panel-content" id="appearance" ref="appearanceInstance" >
+          <div class="row row-header" style="padding-top: 10px">
+            Shapes
+          </div>
+          <div class="row" style="padding-top: 8px">
+            <div title="Retangle" class="image-pattern-style e-selected-style" id="shape1" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_1.png); margin-right: 3px">
+            </div>
+            <div title="Ellipse" class="image-pattern-style" id="shape2" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_2.png); margin: 0px 3px">
+            </div>
+            <div title="Hexagon" class="image-pattern-style" id="shape3" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_3.png);">
+            </div>
+          </div>
+          <div class="row" style="padding-top: 8px">
+            <div title="Pentagon" class="image-pattern-style" id="shape4" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_4.png); margin-right: 3px">
+            </div>
+            <div title="Triangle" class="image-pattern-style" id="shape5" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_5.png); margin: 0px 3px">
+            </div>
+            <div title="Path" class="image-pattern-style" id="path" style="background-image: url(src/diagram/Images/drawingTool/DrawingTool_6.png);">
+            </div>
+          </div>
+          <div class="row" style="padding-top: 8px">
+            <div title="Image" class="image-pattern-style" id="image" style="background-image: url(src/diagram/Images/drawingTool/DrawingTool_7.png); margin-right: 3px">
+            </div>
+            <div title="SVG" class="image-pattern-style" id="svg" style="background-image: url(src/diagram/Images/drawingTool/DrawingTool_8.png); margin: 0px 3px">
+            </div>
+            <div title="Text" class="image-pattern-style" id="text" style="background-image: url(src/diagram/Images/drawingTool/DrawingTool_9.png);">
+            </div>
+          </div>
+          <div class="row row-header" style="padding-top: 10px">
+            Connector
+          </div>
+          <div class="row" style="padding-top: 8px">
+            <div class="image-pattern-style" id="straight" style="background-image: url(src/diagram/Images/drawingTool/connector/Connectors_1.png); margin-right: 3px">
+            </div>
+            <div class="image-pattern-style" id="ortho" style="background-image: url(src/diagram/Images/drawingTool/connector/Connectors_2.png); margin: 0px 3px">
+            </div>
+            <div class="image-pattern-style" id="cubic" style="background-image: url(src/diagram/Images/drawingTool/connector/Connectors_3.png); ">
+            </div>
+            <div class="image-pattern-style" id="freehand" style="background-image: url(src/diagram/Images/drawingTool/connector/FreeHand_4.png);margin-top: 5px ">
+            </div>
+          </div>
+          <div class="row" style="padding-top: 10px">
+            <ejs-checkbox id="checked"       
+                          :label='checkedlabel'
+                          :checked='checkedchecked'
+                          :change='checkedchange' ref="checkedInstance"></ejs-checkbox>
+          </div>
+        </div>
     </div>
-    <div class="row  property-panel-content" id="appearance" ref="appearanceInstance" >
-      <div class="row row-header" style="padding-top: 10px">
-        Shapes
-      </div>
-      <div class="row" style="padding-top: 8px">
-        <div title="Retangle" class="image-pattern-style e-selected-style" id="shape1" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_1.png); margin-right: 3px">
-        </div>
-        <div title="Ellipse" class="image-pattern-style" id="shape2" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_2.png); margin: 0px 3px">
-        </div>
-        <div title="Hexagon" class="image-pattern-style" id="shape3" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_3.png);">
-        </div>
-      </div>
-      <div class="row" style="padding-top: 8px">
-        <div title="Pentagon" class="image-pattern-style" id="shape4" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_4.png); margin-right: 3px">
-        </div>
-        <div title="Triangle" class="image-pattern-style" id="shape5" style="background-image: url(src/diagram/Images/drawingTool/basicshape/DrawingTool_5.png); margin: 0px 3px">
-        </div>
-        <div title="Path" class="image-pattern-style" id="path" style="background-image: url(src/diagram/Images/drawingTool/DrawingTool_6.png);">
-        </div>
-      </div>
-      <div class="row" style="padding-top: 8px">
-        <div title="Image" class="image-pattern-style" id="image" style="background-image: url(src/diagram/Images/drawingTool/DrawingTool_7.png); margin-right: 3px">
-        </div>
-        <div title="SVG" class="image-pattern-style" id="svg" style="background-image: url(src/diagram/Images/drawingTool/DrawingTool_8.png); margin:0px 3px">
-        </div>
-        <div title="Text" class="image-pattern-style" id="text" style="background-image: url(src/diagram/Images/drawingTool/DrawingTool_9.png);">
-        </div>
-      </div>
-      <div class="row row-header" style="padding-top: 10px">
-        Connector
-      </div>
-      <div class="row" style="padding-top: 8px">
-        <div class="image-pattern-style" id="straight" style="background-image: url(src/diagram/Images/drawingTool/connector/Connectors_1.png); margin-right: 3px">
-        </div>
-        <div class="image-pattern-style" id="ortho" style="background-image: url(src/diagram/Images/drawingTool/connector/Connectors_2.png); margin: 0px 3px">
-        </div>
-        <div class="image-pattern-style" id="cubic" style="background-image: url(src/diagram/Images/drawingTool/connector/Connectors_3.png); ">
-        </div>
-        <div class="image-pattern-style" id="freehand" style="background-image: url(src/diagram/Images/drawingTool/connector/FreeHand_4.png);margin-top: 5px ">
-        </div>
-      </div>
-      <div class="row" style="padding-top: 10px">
-        <ejs-checkbox id="checked"       
-                      :label='checkedlabel'
-                      :checked='checkedchecked'
-                      :change='checkedchange' ref="checkedInstance"></ejs-checkbox>
-      </div>
-    </div>
-  </div>
 <div id="action-description">
     <p>
         This sample visualizes how to build a diagram interactively using drawing tools. Continuous draw option, snapping, and undo/redo support are enabled to easily draw diagrams.

@@ -1,0 +1,62 @@
+<template>
+    <div class="col-lg-12 control-section">
+        <div id="action-description">
+            <p>
+                This sample demonstrates the Data Grid find and highlight feature. It enables efficient searching and highlights matching values across multiple columns, improving data visibility and navigation within the grid.
+            </p>
+        </div>
+        <div>
+            <ejs-grid :dataSource="data" height="400" :allowSorting="true" :toolbar="toolbar" :findSettings="findSettings">
+                <e-columns>
+                    <e-column field="projectId" headerText="Project ID" width="130" textAlign="Right"></e-column>
+                    <e-column field="project" headerText="Project" width="180"></e-column>
+                    <e-column field="team" headerText="Team" width="180"></e-column>
+                    <e-column field="stage" headerText="Stage" width="140"></e-column>
+                    <e-column field="latestUpdate" headerText="Latest Update" width="240"></e-column>
+                    <e-column field="owner" headerText="Owner" width="150"></e-column>
+                </e-columns>
+            </ejs-grid>
+        </div>
+        <div id="description">
+            <p>
+                The Data Grid provides a built-in find and highlight feature that helps users quickly locate relevant information within displayed records. This demo demonstrates how the toolbar's <code>Find</code> option integrates with the
+                <code><a target="_blank" class="code" href="https://ej2.syncfusion.com/documentation/api/grid/find">find</a></code>
+                method, allowing users to search for matching content and automatically highlight the results for improved visibility.
+            </p>
+            <p style="font-weight: 500"><strong>Injecting Module:</strong></p>
+            <p>
+                Data Grid features are organized as individual modules to optimize application size and performance. To enable the toolbar-based <code>Find</code> feature, inject both the <code>Toolbar</code> and <code>Find</code> modules into the Data Grid component.
+            </p>
+            <p>
+                More information on the find and highlight configuration can be found in this
+                <a target="_blank" href="https://help.syncfusion.com/grid-sdk/typescript/data-grid/find-and-highlight">documentation section</a>.
+            </p>
+            <p>
+                Looking for the full Vue Data Grid component overview, features, pricing, and documentation? Visit our
+                <a target="_blank" href="https://www.syncfusion.com/vue-components/vue-data-grid">Vue Data Grid component</a> page.
+            </p>
+        </div>
+    </div>
+</template>
+<script lang="ts">
+import { GridComponent, ColumnsDirective, ColumnDirective, Find, Sort, Toolbar } from "@syncfusion/ej2-vue-grids";
+import { projectData } from "./data-source";
+
+export default {
+    components: {
+        "ejs-grid": GridComponent,
+        "e-column": ColumnDirective,
+        "e-columns": ColumnsDirective
+    },
+    data: () => {
+        return {
+            data: projectData,
+            toolbar: ["Find"],
+            findSettings: { key: 'Design', caseSensitive: false }
+        };
+    },
+    provide: {
+        grid: [Find, Sort, Toolbar]
+    }
+};
+</script>

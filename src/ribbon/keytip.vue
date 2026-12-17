@@ -654,6 +654,7 @@ body[class*="high"].e-bigger #pictureList .e-list-header {
 
 #default #header_footer .e-ribbon-group-overflow-ddb {
   min-width: 10ch;
+  height: 85px;
 }
 
 @font-face {

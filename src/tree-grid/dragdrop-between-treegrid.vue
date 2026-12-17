@@ -8,7 +8,7 @@
     <div class="treegrids-container" >
       <div class="treegrid-wrapper">
         <ejs-treegrid id='TreeGrid' :dataSource='srcData' childMapping='subtasks' :treeColumnIndex='1' :height='380' :allowRowDragAndDrop="true" :allowPaging="true" :pageSettings="pageOptions" :allowSelection="true" 
-            :selectionSettings="selectionOptions" :rowDropSettings="srcDropOptions" >
+            :selectionSettings="selectionOptions" :rowDropSettings="firstTree" >
             <e-columns>
                  <e-column field='taskID' headerText='Task ID' :isPrimaryKey='true' textAlign='Right' width=90></e-column>
                     <e-column field='taskName' headerText='Task Name' textAlign='Left' width=180></e-column>
@@ -19,7 +19,7 @@
 
         <div class="treegrid-wrapper">
         <ejs-treegrid id='DestGrid' :dataSource='destData' :allowPaging="true" childMapping='subtasks' :treeColumnIndex='1' :pageSettings="pageOptions" :allowSelection="true"
-            :allowRowDragAndDrop="true" :selectionSettings="selectionOptions" :rowDropSettings="destDropOptions">
+            :allowRowDragAndDrop="true" :selectionSettings="selectionOptions" :rowDropSettings="secondTree">
             <e-columns>
                <e-column field='taskID' headerText='Task ID' :isPrimaryKey='true' textAlign='Right' width=90></e-column>
                     <e-column field='taskName' headerText='Task Name' textAlign='Left' width=180></e-column>
@@ -40,7 +40,7 @@
             </a></code> component's <code>
                 <a target="_blank" class="code"
                 href="https://ej2.syncfusion.com/vue/documentation/api/treegrid/rowDropSettings/#targetid">
-                targetID </a></code> property specifies the target onto which the Tree Grid rows should be dropped.</p>
+                targetID </a></code> property accepts an array of TreeGrid IDs. This demo uses <code>['destTree']</code> as its target; additional IDs can be provided to support multiple drop targets.</p>
 
           <p>For the row drag and drop feature to function correctly, it's essential to have a primary key column. To define this primary key, ensure that <code><a target="_blank" class="code"
             href="https://ej2.syncfusion.com/vue/documentation/api/treegrid/column/#isprimarykey">
@@ -97,8 +97,8 @@ export default {
       destData: [],
       pageOptions: { pageCount: 2 },
       selectionOptions: { type: "Multiple" },
-      srcDropOptions: { targetID: "DestGrid" },
-      destDropOptions: { targetID: "TreeGrid" },
+      firstTree: { targetID: ["DestGrid"] },
+      secondTree: { targetID: ["TreeGrid"] },
     };
   },
   provide: {

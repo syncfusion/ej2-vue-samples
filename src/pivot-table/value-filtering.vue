@@ -43,6 +43,17 @@
                     </div>
                 </td>
             </tr>
+            <tr class="modecls" style="height: 50px; display: none">
+                <td>
+                    <div>Mode:
+                    </div>
+                </td>
+                <td style="padding-bottom: 16px">
+                    <div>
+                        <ejs-dropdownlist id='value-mode' ref="mode" :dataSource='modes' :fields='modeFields' value="Items" width='100%' :change='onModeChange'></ejs-dropdownlist>
+                    </div>
+                </td>
+            </tr>
             <tr class="input1cls" style="height: 50px">
                 <td>
                     <div>Value 1:
@@ -94,6 +105,13 @@
         Value filtering can be applied either through code-behind or UI. To achieve this in code-behind, use the
         <code> filterSettings</code> object in the pivot table along with the following properties.
     </p>
+    <p>
+        When the <b>Top</b> or <b>Bottom</b> condition is selected, the <b>Mode</b> dropdown list is displayed. Choose
+        <b>Items</b> to show the top or bottom N members, or <b>Percentage</b> to show the members that fall within the
+        top or bottom N percent (an integer from 1 to 100) of the grand totals, or <b>Sum</b> to show the members whose
+        cumulative grand total reaches the specified value. For example, select "Top", choose
+        "Percentage" and enter "10" to view the top 10 percent of the members.
+    </p>
     <table>
         <tr>
             <td style="vertical-align: top;padding: 10px 0;width: 100px">
@@ -131,6 +149,13 @@
             </td>
             <td>For conditions like "between" and "not between", this option will be enabled. Enter both start and end value to view the filter result. For example, enter "9590" and "17500" to filter the grand totals within this range.</td>
         </tr>
+        <tr>
+            <td style="vertical-align: top;padding: 4px 0;">
+                <code>mode :</code>
+            </td>
+            <td>Applicable for "Top" and "Bottom" conditions. Set "Items" (default) to treat value1 as a member count,
+                "Percent" to treat value1 as a percentage between 1 and 100, or "Sum" to treat value1 as a cumulative total.</td>
+        </tr>
     </table>
     <br />
     <p>
@@ -150,7 +175,7 @@
 </div>
 </template>
 <script lang="ts">
-import { PivotViewComponent, Operators, IDataSet } from "@syncfusion/ej2-vue-pivotview";
+import { PivotViewComponent, Operators, IDataSet, TopBottomMode } from "@syncfusion/ej2-vue-pivotview";
 import { ButtonComponent } from "@syncfusion/ej2-vue-buttons";
 import {
   DropDownListComponent,
@@ -187,13 +212,24 @@ let measures: { [key: string]: Object }[] = [
   { value: "Amount", text: "Sold Amount" }
 ];
 let measureFields: object = { text: "text", value: "value" };
+let modes: { [key: string]: Object }[] = [
+  { value: "Items", text: "Items" },
+  { value: "Percent", text: "Percentage" },
+  { value: "Sum", text: "Sum" }
+];
+let modeFields: object = { text: "text", value: "value" };
+
+function isTopBottom(condition: string): boolean {
+  return condition === "Top" || condition === "Bottom";
+}
 
 function setFilters(
   fieldName: string,
   measureName: string,
   condition: Operators,
   operand1: string,
-  operand2: string
+  operand2: string,
+  mode?: string
 ) {
   fieldCollections[fieldName] = {
     name: fieldName,
@@ -201,7 +237,8 @@ function setFilters(
     type: "Value",
     condition: condition,
     value1: operand1,
-    value2: operand2
+    value2: operand2,
+    mode: isTopBottom(condition) ? (mode || "Items") as TopBottomMode : undefined
   };
 }
 
@@ -239,6 +276,8 @@ export default {
       fields: fields,
       measures: measures,
       measureFields: measureFields,
+      modes: modes,
+      modeFields: modeFields,
       operators: operators,
       showClearButton: false,
       enableSelectionOrder: false,
@@ -261,6 +300,7 @@ export default {
         var operatorddl = ((this as any).$refs.conditions).ej2Instances;
         var valueInput1 = ((this as any).$refs.value1).ej2Instances;
         var valueInput2 = ((this as any).$refs.value2).ej2Instances;
+        var modeddl = ((this as any).$refs.mode).ej2Instances;
       let filterOptions: FilterModel[] = [];
       filterOptions = [{
           name: fieldsddl.value,
@@ -268,7 +308,8 @@ export default {
           measure: measuresddl.value,
           condition: operatorddl.value,
           value1: valueInput1.value === null ? 1 : valueInput1.value,
-          value2: valueInput2.value === null ? 1 : valueInput2.value
+          value2: valueInput2.value === null ? 1 : valueInput2.value,
+          mode: isTopBottom(operatorddl.value) ? modeddl.value as TopBottomMode : undefined
       }];
       pivotObj.dataSourceSettings.filterSettings = filterOptions;
     },
@@ -288,8 +329,9 @@ export default {
       if (fieldCollections[args.value as string]) {
         measuresddl.value = fieldCollections[args.value as string].measure;
         operatorddl.value = fieldCollections[args.value as string].condition;
+        ((this as any).$refs.mode).ej2Instances.value = fieldCollections[args.value as string].mode || "Items";
       } else {
-        setFilters(args.value as string, "In_Stock", "DoesNotEquals", "", "");
+        setFilters(args.value as string, "In_Stock", "DoesNotEquals", "", "", "Items");
         operatorddl.value = "DoesNotEquals";
         measuresddl.value = "In_Stock";
       }
@@ -304,12 +346,15 @@ export default {
       } else {
         (document.querySelector(".input2cls") as HTMLElement).style.display = "none";
       }
+      (document.querySelector(".modecls") as HTMLElement).style.display = isTopBottom(args.value as string) ? "" : "none";
+      var modeddl = ((this as any).$refs.mode).ej2Instances;
       setFilters(
         fieldsddl.value as string,
         measuresddl.value as string,
         args.value as Operators,
         valueInput1.value,
-        valueInput2.value
+        valueInput2.value,
+        modeddl.value as string
       );
     },
     onValue1Change: function(e: NumericEventArgs) {
@@ -323,7 +368,8 @@ export default {
         measuresddl.value as string,
         operatorddl.value as Operators,
         (e?.value as number)?.toString(),
-        valueInput2?.value?.toString()
+        valueInput2?.value?.toString(),
+        ((this as any).$refs.mode).ej2Instances.value as string
       );
     },
     onValue2Change: function(e: NumericEventArgs) {
@@ -338,6 +384,23 @@ export default {
         operatorddl.value as Operators,
         valueInput1?.value?.toString(),
         (e?.value as number)?.toString(),
+        ((this as any).$refs.mode).ej2Instances.value as string
+      );
+    },
+    onModeChange: function(args: ChangeEventArgs) {
+      var measuresddl = ((this as any).$refs.measures).ej2Instances;
+      var fieldsddl = ((this as any).$refs.fields).ej2Instances;
+      var operatorddl = ((this as any).$refs.conditions).ej2Instances;
+      var valueInput1 = ((this as any).$refs.value1).ej2Instances;
+      var valueInput2 = ((this as any).$refs.value2).ej2Instances;
+      valueInput1.placeholder = args.value === "Percent" ? "Example: 10 (1 to 100)" : args.value === "Sum" ? "Example: 20000" : "Example: 5";
+      setFilters(
+        fieldsddl.value as string,
+        measuresddl.value as string,
+        operatorddl.value as Operators,
+        valueInput1?.value?.toString(),
+        valueInput2?.value?.toString(),
+        args.value as string
       );
     }
   }

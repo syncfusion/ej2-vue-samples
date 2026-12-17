@@ -91,6 +91,7 @@ export default {
   },
   methods: {
       load: function (args) {
+          loadChartTheme(args);
           this.clearInterval();
           this.intervalId = setInterval(() => {
               var container = document.getElementById('UpdateData');

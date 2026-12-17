@@ -101,7 +101,7 @@
         "description": "This demo explains how to hide or show the columns of Tree Grid dynamically using Syncfusion<sup>®</sup> Essential JS2 Tree Grid methods."
      },
      {
-      "url":"checkbox-column", "name": "Checkbox Column", "category":"Columns", "type": "update" , "api":{"TreeGrid":["dataSource","childMapping","allowPaging","columns","treeColumnIndex"] },
+      "url":"checkbox-column", "name": "Checkbox Column", "category":"Columns", "api":{"TreeGrid":["dataSource","childMapping","allowPaging","columns","treeColumnIndex"] },
       "description": "This demo explains how the hierarchy selection between the records using column checkboxes in Essential<sup>®</sup> TypeScript Tree Grid control."
    },
    {  
@@ -109,7 +109,7 @@
       "description": "This demo for Essential<sup>®</sup> JS 2 Tree Grid control shows the usage of the row template feature. We have rendered each Tree Grid row using template."
      },
      {  
-      "url":"dragdrop-between-treegrid", "name": "Drag And Drop", "category":"Rows", "api":{"TreeGrid":["dataSource","childMapping", "treeColumnIndex","height","allowRowDragAndDrop","allowPaging","allowSelection","selectionSettings"] },
+      "url":"dragdrop-between-treegrid", "name": "Drag And Drop", "category":"Rows", "type": "update", "api":{"TreeGrid":["dataSource","childMapping", "treeColumnIndex","height","allowRowDragAndDrop","allowPaging","allowSelection","selectionSettings"] },
       "description": "This demo for Essential<sup>®</sup> JS 2 Tree Grid control shows how the rows can be dragged between two Tree Grid using the row drag-and-drop feature."
      },
      {  
@@ -143,7 +143,7 @@
       "description": "This example shows how to add and edit record in the Batch mode using the Syncfusion<sup>®</sup> Essential JS2 Tree Grid control."
      },
      {
-      "url":"cell-edit", "name": "Cell Editing", "type":"new", "category": "Editing","api":{"TreeGrid":["dataSource", "childMapping", "treeColumnIndex","height", "editSettings", "toolbar", "columns"] },
+      "url":"cell-edit", "name": "Cell Editing", "category": "Editing","api":{"TreeGrid":["dataSource", "childMapping", "treeColumnIndex","height", "editSettings", "toolbar", "columns"] },
       "description": "This example shows how to add and edit record in the Cell mode using the Syncfusion<sup>®</sup> Essential JS2 Tree Grid control."
      },
      {
@@ -208,7 +208,7 @@
          "description": "This demo for Essential<sup>®</sup> JS 2 Tree Grid control shows frozen columns feature of Tree Grid with Freeze direction Left/Right."
         }, 
          {
-            "url": "dom-virtualization", "name": "DOM Virtualization", "category":"Scrolling","type":"new","api":{"TreeGrid":["dataSource","enableVirtualization","enableDomVirtualization","enableVirtualMaskRow","domVirtualizationSettings","height"] },
+            "url": "dom-virtualization", "name": "DOM Virtualization", "category":"Scrolling", "api":{"TreeGrid":["dataSource","enableVirtualization","enableDomVirtualization","enableVirtualMaskRow","domVirtualizationSettings","height"] },
             "description": "This sample demonstrates DOM virtualization in the Tree Grid component."
          },
        {

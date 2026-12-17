@@ -1,9 +1,9 @@
 <template>
     <div class="col-lg-12 control-section">
         <div class="views-aiassistview">
-            <ejs-aiassistview id="aiAssistView" ref="aiassistCustomView" :created="onCreated">
+            <ejs-aiassistview id="aiAssistView" ref="aiassistCustomView" layout="Full" :showHeader="true" :activeView="1" :created="onCreated" :showConversationHistory="false">
                 <e-views>
-                    <e-view type="Assist" name="Prompt" :viewTemplate="promptViewContent()"></e-view>
+                    <e-view type="Custom" name="Prompt" :viewTemplate="promptViewContent()"></e-view>
                     <e-view type="Custom" name="Response" iconCss="e-icons e-comment-show" viewTemplate='responseViewContent'>
                         <template v-slot:responseViewContent="{data}">
                             <div class="view-container response-view">
@@ -50,12 +50,25 @@ export default {
     data: function () {
         return {
             customViewTemplate: '<div class="view-container"><h5>Custom view content</h5></div>',
+            created: false,
+            generating: false,
             suggestions: data['defaultSuggestions'],
             prompts: data['defaultPromptResponseData'],
         };
     },
     methods: {
+        selectTab: function (index) {
+            var viewsAIAssistView = this.$refs.aiassistCustomView.ej2Instances;
+            if (viewsAIAssistView.activeView !== index) {
+                viewsAIAssistView.activeView = index;
+                viewsAIAssistView.dataBind();
+            }
+        },
         onCreated: function () {
+            if (this.created) {
+                return;
+            }
+            this.created = true;
             var viewsAIAssistView = this.$refs.aiassistCustomView.ej2Instances;
             var textareaObj = new TextArea({
                 placeholder: "Enter your prompt...",
@@ -69,21 +82,24 @@ export default {
             var generateBtn = new Button({ cssClass: 'e-primary generate-btn', content:'Generate Prompt', disabled: true }, '#generateBtn');
             generateBtn.element.addEventListener('click', () => {
                 var promptValue = textareaObj.value;
-                if (promptValue) {
+                if (promptValue && !this.generating) {
+                    this.generating = true;
                     textareaObj.value = '';
                     generateBtn.disabled = true;
-                    viewsAIAssistView.activeView = 1;
-                    viewsAIAssistView.dataBind();   
                     this.updateResponseView(promptValue);
+                    this.selectTab(2);
                 }
             });
 
-            viewsAIAssistView.element.querySelector('.view-container .suggestions').addEventListener('click', function(e) {
-                if (e.target.classList.contains('suggestion-item')) {
-                    textareaObj.value = e.target.textContent;
-                    generateBtn.disabled = false;
-                }
-            });
+            var suggestionsList = viewsAIAssistView.element.querySelector('.view-container .suggestions');
+            if (suggestionsList) {
+                suggestionsList.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('suggestion-item')) {
+                        textareaObj.value = e.target.textContent;
+                        generateBtn.disabled = false;
+                    }
+                });
+            }
         },
         promptViewContent: function() {
             var suggestionsElem = '';
@@ -98,7 +114,7 @@ export default {
         },
         updateResponseView: function (prompt) {
             var viewsAIAssistView = this.$refs.aiassistCustomView.ej2Instances;
-            var responseView = viewsAIAssistView.element.querySelector('.view-container');
+            var responseView = viewsAIAssistView.element.querySelector('.response-view');
             var separatorElem = '<hr style="height: 1px;margin: 0;">';
             var responseItemElem = `<div class="responseItemContent e-card">
                                         <div class="response-header"><b>Prompt:</b> ${prompt}</div>${separatorElem}
@@ -121,6 +137,7 @@ export default {
                 var foundPrompt = this.prompts.find((promptObj) => promptObj.prompt === prompt);
                 var defaultResponse = 'For real-time prompt processing, connect the AI AssistView control to your preferred AI service, such as OpenAI or Azure Cognitive Services. Ensure you obtain the necessary API credentials to authenticate and enable seamless integration.';
 
+                this.generating = false;
                 var response = foundPrompt ? foundPrompt.response : defaultResponse;
                 responseView.children[0].querySelector('.content').innerHTML = response;
                 var copyBtn = responseView.children[0].querySelector('#copyBtn');

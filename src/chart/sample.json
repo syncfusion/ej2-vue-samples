@@ -347,7 +347,6 @@
     {
         "url": "stacked-smart-labels",
         "name": "Stacked Smart Labels",
-        "type": "new",
         "description": "This demo for Essential JS2 Chart control shows how to render stacked columns with smart labels.",
         "category": "Bar Charts",
         "sourceFiles": [
@@ -495,6 +494,7 @@
     {
         "url": "smart-labels",
         "name": "Smart Labels",
+        "type": "update",
         "description": "This demo for Essential JS2 Chart control shows how to arrange the labels smartly without overlapping with each other.",
         "category": "Accumulation Charts",
         "sourceFiles": [
@@ -764,6 +764,16 @@
         "category": "Benchmark",
         "sourceFiles": [
             {"displayName": "chart-performance.vue", "path": "./src/chart/chart-performance.vue"}
+        ]
+    },
+    {
+        "url": "webgl-rendering",
+        "name": "WebGL Rendering",
+        "type": "new",
+        "description": "This demo for Essential JS2 Chart control shows WebGL boosted rendering of up to 25 million simulated vibration samples with selectable points, series type and count.",
+        "category": "Benchmark",
+        "sourceFiles": [
+            {"displayName": "webgl-rendering.vue", "path": "./src/chart/webgl-rendering.vue"}
         ]
     },
     {
@@ -1039,13 +1049,32 @@
         ]
     },
     {
+        "url": "decimal-intervals",
+        "name": "Decimal Intervals",
+        "type": "new",
+        "description": "This demo for Essential JS2 Chart control shows how the allowDecimals property keeps axis labels as whole numbers.",
+        "category": "Chart Axes",
+        "sourceFiles": [
+            {"displayName": "decimal-intervals.vue", "path": "./src/chart/decimal-intervals.vue"}
+        ]
+    },
+    {
         "url": "multi-axis-combination",
         "name": "Multi Axis Combination",
-        "type": "new",
         "description": "This demo for Essential JS2 Chart control demonstrates how to render multiple axes in chart.",
         "category": "Chart Axes",
         "sourceFiles": [
             {"displayName": "multi-axis-combination.vue", "path": "./src/chart/multi-axis-combination.vue"}
+        ]
+    },
+    {
+        "url": "axis-break",
+        "name": "Axis Break",
+        "description": "This demo for Essential JS2 Chart control shows how to hide a range of axis values that contains no data points using axis breaks.",
+        "category": "Chart Axes",
+        "type": "new",
+        "sourceFiles": [
+            {"displayName": "axis-break.vue", "path": "./src/chart/axis-break.vue"}
         ]
     },
     {
@@ -1103,6 +1132,16 @@
         ]
     },
     {
+        "url": "smart-data-labels",
+        "name": "Smart Data Labels",
+        "type": "new",
+        "description": "This demo for Essential JS2 Chart control shows how smart data labels reposition colliding labels, hide overlaps and skip duplicate labels on a solar share chart.",
+        "category": "Chart Customization",
+        "sourceFiles": [
+            {"displayName": "smart-data-labels.vue", "path": "./src/chart/smart-data-labels.vue"}
+        ]
+    },
+    {
         "url": "tooltip-template",
         "name": "Tooltip Template",
         "description": "This demo for Essential JS2 Chart control shows how to render and configure the tooltip template.",
@@ -1123,7 +1162,8 @@
     {
         "url": "empty-point",
         "name": "Empty Points",
-        "description": "This demo for Essential JS2 Chart control shows how to render and configure the empty points.",
+        "type": "update",
+        "description": "This demo shows how the Chart control handles missing X category values and missing Y values using emptyPointSettings in series.",
         "category": "Chart Customization",
         "sourceFiles": [
             {"displayName": "empty-point.vue", "path": "./src/chart/empty-point.vue"}

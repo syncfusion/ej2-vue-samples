@@ -48,7 +48,7 @@
                         <label :for="`form-renderer-control-${data.fieldData.id}`" class="custom-checkbox">
                             <input :id="`form-renderer-control-${data.fieldData.id}`" :name="data.fieldData.name"
                                 type="checkbox" @change="setFieldValue(data, $event, true)" />
-                            {{ data.fieldData.label }}
+                            <span>{{ data.fieldData.label }}</span>
                         </label>
                     </template>
 
@@ -169,5 +169,23 @@ function setFieldValue(data: any, event: Event, isCheckbox = false) {
 
 #form-renderer-control .form-group {
     margin-bottom: 0px;
+}
+.custom-checkbox {
+    display: inline-flex;
+    gap: 8px;
+    line-height: 1.5;
+    font-weight: normal;
+}
+
+.custom-checkbox input[type="checkbox"] {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+ .fluent2 #form-renderer-control-message:focus,
+ .fluent2-dark #form-renderer-control-message:focus {
+    border-bottom-width: calc(var(--e-border) * 0.125);
 }
 </style>

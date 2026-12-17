@@ -76,7 +76,7 @@
     </ejs-dialog>
 
     <ejs-pivotview id="PivotView" ref="pivot" :dataSourceSettings="dataSourceSettings" width="100%" :height="500"
-      :showFieldList="true" :allowCalculatedField="true" :showToolbar="true" :allowNumberFormatting="true" :allowConditionalFormatting="true" :allowPdfExport="true" :allowExcelExport="true" :toolbar="toolbarOptions"
+      :showFieldList="true" :allowCalculatedField="true" :showToolbar="true" :allowNumberFormatting="true" :allowConditionalFormatting="true" :allowPdfExport="true" :allowExcelExport="true" :allowHtmlExport="true" :allowImageExport="true" :toolbar="toolbarOptions"
       :toolbarRender="toolbarRender" :dataBound="onDataBound" :enginePopulated="onEnginePopulated"
       :displayOption="{ view: 'Both' }" :gridSettings="{ columnWidth: 120 }">
       <e-columns></e-columns>
@@ -86,7 +86,8 @@
 <div id="action-description">
     <p>This sample showcases how to dynamically load data from multiple data sources in the Pivot Table, including
       local and remote JSON/CSV files, as well as an OLAP(XMLA) data source via customized toolbar menu options.
-      Additionally, you can save and reload Pivot Table report(s) as JSON files for future analysis.</p>
+      Additionally, you can save and reload Pivot Table report(s) as JSON files for future analysis and export the
+      Pivot Table to Excel, CSV, PDF, HTML, and image formats.</p>
   </div>
   <div id="description">
     <p>
@@ -163,6 +164,9 @@
       formatting, aggregations, and more. In this example, the report configurations are saved excluding the data
       source, but you can customize this behavior as needed.
     </p>
+    <h4>Export a Pivot Table:</h4>
+    <p>Use the Pivot Table toolbar's <strong>Export</strong> option to export the current report to Excel, CSV, PDF,
+      HTML, PNG, JPEG, or SVG.</p>
     <br />
     <p>More information on the Essential® JS2 Pivot Table can be found in these <a target="_blank"
         href="https://ej2.syncfusion.com/vue/documentation/pivotview/data-binding">Data Binding</a> and
@@ -184,6 +188,7 @@ CalculatedField,
 NumberFormatting,
 PDFExport,
 ExcelExport,
+HtmlExport,
 ConditionalFormatting,
 IDataSet,
 IDataOptions
@@ -788,7 +793,7 @@ methods: {
   }
 },
 provide: {
-  pivotview: [FieldList, Toolbar, CalculatedField, PDFExport, ExcelExport, ConditionalFormatting, NumberFormatting]
+  pivotview: [FieldList, Toolbar, CalculatedField, PDFExport, ExcelExport, HtmlExport, ConditionalFormatting, NumberFormatting]
 }
 });
 </script>

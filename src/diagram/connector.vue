@@ -1,8 +1,8 @@
 <template>
-<div class="control-section diagram-connector">
+<div class="diagram-connector">
 <div class="col-lg-8 control-section">
     <div class="content-wrapper">
-        <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors='connectors' :selectionChange="selectionChange"  :layout='layout' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :setNodeTemplate='setNodeTemplate'></ejs-diagram>
+        <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors='connectors' :selectionChange="selectionChange"  :layout='layout' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :setNodeTemplate='setNodeTemplate' @created='created' @load='load'></ejs-diagram>
     </div>
 </div>
 <div class="col-lg-4 property-section diagram-connector">
@@ -389,7 +389,6 @@ export default {
   mounted: function() {
     //let diagramObj = document.getElementById("diagram");
     diagramInstance = this.$refs.diagramObj.ej2Instances;
-    diagramInstance.fitToPage();
     diagramInstance.updateViewPort();
     connectorObject = this.$refs.appearance;
     sourceDecoratorInstance = this.$refs.sourceDecorator.ej2Instances;
@@ -445,6 +444,17 @@ export default {
         }
       }
     };
+  },
+  methods: {
+    created() {
+      this.diagramCreated = true;
+      setTimeout(() => diagramInstance.fitToPage(), 10);
+    },
+    load() {
+      if (this.diagramCreated) {
+        diagramInstance.fitToPage();
+      }
+    }
   }
 }
 

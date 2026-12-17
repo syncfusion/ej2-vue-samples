@@ -1,7 +1,7 @@
 <template>
-<div class="control-section diagram-complex-hierarchical">
+<div class="diagram-complex-hierarchical">
   <div class="col-lg-8 control-section">
-      <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :snapSettings='snapSettings' :tool='tool' :layout='layout' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :dataSourceSettings='dataSourceSettings'></ejs-diagram>
+      <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :snapSettings='snapSettings' :tool='tool' :layout='layout' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :dataSourceSettings='dataSourceSettings' @created='created' @load='load'></ejs-diagram>
   </div>
   <div class="col-lg-4 property-section diagram-complex-hierarchical">
       <div class="property-panel-header">
@@ -13,7 +13,7 @@
           </div>
           <div class="row" style="padding-top: 8px">
           <div class="row" v-for="(pattern, index) in patterns" :key="index" :style="{ paddingTop: '8px' }">
-          <div
+          <div 
             v-for="image in pattern"
             :key="image.id"
             class="image-pattern-style"
@@ -194,6 +194,15 @@ export default {
   },
 
   methods: {
+    created() {
+      this.diagramCreated = true;
+      setTimeout(() => diagramInstance.fitToPage(), 10);
+    },
+    load() {
+      if (this.diagramCreated) {
+        diagramInstance.fitToPage();
+      }
+    },
     getNodeDefaults(node) {
       node.width = 40;
       node.height = 40;
@@ -251,7 +260,6 @@ export default {
   },
   mounted: function() {
     diagramInstance = this.$refs.diagramObj.ej2Instances;
-    diagramInstance.fitToPage();
   }
 }
 

@@ -748,6 +748,7 @@ body[class*="high"].e-bigger #pictureList .e-list-header {
 
 #header_footer .e-ribbon-group-overflow-ddb {
     min-width: 10ch;
+    height: 85px;
 }
 
 @font-face {
@@ -783,6 +784,7 @@ body[class*="high"].e-bigger #pictureList .e-list-header {
 .gallery-ribbon-section [class*="e-ribbon-"] .sf-icon-reuse:before { content: "\e70f";}
 .gallery-ribbon-section [class*="e-ribbon-"] .sf-icon-editor:before { content: "\e70a";}
 .gallery-ribbon-section [class*="e-ribbon-"] .sf-icon-word:before { content: "\e70d";}
+
 
 .bootstrap5\.3.e-bigger #ribbonPlaceHolder .e-toast-content:last-child {
   padding: 0px;

@@ -4,7 +4,7 @@
       <ejs-chart
         style="display:block"
         align="center"
-        :theme="theme"
+        :theme="theme" :load="load"
         id="chartcontainer"
         :title="title"
         :primaryXAxis="primaryXAxis"
@@ -143,6 +143,8 @@ export default {
   provide: {
     chart: [StackingStepAreaSeries, Legend, Highlight]
   },
-  methods: {}
+  methods: {
+    load: function (args) { loadChartTheme(args); }
+  }
 };
 </script>

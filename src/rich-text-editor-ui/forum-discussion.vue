@@ -18,6 +18,7 @@
                     <div class="rte-input">
                         <ejs-richtexteditor-ui
                             ref="editor"
+                            :extensions="extensions"
                             placeholder="Write your comment..."
                             :toolbarSettings="toolbarSettings">
                         </ejs-richtexteditor-ui>
@@ -120,7 +121,15 @@
 </template>
 
 <script>
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-vue-richtexteditor-ui';
+import {
+    RichTextEditorUIComponent,
+    basicExtension,
+    imageExtension,
+    checklistExtension,
+    tableExtension,
+    backgroundColorExtension,
+    fontColorExtension
+} from '@syncfusion/ej2-vue-richtexteditor-ui';
 
 export default {
     name: 'ForumDiscussion',
@@ -131,10 +140,16 @@ export default {
 
     data() {
         return {
+            extensions: [basicExtension, imageExtension, checklistExtension, tableExtension, backgroundColorExtension, fontColorExtension],
             userAvatar: 'src/rich-text-editor-ui/images/1.png',
             userName: 'Selma Rose',
             toolbarSettings: {
-                items: ['Bold','Italic','Underline','|','Formats','BulletFormatList','NumberFormatList','|','Link','Undo','Redo'
+                items: [
+                    'Bold', 'Italic', 'Underline', '|',
+                    'FontColor', 'BackgroundColor', '|',
+                    'Formats', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|',
+                    'Link', 'Image', 'Table', '|',
+                    'Undo', 'Redo'
                 ]
             },
             comments: [

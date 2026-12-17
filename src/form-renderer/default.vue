@@ -78,6 +78,9 @@
         padding-top: 22px !important;
         padding-bottom: 22px !important;
     }
+    .e-form-renderer .form-title h1 {
+        font-size: 36px;
+    }
 </style>
 
 <script>

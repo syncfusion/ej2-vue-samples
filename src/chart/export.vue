@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="col-lg-9 control-section sb-property-border">
-      <ejs-chart ref="chart" :theme='theme' style='display:block' align='center' id='chartcontainer' :title='title'
+      <ejs-chart ref="chart" :theme='theme' :load='load' style='display:block' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :tooltip='tooltip' :pointRender='pointRender'
         :chartArea='chartArea' :width='width' :legendSettings='legendSettings'>
         <e-series-collection>
@@ -199,6 +199,9 @@ export default {
     });
   },
   methods: {
+    load: function (args) {
+      loadChartTheme(args);
+    },
     modeChange: function (args) {
       this.exporttype = mode.value;
     },

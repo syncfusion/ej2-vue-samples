@@ -30,6 +30,26 @@
             message. The editor automatically initializes when the dialog
             opens and clears when closed.
         </p>
+        <p>
+            Because the editor is hosted inside the Dialog, the built-in editor
+            dialogs need to be stacked above the host Dialog so that they are
+            not hidden behind it.
+        </p>
+        <ul>
+            <li>
+                <code>dialogSettings.modalMode</code> - Set to <code>ModalMode.Auto</code> to use the component default
+                (modal on mobile devices, non-modal on desktop devices). This allows the built-in dialogs to be hosted
+                on the editor container on desktop, while still using a modal block on touch devices.
+            </li>
+            <li>
+                <code>dialogSettings.target</code> - Set to <code>'body'</code> to host the built-in dialogs on
+                <code>document.body</code> instead of inside the editor container.
+            </li>
+            <li>
+                <code>dialogSettings.zIndex</code> - Set to a value higher than the z-index of the host Dialog, so that the
+                built-in dialogs are rendered in front of it.
+            </li>
+        </ul>
     </div>
 </template>
 
@@ -39,8 +59,11 @@ import {
 } from '@syncfusion/ej2-popups';
 
 import {
-    RichTextEditorUI
-} from '@syncfusion/ej2-richtexteditor-ui';
+    RichTextEditorUI,
+    ModalMode,
+    basicExtension,
+    backgroundColorExtension,fontColorExtension,checklistExtension,imageExtension,tableExtension
+} from '@syncfusion/ej2-vue-richtexteditor-ui';
 
 export default {
     name: 'DialogEditor',
@@ -127,11 +150,18 @@ export default {
             dialogContent.appendChild(contentDiv);
 
             this.editorObj = new RichTextEditorUI({
+                height: 166,
+                extensions: [basicExtension,backgroundColorExtension,fontColorExtension,checklistExtension,imageExtension,tableExtension],
                 placeholder: 'Write your message...',
 
                 toolbarSettings: {
-                    items: ['Bold','Italic','Underline','|','Formats','BulletFormatList','NumberFormatList','|','Link','Undo','Redo'
+                    items: ['Bold','Italic','Underline','|','FontColor', 'BackgroundColor','|','Formats','BulletFormatList','NumberFormatList','Checklist','|','Link','Image','Table','|','Undo','Redo'
                     ]
+                },
+                dialogSettings: {
+                    modalMode: ModalMode.Auto,
+                    target: 'body',
+                    zIndex: 10001
                 }
             });
 
@@ -301,9 +331,5 @@ export default {
 
 #dialogFooter {
     padding: 12px 16px;
-}
-
-#dialogEditorContent {
-    min-height: 200px;
 }
 </style>

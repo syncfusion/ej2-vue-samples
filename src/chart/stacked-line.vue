@@ -3,7 +3,7 @@
     <div align="center">
       <ejs-chart
         style="display:block"
-        :theme="theme"
+        :theme="theme" :load="load"
         align="center"
         id="chartcontainer"
         :title="title"
@@ -202,6 +202,8 @@ export default {
   provide: {
     chart: [StackingLineSeries, Legend, Tooltip, Category, Highlight]
   },
-  methods: {}
+  methods: {
+    load: function (args) { loadChartTheme(args); }
+  }
 };
 </script>

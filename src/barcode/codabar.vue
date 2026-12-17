@@ -20,7 +20,7 @@
           class="allowedText"
           style=" margin-left: 14px;margin-right: 17px;margin-top: 14px;width: auto;height: auto;"
         >
-          <span style="font-weight: 600;">Allowed Input characters :</span> support 16 letters: 0-9, -, $, :, /, ., + and start/stop characters A-D'.
+          <span style="font-weight: 600;">Allowed Input Characters:</span> supports 16 letters: 0-9, -, $, :, /, ., + and start/stop characters A-D.
         </div>
       </div>
     </div>
@@ -245,7 +245,7 @@ padding-left: 18px;">
     </div>
     <div id="description">
       <p>
-        This sample shows a codabar with a character set of 16 letters with four start and stop characters. The `type` property can be used to set the barcode type as `Codabar`.
+        This sample shows a codabar with a character set of 16 letters with four start and stop characters. The <code>type</code> property can be used to set the barcode type as <code>Codabar</code>.
         
       </p>
 

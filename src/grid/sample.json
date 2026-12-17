@@ -52,7 +52,6 @@
             "url": "empty-record-template",
             "name": "Empty Record Template",
             "category": "Data Grid",
-            "type": "update",
             "description": "This demo for Essential JS 2 grid component demonstrates usage of template in Grid to shown element or text or image or gif icon instead of displaying the empty record message.",
             "hideOnDevice": false,
             "api": { "Grid": ["columns", "dataSource","allowPaging", "pageSettings"] }
@@ -64,8 +63,7 @@
             "description": "This demo of the Essential JS 2 Grid component showcases the visual representation of data using a chart.",
             "hideOnDevice": true,
             "api": { "Grid": ["contextMenuItems", "columns", "dataSource", "allowSelection", "selectionSettings", "contextMenuClick", "enablePropertyPanel", "allowExport", "enableRtl", "locale"] }
-        },
-          {
+        },          {
             "url": "product-catalog",
             "name": "Product Catalog",
             "category": "Product use case",
@@ -271,7 +269,6 @@
             "url": "row-number",
             "name": "Row Number",
             "category": "Rows",
-            "type": "new",
             "description": "This sample demonstrates the Row Number column feature in the Grid. The Row Number column automatically generates and displays sequential row indices, helping users quickly identify and reference records.",
             "hideOnDevice": false,
             "api": { "Grid": ["columns", "dataSource", "allowFiltering", "allowSorting", "enableVirtualization", "enableDomVirtualization", "filterSettings", "toolbar", "editSettings", "height", "rowHeight"] },
@@ -328,10 +325,33 @@
             }
         },
         {
+            "url": "flash-cell",
+            "name": "Flash Cells",
+            "category": "Editing",
+            "type": "new",
+            "description": "This sample demonstrates highlighting changed Grid cells and flashing selected cells, rows, or columns.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["dataSource", "enableHighlightOnDataChange", "highlightSettings", "editSettings", "toolbar", "allowPaging", "pageSettings", "columns"] },
+            "sourceFiles": [
+                { "displayName": "flash-cell.vue", "path": "src/grid/flash-cell.vue" }
+            ]
+        },
+        {
+            "url": "flash-cell-live",
+            "name": "Flash Cells - Live Updates",
+            "category": "Editing",
+            "type": "new",
+            "description": "This sample demonstrates automatic sensor value updates and cell highlighting controlled by a switch.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["dataSource", "enableHighlightOnDataChange", "highlightSettings", "setCellValue", "editSettings", "toolbar", "allowPaging", "pageSettings", "columns"] },
+            "sourceFiles": [
+                { "displayName": "flash-cell-live.vue", "path": "src/grid/flash-cell-live.vue" }
+            ]
+        },
+        {
             "url": "formula-cell",
             "name": "Formula Cell",
             "category": "Editing",
-            "type": "new",
             "description": "This sample demonstrates formula cells in the Grid. Use formulas to calculate values from other columns and update the calculated results automatically.",
             "hideOnDevice": false,
             "api": { "Grid": ["dataSource", "editSettings", "toolbar", "enableAutoFill", "allowPaging", "pageSettings", "selectionSettings", "columns"] },
@@ -344,6 +364,15 @@
             "name": "Command Column",
             "category": "Editing",
             "description": "This demo for Essential JS 2 grid component shows how to edit and delete records using a command column.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["columns", "dataSource"] }
+        },
+        {
+            "url": "undo-redo-editing",
+            "name": "Undo Redo Editing",
+            "type": "new",
+            "category": "Editing",
+            "description": "This demo for Essential JS 2 grid component shows how to undo and redo cell edit, add and delete operations using the toolbar.",
             "hideOnDevice": false,
             "api": { "Grid": ["columns", "dataSource"] }
         },
@@ -368,15 +397,6 @@
             ]
         },
         {
-            "url": "advanced-filter",
-            "name": "Advanced Filtering",
-            "type": "new",
-            "category": "Filtering",
-            "description": "This sample demonstrates the advanced filtering feature of the Grid.",
-            "hideOnDevice": false,
-            "api": { "Grid": ["dataSource", "enableVirtualization", "enableDomVirtualization", "allowSorting", "height", "allowAdvancedFiltering", "toolbar", "editSettings", "columns"] }
-        },
-        {
             "url": "filter-template",
             "name": "Filter Template",
             "category": "Filtering",
@@ -388,6 +408,7 @@
             "url": "filter-menu",
             "name": "Filter Menu",
             "category": "Filtering",
+            "type": "update",
             "description": "This demo for Essential JS 2 grid component demonstrates a way of filtering rows using a menu, check box, and Excel filter UI.",
             "hideOnDevice": false,
             "api": { "Grid": ["columns", "dataSource", "allowFiltering", "allowSorting"] },
@@ -397,12 +418,39 @@
             ]
         },
         {
+            "url": "advanced-filter",
+            "name": "Advanced Filtering",
+            "category": "Filtering",
+            "description": "This sample demonstrates the advanced filtering feature of the Grid.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["dataSource", "enableVirtualization", "enableDomVirtualization", "allowSorting", "height", "allowAdvancedFiltering", "toolbar", "editSettings", "columns"] }
+        },
+        {
             "url": "searching",
             "name": "Search",
             "category": "Filtering",
+            "type": "update",
             "description": "This demo for Essential JS 2 grid component shows the content searching feature.",
             "hideOnDevice": false,
             "api": { "Grid": ["columns", "dataSource", "toolbar"] }
+        },
+        {
+            "url": "find-highlight",
+            "name": "Find and Highlight",
+            "type": "new",
+            "category": "Filtering",
+            "description": "This demo for Essential JS 2 grid component demonstrates finding and highlighting matching text in the Grid.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["columns", "dataSource", "findSettings", "toolbar", "allowSorting"] }
+        },
+        {
+            "url": "query-filter",
+            "name": "Inline Query Filtering",
+            "type": "new",
+            "category": "Filtering",
+            "description": "This sample demonstrates the inline query filter feature in the Data Grid.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["columns", "dataSource", "allowSorting", "allowFiltering", "filterSettings", "allowQueryFilter", "allowAdvancedFiltering"] }
         },
         {
             "url": "grouping",
@@ -413,6 +461,14 @@
             "api": { "Grid": ["columns", "dataSource", "allowGrouping", "allowSorting", "allowPaging"] }
         },
         {
+            "url": "expand-group-by-level",
+            "name": "Expand Group by Level",
+            "category": "Grouping",
+            "description": "This demo for Essential JS 2 grid component shows how grouped rows can be expanded by level.",
+            "type": "new",
+            "api": { "Grid": ["columns", "dataSource", "allowGrouping", "allowSorting", "allowPaging"] }
+        },
+        {
             "url": "aggregate",
             "name": "Default Aggregate",
             "category": "Aggregate",
@@ -420,6 +476,7 @@
             "hideOnDevice": false,
             "api": { "Grid": ["columns", "dataSource"] }
         },
+        
         {
             "url": "group-caption-aggregate",
             "name": "Group and Caption Aggregate",
@@ -467,6 +524,15 @@
             "description": "This demo for Essential JS 2 grid component shows how the conditional row selection feature can be used to select grid rows.",
             "hideOnDevice": false,
             "api": { "Grid": ["columns", "dataSource", "allowSelection", "selectionSettings"] }
+        },
+        {
+            "url": "prevent-deselection",
+            "name": "Prevent Deselection",
+            "type": "new",
+            "category": "Selection",
+            "description": "This sample demonstrates preventing row deselection based on the row's Priority.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["columns", "dataSource", "allowSelection", "selectionSettings", "isRowNonDeselectable"] }
         },
         {
             "url": "hierarchy-grid",
@@ -526,6 +592,7 @@
         },
         {
             "url": "dom-virtualization",
+            "type": "update",
             "name": "DOM Virtualization",
             "category": "Performance",
             "description": "This demo for Essential JS 2 grid control demonstrates DOM virtualization for high-performance rendering of large datasets with filtering, and sorting.",
@@ -639,6 +706,34 @@
             "api": { "Grid": ["columns", "dataSource", "childGrid", "toolbar"] }
         },
         {
+            "url": "sidebar-toolpanel",
+            "name": "Tool Panel",
+            "type": "new",
+            "category": "Sidebar",
+            "description": "This demo for Essential JS 2 grid component demonstrates built-in and custom sidebar tool panels for sales order data.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["dataSource", "enableToolPanel", "toolPanelSettings", "allowSorting", "allowFiltering", "allowGrouping", "allowReordering", "editSettings", "toolbar"] }
+        },
+        
+        {
+            "url": "status-bar",
+            "name": "Status Bar",
+            "category": "Statusbar",
+            "type": "new",
+            "description": "This demo for Essential JS 2 grid component shows how the status bar displays total rows, filtered rows, selected rows, and aggregate values.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["columns", "dataSource", "enableStatusBar", "statusBarSettings", "allowFiltering", "allowSorting", "allowSelection", "selectionSettings"] }
+        },
+        {
+            "url": "status-bar-custom",
+            "name": "Custom Status Bar",
+            "category": "Statusbar",
+            "type": "new",
+            "description": "This sample demonstrates custom status bar panels for total data count, filtered records, and selected row count.",
+            "hideOnDevice": false,
+            "api": { "Grid": ["columns", "dataSource", "enableStatusBar", "statusBarSettings", "allowFiltering", "allowSorting", "allowSelection", "selectionSettings"] }
+        },
+        {
             "url": "grid-lines",
             "name": "Grid Lines",
             "category": "Miscellaneous",
@@ -666,6 +761,7 @@
             "url": "keyboard-navigation",
             "name": "Keyboard Navigation",
             "category": "Miscellaneous",
+            "type": "update",
             "description":"This demo for Essential JS 2 grid component shows usage of various keys on grid.", 
             "hideOnDevice": false,
             "api": { "Grid": ["dataSource", "allowFiltering", "columns", "allowGrouping", "allowPaging", "allowSorting", "toolbar", "filterSettings", "pageSettings", "editSettings"] }

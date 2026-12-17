@@ -63,7 +63,7 @@
             "url": "markdown",
             "name": "Markdown Blocks",
             "category": "Use Cases",
-            "api": { "BlockEditor": ["blocks"] },
+            "api":{ "BlockEditor": ["blocks"] },
             "description": "This demo showcases Markdown-driven documentation viewer with sidebar navigation, breadcrumb, and export to Markdown.",
             "sourceFiles": [
                 { "displayName": "markdown.vue", "path":"src/block-editor/markdown.vue" }

@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-      <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
+      <ejs-chart :load='load' style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :tooltip='tooltip' :chartArea='chartArea'
         :width='width' :crosshair='crosshair' :indicators='indicators' :legendSettings='legendSettings'
         :zoomSettings='zoomSettings' :rows='rows' :axes='axes' :axisLabelRender='axisLabelRender'>
@@ -138,6 +138,7 @@ export default {
     chart: [CandleSeries, Category, LineSeries, Tooltip, DateTime, StripLine, Zoom, Logarithmic, Crosshair, AccumulationDistributionIndicator]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     axisLabelRender: function (args) {
       if (args.axis.name === 'secondary') {
         let value = Number(args.text) / 1000000000;

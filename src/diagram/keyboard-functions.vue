@@ -1,5 +1,5 @@
 <template>
-<div class="control-section diagram-keyboard">
+<div class="diagram-keyboard">
   <div class="col-lg-9 control-section">
     <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height'
      :layout='layout' :getNodeDefaults='getNodeDefaults'

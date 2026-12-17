@@ -2,7 +2,7 @@
 <div class="control-section">
     <div class="content-wrapper" style="width: 100%;">
       <!-- Configures the diagram with dynamic properties and settings -->
-      <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :mode='mode' :width='width' :height='height' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :layout='layout' :dataSourceSettings='dataSourceSettings' :tool='tool'></ejs-diagram>
+      <ejs-diagram style='display:block' @created='created' ref="diagramObj" id="diagram" :mode='mode' :width='width' :height='height' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :layout='layout' :dataSourceSettings='dataSourceSettings' :tool='tool'></ejs-diagram>
     </div>
   <div id="action-description">
   <p>
@@ -92,6 +92,11 @@ export default {
         return obj;
       },
     };
+  },
+  methods: {
+    created() {
+      this.$refs.diagramObj.ej2Instances.fitToPage();
+    }
   },
   provide: {
     diagram: [DataBinding, HierarchicalTree]

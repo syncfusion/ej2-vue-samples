@@ -2,7 +2,7 @@
   <div class="control-section">
     <div align='center'>
         <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
-            :chartArea='chartArea' :width='width' :tooltip='tooltip' :isTransposed='isTransposed' :legendSettings='legendSettings'>
+            :chartArea='chartArea' :width='width' :tooltip='tooltip' :isTransposed='isTransposed' :legendSettings='legendSettings' :load='load'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='RangeColumn' xName='country' high='high' low='low' :marker='marker' columnSpacing=0.4 :cornerRadius='cornerRadius'> </e-series>
             </e-series-collection>

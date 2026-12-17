@@ -2,7 +2,7 @@
   <div class="control-section">
     <div align="center">
       <ejs-chart id="chartcontainer" :backgroundImage="backgroundImage" :title="title" :primaryXAxis="primaryXAxis"
-        :primaryYAxis="primaryYAxis" :tooltip="tooltip" :chartArea="chartArea" :width="width" :theme="theme">
+        :primaryYAxis="primaryYAxis" :tooltip="tooltip" :chartArea="chartArea" :width="width" :theme="theme" :load="load">
         <template v-slot:myTemplate="{ data }">
           <div id="wrap">
             <table style="width:100%;  border: 1px solid black;" class="table-borderless">
@@ -135,6 +135,8 @@ export default {
   provide: {
     chart: [LineSeries, Category, Legend, Tooltip, Highlight]
   },
-  methods: {}
+  methods: {
+    load: function (args) { loadChartTheme(args); }
+  }
 };
 </script>

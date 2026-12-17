@@ -18,6 +18,7 @@
             :snapSettings="snapSettings"
             :getNodeDefaults="getNodeDefaults"
             :created="onCreated"
+            @load="load"
             :selectionChange="onSelectionChange"
             :onUserHandleMouseDown="onUserHandleMouseDown"
           ></ejs-diagram>
@@ -825,6 +826,11 @@ export default {
     this.resetWorkflow();
   },
   methods: {
+    load: function () {
+      if (this.diagramCreated) {
+        this.diagram.fitToPage();
+      }
+    },
     onCreated: function () {
       this.diagram =
         this.diagram ||
@@ -834,9 +840,10 @@ export default {
         return;
       }
 
+      this.diagramCreated = true;
       this.diagram.zoomTo({ zoomFactor: 0.45 });
 
-      this.diagram.fitToPage();
+      setTimeout(() => this.diagram.fitToPage(), 10);
       this.refreshAllContent();
     },
     onSelectionChange: function () {

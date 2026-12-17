@@ -1,51 +1,61 @@
 <template>
-<div>
-<div class="control-section ">
-   <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :rulerSettings='rulerSettings' :selectionChange='selectionChange' :selectedItems='selectedItems' :nodes='nodes' :connectors='connectors'  :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :contextMenuSettings="contextMenuSettings" :onUserHandleMouseDown="onUserHandleMouseDown"></ejs-diagram>
-</div>
-  <div class="col-lg-2 property-section diagram-property-constraints" style="float:right;margin-top:-720px; margin-right:-10px">
-            <div class="property-panel-header-constraints-constraints">
-               <p>Diagram Constraints</p>
+   <div>
+        <div class="col-lg-9 control-section ">
+            <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height'
+                :rulerSettings='rulerSettings' :selectionChange='selectionChange' :selectedItems='selectedItems'
+                :nodes='nodes' :connectors='connectors' :getNodeDefaults='getNodeDefaults'
+                :getConnectorDefaults='getConnectorDefaults' :contextMenuSettings="contextMenuSettings"
+                :onUserHandleMouseDown="onUserHandleMouseDown" @created='created' @load='load'></ejs-diagram>
+        </div>
+        <div class="col-lg-3 property-section diagram-property-constraints">
+            <div class="property-panel-header">
+                Diagram Constraints
             </div>
-            <div class="row property-panel-content" style="padding-top: 5px;margin-left:-40px">
+            <div class="row property-panel-content" style="padding-top: 5px;">
                 <div class="row">
-                   <ejs-checkbox label="Zooming" :checked="true" :change="zoomingChange"></ejs-checkbox>
+                    <ejs-checkbox label="Zooming" :checked="true" :change="zoomingChange"></ejs-checkbox>
                 </div>
                 <div class="row check-box">
-                   <ejs-checkbox label="Undo/Redo" :checked="true" :change="undoRedoChange"></ejs-checkbox>
+                    <ejs-checkbox label="Undo/Redo" :checked="true" :change="undoRedoChange"></ejs-checkbox>
                 </div>
                 <div class="row check-box">
                     <ejs-checkbox label="Editing" :checked="true" :change="editingChange"></ejs-checkbox>
                 </div>
                 <div class="row check-box">
-                   <ejs-checkbox label="Context Menu" :checked="true" :change="contextChange"></ejs-checkbox>
+                    <ejs-checkbox label="Context Menu" :checked="true" :change="contextChange"></ejs-checkbox>
                 </div>
                 <div class="row check-box">
-                   <ejs-checkbox label="Selectable" :checked="true" :change="selectableChange"></ejs-checkbox>
+                    <ejs-checkbox label="Selectable" :checked="true" :change="selectableChange"></ejs-checkbox>
                 </div>
                 <div class="row check-box">
-                   <ejs-checkbox label="Draggable" :checked="true" :change="draggableChange"></ejs-checkbox>
+                    <ejs-checkbox label="Draggable" :checked="true" :change="draggableChange"></ejs-checkbox>
                 </div>
             </div>
-            </div>
-<div id="action-description">
-  <p>
-        This sample illustrates how node constraints are used to restrict end-users from performing certain operations on nodes and connector constraints are used to restrict end-users from performing certain operation on connectors.
-    </p>
-</div>
-<div id="description">
-    <p>This sample illustrates how node constraints are used to restrict end-users from performing certain operations on nodes and connector constraints are used to restrict end-users from performing certain operation on connectors.</p>
-        <p>The <code>NodeConstraints</code> property allows you to enable or disable node behaviors like select, drag, resize, rotate, and delete.</p>
-        <p>The <code>ConnectorConstraints</code> property allows you to enable or disable connector behaviors like select, drag, delete, drag source end, and drag target end.</p>
-        <p>The <code>AnnotationConstraints</code> property allows you to enable or disable the annotation behavior, text editing.</p>
-        <p> Using the <code>DiagramConstraints</code> property, enable or disable certain features of the diagram like zoom, undo/redo, context menu, drag, and select.</p>
-</div>
-</div>
+        </div>
+
+        <div id="action-description">
+            <p>
+                This sample illustrates how node constraints are used to restrict end-users from performing certain
+                operations on nodes and connector constraints are used to restrict end-users from performing certain
+                operation on connectors.
+            </p>
+        </div>
+        <div id="description">
+            <p>This sample illustrates how node constraints are used to restrict end-users from performing certain
+                operations on nodes and connector constraints are used to restrict end-users from performing certain
+                operation on connectors.</p>
+            <p>The <code>NodeConstraints</code> property allows you to enable or disable node behaviors like select,
+                drag, resize, rotate, and delete.</p>
+            <p>The <code>ConnectorConstraints</code> property allows you to enable or disable connector behaviors like
+                select, drag, delete, drag source end, and drag target end.</p>
+            <p>The <code>AnnotationConstraints</code> property allows you to enable or disable the annotation behavior,
+                text editing.</p>
+            <p> Using the <code>DiagramConstraints</code> property, enable or disable certain features of the diagram
+                like zoom, undo/redo, context menu, drag, and select.</p>
+        </div>
+    </div>
 </template>
 <style scoped>
-.property-panel-header-constraints{
-    margin-left : -40px
-}
 .diagram-property-constraints .row{
     margin-left: 2px;
     margin-right: 0px;
@@ -330,7 +340,7 @@ export default {
   },  
   data: function() {
     return {
-      width: "80%",
+      width: "100%",
       height: "700px",
       nodes : nodes,
       connectors : connectors,
@@ -556,9 +566,19 @@ for (let j  = 0; j < diagram.connectors.length; j++) {
     diagram: [DiagramContextMenu]
   },
   mounted: function() {
-       let diagram = this.$refs.diagramObj.ej2Instances;
-       diagram.fitToPage();
+    this.diagram = this.$refs.diagramObj.ej2Instances;
+  },
+  methods: {
+    created() {
+      this.diagramCreated = true;
+      setTimeout(() => this.diagram.fitToPage(), 10);
     },
+    load() {
+      if (this.diagramCreated) {
+        this.diagram.fitToPage();
+      }
+    }
+  }
 }
 
 </script>

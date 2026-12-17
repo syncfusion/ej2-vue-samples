@@ -5,12 +5,15 @@
                 <div class="default-section">
                     <ejs-richtexteditor-ui
                         ref="editor"
+                        :extensions="extensions"
                         :value="value"
                         :valueFormat="valueFormat"
-                        :enable="enable"
-                        :readonly="readonly"
+                        :enabled="enabled"
+                        :readOnly="readOnly"
                         :enableRtl="enableRtl"
                         :enablePersistence="enablePersistence"
+                        :fullScreenMode="fullScreenMode"
+                        :toolbarSettings="toolbarSettings"
                         :saveInterval="100"
                         :change="onEditorChange">
                     </ejs-richtexteditor-ui>
@@ -25,7 +28,6 @@
 
         <div class="col-lg-4 property-section">
             <div id="property" title="Properties" class="editor-properties">
-
                 <div class="form-group">
                     <label class="form-label">Value Format</label>
 
@@ -39,18 +41,30 @@
                 </div>
 
                 <div class="form-group">
+                    <label class="form-label">Full Screen Mode</label>
+
+                    <ejs-dropdownlist
+                        :dataSource="fullScreenModeData"
+                        :fields="fields"
+                        :value="fullScreenMode"
+                        popupHeight="150px"
+                        :change="onFullScreenModeChange">
+                    </ejs-dropdownlist>
+                </div>
+
+                <div class="form-group">
                     <ejs-checkbox
-                        label="Enable"
-                        :checked="enable"
-                        :change="onEnableChange">
+                        label="Enabled"
+                        :checked="enabled"
+                        :change="onEnabledChange">
                     </ejs-checkbox>
                 </div>
 
                 <div class="form-group">
                     <ejs-checkbox
-                        label="Readonly"
-                        :checked="readonly"
-                        :change="onReadonlyChange">
+                        label="ReadOnly"
+                        :checked="readOnly"
+                        :change="onReadOnlyChange">
                     </ejs-checkbox>
                 </div>
 
@@ -69,7 +83,6 @@
                         :change="onEnablePersistenceChange">
                     </ejs-checkbox>
                 </div>
-
             </div>
         </div>
 
@@ -88,7 +101,17 @@
 </template>
 
 <script>
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-vue-richtexteditor-ui';
+import {
+    RichTextEditorUIComponent,
+    basicExtension,
+    fullScreenExtension,
+    markdownExtension,
+    backgroundColorExtension,
+    fontColorExtension,
+    imageExtension, videoExtension, audioExtension,
+    tableExtension,
+    checklistExtension
+} from '@syncfusion/ej2-vue-richtexteditor-ui';
 import { DropDownListComponent } from '@syncfusion/ej2-vue-dropdowns';
 import { CheckBoxComponent } from '@syncfusion/ej2-vue-buttons';
 
@@ -103,15 +126,38 @@ export default {
 
     data() {
         return {
+            extensions: [
+                basicExtension,
+                fullScreenExtension,
+                markdownExtension,
+                backgroundColorExtension,
+                fontColorExtension,
+                imageExtension, videoExtension, audioExtension,
+                tableExtension,
+                checklistExtension
+            ],
+
+            fullScreenMode: 'fullView',
+
+            toolbarSettings: {
+                items: [
+                    'Bold', 'Italic', 'Underline', 'Strikethrough', '|',
+                    'FontColor', 'BackgroundColor', '|',
+                    'Formats', 'BulletList', 'NumberedList', 'Checklist', '|',
+                    'Link', 'Image', 'Video', 'Audio', 'Table', '|',
+                    'Undo', 'Redo', 'FullScreen'
+                ]
+            },
+
             value: '<p>Welcome to Rich Text Editor</p>',
 
             valueFormatOutput: '',
 
             valueFormat: 'html',
 
-            enable: true,
+            enabled: true,
 
-            readonly: false,
+            readOnly: false,
 
             enableRtl: false,
 
@@ -124,7 +170,13 @@ export default {
 
             valueFormatData: [
                 { text: 'HTML', value: 'html' },
-                { text: 'JSON', value: 'json' }
+                { text: 'JSON', value: 'json' },
+                { text: 'MARKDOWN', value: 'markdown' }
+            ],
+
+            fullScreenModeData: [
+                { text: 'Full View', value: 'fullView' },
+                { text: 'Document', value: 'document' }
             ]
         };
     },
@@ -166,22 +218,29 @@ export default {
             this.log(editor.value);
         },
 
-        onEnableChange(args) {
+        onFullScreenModeChange(args) {
             const editor = this.getEditor();
-
-            editor.enable = args.checked;
+            editor.fullScreenMode = args.value;
             editor.dataBind();
-
-            this.enable = args.checked;
+            this.fullScreenMode = args.value;
         },
 
-        onReadonlyChange(args) {
+        onEnabledChange(args) {
             const editor = this.getEditor();
 
-            editor.readonly = args.checked;
+            editor.enabled = args.checked;
             editor.dataBind();
 
-            this.readonly = args.checked;
+            this.enabled = args.checked;
+        },
+
+        onReadOnlyChange(args) {
+            const editor = this.getEditor();
+
+            editor.readOnly = args.checked;
+            editor.dataBind();
+
+            this.readOnly = args.checked;
         },
 
         onEnableRtlChange(args) {

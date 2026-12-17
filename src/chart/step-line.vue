@@ -2,7 +2,7 @@
   <div class="control-section">
     <div align='center'>
         <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
-            :chartArea='chartArea' :width='width' :tooltip='tooltip' :legendSettings='legendSettings' :tooltipRender='tooltipRender'>
+            :chartArea='chartArea' :width='width' :tooltip='tooltip' :legendSettings='legendSettings' :tooltipRender='tooltipRender' :load='load'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='StepLine' xName='x' yName='y' width=3 :marker='marker'> </e-series>
             </e-series-collection>

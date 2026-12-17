@@ -10,7 +10,7 @@
           :contextMenuClick="contextMenuClick" :timelineSettings="timelineSettings" :columns="columns"
           :eventMarkers="eventMarkers" :labelSettings="labelSettings" :editDialogFields="editDialogFields"
           :projectStartDate="projectStartDate" :projectEndDate="projectEndDate"
-          :splitterSettings="splitterSettings" :allowUnscheduledTasks="true"></ejs-gantt>
+          :splitterSettings="splitterSettings" :allowUnscheduledTasks="true" :allowTaskCopyPaste="true"></ejs-gantt>
       </div>
     </div>
 
@@ -24,7 +24,7 @@
 
     <div id="description">
       <p>
-        The Gantt Chart provides a context menu that offers quick access to commonly used operations. Context menu support can be enabled by setting the <a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/gantt/index-default#contextmenuitems">contextMenuItems</a> property to <code>true</code>.
+        The Gantt Chart provides a context menu that offers quick access to commonly used operations. Context menu support is enabled by setting <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/gantt/index-default#enablecontextmenu">enableContextMenu</a> to true. Use <a target="_blank" href="https://ej2.syncfusion.com/documentation/api/gantt/index-default#contextmenuitems">contextMenuItems</a> to choose which items appear.
       </p>
       <p>Built-in context menu items are available for operations such as task editing, row addition and deletion, sorting, indentation, dependency management, and column auto-fitting. The displayed menu items are automatically adjusted based on the selected target element.</p>
       <p>Default items:</p>
@@ -55,7 +55,8 @@
         <li><code>Expand the Row</code> - Used to expand the parent row when it is in a collapsed state.</li>
         <li><code>Collapse the Row</code> - Used to collapse the parent row when it is in an expanded state.</li>
       </ul>
-      <p>When <code>allowUnscheduledTasks</code> is enabled, tasks without StartDate, EndDate, or Duration are rendered without a taskbar. Enabling the <code>allowTaskbarDraw</code> property allows these tasks to be scheduled by drawing a taskbar directly in the chart area, which automatically updates the task's scheduling values</p>
+      <p>When <code>allowUnscheduledTasks</code> is enabled, tasks without StartDate, EndDate, or Duration are rendered without a taskbar. Enabling the <code>editSettings.allowTaskbarDraw</code> property allows these tasks to be scheduled by drawing a taskbar directly in the chart area, which automatically updates the task's scheduling values</p>
+      <p>Additionally, enabling the <code>allowTaskCopyPaste</code> property allows tasks to be copied using <code>Ctrl+C</code> and pasted below the selected task using <code>Ctrl+V</code>.</p>
       <p style="font-weight: 500">Injecting Module:</p>
       <p>
           Gantt component features are segregated into individual feature-wise modules. To use selection, sort, context menu,

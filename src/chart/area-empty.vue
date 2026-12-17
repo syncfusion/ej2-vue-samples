@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart :load='load' style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width' :legendSettings='legend' :tooltip='tooltip'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='Area' xName='Period' yName='US_InflationRate' name='Andrew' width=2 opacity=0.5 :border='border' :marker='marker'> </e-series>
@@ -88,6 +88,7 @@ export default {
     chart: [AreaSeries, Legend, Category,DateTime, Highlight, Tooltip]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
   }
  
 };

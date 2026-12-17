@@ -308,6 +308,7 @@ export default {
             } else {
                 rteContainer.classList.add('e-rte-code-mirror-enabled');
                 rteContainer.classList.remove('e-source-code-enabled');
+                rteContainer.classList.remove('e-count-enabled');
                 let editorVlaue = rteInstance.element.querySelector('.e-rte-srctextarea').value;
                 if (!mirrorView) {
                     mirrorView = createElement('div', { className: 'rte-code-mirror', id: id, styles: 'display: none;' });

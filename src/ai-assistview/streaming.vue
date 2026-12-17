@@ -1,12 +1,12 @@
 <template>
     <div class="col-lg-12 control-section">
         <div class="stream-aiassistview">
-            <ejs-aiassistview id="streamAssistView" ref="streamingAIAssistView" :enableStreaming="true" :promptSuggestions="suggestion" :promptRequest="onPromptRequest" :toolbarSettings="assistToolbars" bannerTemplate="bannerTemplate">
+            <ejs-aiassistview id="streamAssistView" ref="streamingAIAssistView" conversationStorage="Memory" :promptSuggestions="suggestion" :promptRequest="onPromptRequest" bannerTemplate="bannerTemplate" :showConversationHistory="true">
                 <template v-slot:bannerTemplate="{data}">
                     <div class="banner-content">
                         <div class="e-icons e-assistview-icon"></div>
                         <h3>AI Assistance</h3>
-                        <i>Update real-time responses with chunked streaming updates.</i>
+                        <p>Update real-time responses with chunked streaming updates.</p>
                     </div>
                 </template>
             </ejs-aiassistview>
@@ -18,7 +18,7 @@
         </p>
     </div>
     <div id="description">
-        <p> In this example, the <code>AI AssistView</code> component dynamically updates responses in a streaming manner using the  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#addpromptresponse">addPromptResponse</a> method, while the  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#scrolltobottom">scrollToBottom</a> method ensures automatic scrolling. The  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> allows customization of the banner content, and  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> enables custom toolbar items, including a right-aligned Refresh button. Additionally,  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers AI-generated prompt suggestions, while  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#promptrequest">promptRequest</a> processes prompt requests when triggered.   
+        <p> In this example, the <code>AI AssistView</code> component dynamically updates responses in a streaming manner using the  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#addpromptresponse">addPromptResponse</a> method, while the  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#scrolltobottom">scrollToBottom</a> method ensures automatic scrolling. The  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> allows customization of the banner content. Additionally,  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers AI-generated prompt suggestions, while  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#promptrequest">promptRequest</a> processes prompt requests when triggered.   
         </p> 
         <p>   
         This implementation provides an interactive AI chat experience with real-time streaming updates, enhanced by built-in Markdown-to-HTML conversion using the syncfusion <code>MarkdownConverter</code>.
@@ -37,11 +37,7 @@ export default {
     data: function () {
         return {
             suggestion: data['streamingSuggestions'],
-            prompts: data['streamingPromptResponseData'],
-            assistToolbars: {
-                items: [ { iconCss: 'e-icons e-refresh', align: 'Right' } ],
-                itemClicked:  (args) => { this.toolbarItemClicked(args); }
-            }
+            prompts: data['streamingPromptResponseData']
         };
     },
     methods: {
@@ -55,13 +51,6 @@ export default {
                 this.$refs.streamingAIAssistView.ej2Instances.addPromptResponse(defaultResponse);
                 this.$refs.streamingAIAssistView.ej2Instances.promptSuggestions = this.suggestion;
             }
-        },
-        toolbarItemClicked: function (args) {
-            let defaultAiassist = this.$refs.streamingAIAssistView.ej2Instances;
-            if (args.item.iconCss === 'e-icons e-refresh') {
-                defaultAiassist.prompts = [];
-                defaultAiassist.promptSuggestions = this.suggestion;
-            }
         }
     }
 };
@@ -71,21 +60,13 @@ export default {
 <style>
 
     .stream-aiassistview {
-        height: 600px;
-        width: 60vw;
+        height: 620px;
+        width: 70vw;
         margin: 0 auto;
     }
 
         .stream-aiassistview .banner-content .e-assistview-icon:before {
             font-size: 35px;
-        }
-
-        .stream-aiassistview .banner-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            height: 330px;
-            text-align: center;
         }
 
     @media only screen and (max-width: 750px) {

@@ -1,7 +1,7 @@
 <template>
   <div class="control-section" >
      <div class="col-md-8 control-section">
-      <ejs-chart ref='chart' :theme='theme' id='chartid' :scrollEnd='scrollEnd'
+      <ejs-chart ref='chart' :theme='theme' :load='load' id='chartid' :scrollEnd='scrollEnd'
           :primaryXAxis='primaryXAxis' :tooltip='tooltip' :legendSettings='legend' :title='title' :primaryYAxis='primaryYAxis'>
           <e-series-collection>
               <e-series :dataSource='series' xName= 'x' yName= 'y' type='Line' :animation='animation'>
@@ -221,6 +221,9 @@ export default {
     chart: [LineSeries, DateTime, Legend, ScrollBar, Tooltip, Crosshair, Highlight]
   },
   methods: {
+    load: function (args) {
+      loadChartTheme(args);
+    },
     scrollEnd: function(args) {
       if (lazymodeid.value === "Range") {
         this.$refs.chart.ej2Instances.series[0].dataSource = GetDateTimeData(

@@ -3,7 +3,7 @@
     <div align='center'>
       <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea' :width='width'
-        :tooltip='tooltip' :legendSettings='legendSettings'>
+        :tooltip='tooltip' :legendSettings='legendSettings' :load='load'>
         <e-series-collection>
           <e-series :dataSource='seriesData' type='Line' xName='Country' yName='FBUser_07' name='2007' width=2
             :marker='marker'> </e-series>

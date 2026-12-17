@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="col-md-8 control-section sb-property-border">
-      <ejs-chart ref="chart" style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
+      <ejs-chart ref="chart" style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea' :pointRender='pointRender'
         :legendSettings='legendSettings' :tooltip='tooltip'>
         <e-series-collection>
@@ -211,6 +211,9 @@ export default {
   },
 
   methods: {
+    load: function (args) {
+      loadChartTheme(args);
+    },
     actionChange: function (args) {
       let axis = document.getElementById('actionId').value;
       let primaryXAxis = extend({}, this.primaryXAxis);

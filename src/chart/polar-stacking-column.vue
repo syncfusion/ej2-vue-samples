@@ -1,6 +1,6 @@
 <template>
   <div class="control-section">
-    <ejs-chart ref="chart" style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
+    <ejs-chart ref="chart" style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title'
       :primaryXAxis='primaryXAxis' :tooltip='tooltip' :legendSettings='legendSettings'>
       <e-series-collection>
         <e-series :dataSource='seriesData' :type='seriesType' xName='XValue' yName='YValue' name='6-9'
@@ -130,6 +130,7 @@ export default {
     });
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     polarType: function (args) {
       this.seriesType = SelectSeriesType.value;
     }

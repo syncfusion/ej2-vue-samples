@@ -3,16 +3,36 @@
     "directory": "form-builder",
     "ftName" :"form-builder",
     "category": "Forms",
-    "type": "preview",
+    "type": "update",
     "samples": [
         {
             "url": "default",
             "name": "Default Functionalities",
             "category": "Form Builder",
             "description": "This example demonstrates the basic form builder component that builds corresponding form.",
-            "type": "new",
+            "type": "update",
             "sourceFiles":[
                 { "displayName": "default.vue", "path":"src/form-builder/default.vue" }
+            ]
+        },
+        {
+            "url": "ai-assistant",
+            "name": "AI Assistant",
+            "category": "Form Builder",
+            "description": "This example demonstrates the AI Assistant functionality in the Form Builder component.",
+            "type": "new",
+            "sourceFiles":[
+                { "displayName": "ai-assistant.vue", "path":"src/form-builder/ai-assistant.vue" }
+            ]
+        },
+            {
+            "url": "inline-editing",
+            "name": "Inline Editing",
+            "category": "Form Builder",
+            "description": "This example demonstrates the inline editing functionality in the Form Builder component.",
+            "type": "new",
+            "sourceFiles":[
+                { "displayName": "inline-editing.vue", "path":"src/form-builder/inline-editing.vue" }
             ]
         }
     ]

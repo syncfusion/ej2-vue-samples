@@ -1,7 +1,7 @@
 <template>
 
 <div class="control-section">
-  <ejs-diagram style='display:block' id="diagram" :width='width' :height='height' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :layout='layout' :dataSourceSettings='dataSourceSettings' :tool='tool'></ejs-diagram>
+  <ejs-diagram style='display:block' ref="diagramObj" @created='created' id="diagram" :width='width' :height='height' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :layout='layout' :dataSourceSettings='dataSourceSettings' :tool='tool'></ejs-diagram>
 <div id="action-description">
     <p>
         This sample demonstrates binding remote data with the diagram using the Data Manager support.
@@ -96,6 +96,11 @@ export default {
       tool: DiagramTools.ZoomPan,
       snapSettings: { constraints: 0 }
     };
+  },
+  methods: {
+    created() {
+      this.$refs.diagramObj.ej2Instances.fitToPage();
+    }
   },
   provide: {
     diagram: [DataBinding, HierarchicalTree]

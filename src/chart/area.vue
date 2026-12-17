@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart :load='load' style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width'  :annotations='annotations'>
             <e-series-collection>
                 <e-series :dataSource='Compact' type='Area' xName='Period' yName='USD' marker='marker' :border='border'> </e-series>
@@ -237,6 +237,7 @@ export default {
     chart: [AreaSeries, Legend, DateTime, ChartAnnotation]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
    }
  
 };

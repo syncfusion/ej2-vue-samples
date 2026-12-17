@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
       <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :subTitle='subTitle'
+        <ejs-chart :load='load' style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :subTitle='subTitle'
           :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea' :width='width'
           :tooltip='tooltip' :legendSettings='legendSettings'>
           <e-series-collection>

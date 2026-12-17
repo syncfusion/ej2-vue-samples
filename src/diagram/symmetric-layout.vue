@@ -6,7 +6,7 @@
     <div class="col-lg-8 control-section">
       <div class="content-wrapper">
         <!-- Diagram component with properties -->
-        <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height'
+        <ejs-diagram style='display:block' @created='created' ref="diagramObj" id="diagram" :width='width' :height='height'
           :snapSettings='snapSettings' :tool='tool' :layout='layout' :getNodeDefaults='getNodeDefaults'
           :getConnectorDefaults='getConnectorDefaults' :dataSourceSettings='dataSourceSettings'
           :setNodeTemplate='setNodeTemplate'></ejs-diagram>
@@ -165,6 +165,11 @@ export default {
     };
   },
 
+  methods: {
+    created() {
+      this.$refs.diagramObj.ej2Instances.fitToPage();
+    }
+  },
   provide: {
     diagram: [DataBinding, SymmetricLayout]
   },

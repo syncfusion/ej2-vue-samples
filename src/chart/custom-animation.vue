@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
       <div align='center'>
-          <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+          <ejs-chart :load='load' style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
               :tooltip='tooltip' :chartArea='chartArea' :width='width' :legendSettings='legend' >
               <e-series-collection>
                   <e-series :dataSource='seriesData' type='Spline' xName='x' yName='y1' name='United States' width=3 :animation='animation1' > </e-series>
@@ -116,6 +116,7 @@ let theme = loadChartTheme();
       chart: [SplineSeries, Legend, Tooltip, Category,DateTime, Highlight, ChartAnnotation]
     },
     methods: {
+      load: function (args) { loadChartTheme(args); },
   
     }
      

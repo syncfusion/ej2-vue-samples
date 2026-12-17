@@ -189,6 +189,20 @@
             }
         },
         {
+            "url": "data-grouping",
+            "name": "Data Grouping",
+            "type": "new",
+            "description": "This demo for Essential JS2 Stock Chart control shows data grouping of 26,280 hourly OHLC points into candles of the selected interval and range.",
+            "category": "Stock Chart",
+            "api": {
+                "RangeNavigator": [
+                    "valueType",
+                    "series",
+                    "intervalType"
+                ]
+            }
+        },
+        {
             "url": "stock-events",
             "name": "Stock Events",
             "description": "This demo for Essential JS2 Stock Chart control shows the default rendering of Stock with stock events.",
@@ -204,7 +218,6 @@
         {
             "url": "live-candlestick-chart",
             "name": "Live Candlestick Chart",
-            "type": "new",
             "description": "This demo for Essential JS2 Stock Chart control shows a real-time candlestick chart driven by continuously updated local data, with setData and addPoint used to update and append candles.",
             "category": "Stock Chart",
             "api": {

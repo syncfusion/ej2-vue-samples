@@ -2,7 +2,7 @@
   <div class="control-section">
     <div align='center'>
         <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
-            :chartArea='chartArea' :width='width' :tooltip='tooltip'  :legendSettings='legendSettings'
+            :chartArea='chartArea' :width='width' :tooltip='tooltip'  :legendSettings='legendSettings' :load='load'
             :highlightMode="highlightMode"
             :highlightPattern="highlightPattern" >
             <e-series-collection>

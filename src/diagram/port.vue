@@ -1,7 +1,7 @@
 <template>
-<div class="control-section diagram-port">
+<div class="diagram-port">
 <div class="col-lg-8 control-section">
-        <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors='connectors' :selectionChange='selectionChange' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings'></ejs-diagram>
+        <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors='connectors' :selectionChange='selectionChange' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' @created='created' @load='load'></ejs-diagram>
     </div>
     <div class="col-lg-4 property-section">
     <div class="property-panel-header">
@@ -393,7 +393,6 @@ export default {
   },
   mounted: function() {
     diagramInstance = this.$refs.diagramObj.ej2Instances;
-    diagramInstance.fitToPage();
     portVisibilityDrop = this.$refs.portsVisiblityObj.ej2Instances;
     portFillDrop = this.$refs.fillObj.ej2Instances;
     portBorderDrop = this.$refs.borderObj.ej2Instances;
@@ -402,6 +401,17 @@ export default {
     portWidthNum = this.$refs.widthObj.ej2Instances;
     appearance=this.$refs.propertypanelInstance;
     diagramInstance.select([diagramInstance.nodes[0]]);
+  },
+  methods: {
+    created() {
+      this.diagramCreated = true;
+      setTimeout(() => diagramInstance.fitToPage(), 10);
+    },
+    load() {
+      if (this.diagramCreated) {
+        diagramInstance.fitToPage();
+      }
+    }
   }
 }
 

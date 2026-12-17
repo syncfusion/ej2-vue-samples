@@ -9,7 +9,6 @@
             "url": "chart-assist",
             "name": "Chart Assist",
             "category": "Chart",
-            "type": "new",
             "ignoreOnBuild": true,
             "sourceFiles": [
                 { "displayName": "chart-assist.vue", "path": "src/ai-chart/chart-assist.vue" },
@@ -24,7 +23,6 @@
             "url": "data-preprocessing",
             "name": "Data Preprocessing",
             "category": "Chart",
-            "type": "new",
             "ignoreOnBuild": true,
             "sourceFiles": [
                 { "displayName": "data-preprocessing.vue", "path": "src/ai-chart/data-preprocessing.vue" }
@@ -35,7 +33,6 @@
             "url": "stock-forecasting",
             "name": "Stock Forecasting",
             "category": "Chart",
-            "type": "new",
             "ignoreOnBuild": true,
             "sourceFiles": [
                 { "displayName": "stock-forecasting.vue", "path": "src/ai-chart/stock-forecasting.vue" }

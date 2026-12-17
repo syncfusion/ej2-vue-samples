@@ -11,8 +11,7 @@
         :speechToTextSettings="speechToTextSettings"
         :attachmentSettings="attachmentSettings"
         :footerToolbarSettings="footerToolbarSettings"
-        bannerTemplate="bannerTemplate"
-      >
+        bannerTemplate="bannerTemplate" :showConversationHistory="true">
         <template v-slot:bannerTemplate>
           <div class="banner-content">
             <div class="chatgpt-header">
@@ -32,7 +31,7 @@
           The AI AssistView in this sample showcases how a branded, lightweight assistant interface can be created using Syncfusion’s <code>AIAssistView</code> control while offering essential interaction features and UI customization options:
       </p>
       <ul>
-          <li>Configured the <code>footerToolbarSettings</code> property to add footer toolbar items on both the left and right sides of the footer.</li>
+          <li>Configured the <code>footerToolbarSettings</code> property with an inline toolbar position.</li>
           <li>Custom banner template that displays the welcoming "Where should we begin?" message.</li>
           <li>Simulated AI response handling using the <code>promptRequest</code> event.</li>
           <li>Attachment support with configurable save and remove endpoints.</li>
@@ -62,22 +61,12 @@ export default {
       speechToTextSettings: {
         enable: true
       },
+      footerToolbarSettings: {
+        toolbarPosition: 'Inline'
+      },
       attachmentSettings: {
         saveUrl: 'https://services.syncfusion.com/vue/production/api/FileUploader/Save',
         removeUrl: 'https://services.syncfusion.com/vue/production/api/FileUploader/Remove'
-      },
-      footerToolbarSettings: {
-        toolbarPosition: 'Inline',
-        items: [
-          {
-            iconCss: 'e-icons e-assist-attachment-icon',
-            align: 'Left'
-          },
-          {
-            iconCss: 'e-icons e-assist-speech-to-text',
-            align: 'Right'
-          }
-        ]
       }
     };
   },

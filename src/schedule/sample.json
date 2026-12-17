@@ -100,7 +100,6 @@
             "category": "Product Use Case",
             "ignoreOnBuild": true,
             "hideOnDevice": true,
-            "type": "new",
             "description": "This demo showcases an intelligent healthcare scheduling solution that automatically assigns unplanned appointments to qualified staff based on required skills, resource availability, workload limits, and schedule conflicts. It supports both automated scheduling and drag-and-drop assignment with built-in validation and workload balancing.",
             "api": {
                 "Schedule": [
@@ -177,6 +176,100 @@
             }
         },
         {
+            "url": "summary",
+            "name": "Multi Summary",
+            "category": "Summaries",
+            "type": "new",
+            "description": "This demo shows a multi-KPI summary row and summary column in the Vue Scheduler Day, Timeline Week and Month views. Day and Timeline Week are grouped by resource. Template-driven cells show events, hours and revenue per slot, tasks, hours and utilization per team member, and tasks per day in the Month view, helping teams spot busy and idle periods at a glance.",
+            "api": {
+                "Schedule": [
+                    "summaryRow",
+                    "summaryColumn",
+                    "group",
+                    "resources",
+                    "resourceHeaderTemplate",
+                    "views",
+                    "eventSettings",
+                    "selectedDate",
+                    "currentView",
+                    "timeScale",
+                    "firstDayOfWeek",
+                    "cssClass",
+                    "rowAutoHeight",
+                    "allowDragAndDrop",
+                    "allowResizing",
+                    "showQuickInfo",
+                    "popupOpen",
+                    "dataBound",
+                    "actionComplete"
+                ]
+            }
+        },
+        {
+            "url": "group-summary",
+            "name": "Group Summary",
+            "category": "Summaries",
+            "type": "new",
+            "description": "This demo demonstrates the Group Summary feature in the Vue Scheduler's Timeline Day, Timeline Week, and Timeline Month views with a parent-child resource hierarchy. Each hospital department row totals the appointments of its doctors using a group summary template, which is shown initially and can be limited to collapsed departments with a check box, with a tooltip on each summary cell.",
+            "api": {
+                "Schedule": [
+                    "groupSummary",
+                    "group",
+                    "resources",
+                    "resourceHeaderTemplate",
+                    "views",
+                    "eventSettings",
+                    "selectedDate",
+                    "currentView",
+                    "firstDayOfWeek",
+                    "startHour",
+                    "endHour",
+                    "timeScale",
+                    "cssClass",
+                    "rowAutoHeight",
+                    "allowDragAndDrop",
+                    "allowResizing",
+                    "showQuickInfo",
+                    "popupOpen",
+                    "eventRendered"
+                ],
+                "Methods": [
+                    "refreshSummary"
+                ],
+                "Views": [
+                    "option",
+                    "displayName",
+                    "resourceHeaderTemplate",
+                    "groupSummary"
+                ],
+                "GroupSummary": [
+                    "enable",
+                    "resource",
+                    "cellUnit",
+                    "template"
+                ],
+                "Resources": [
+                    "field",
+                    "title",
+                    "name",
+                    "allowMultiple",
+                    "dataSource",
+                    "textField",
+                    "idField",
+                    "groupIDField",
+                    "colorField"
+                ],
+                "Group": [
+                    "resources"
+                ],
+                "TimeScale": [
+                    "enable",
+                    "interval",
+                    "slotCount"
+                ]
+            }
+        },
+        {
             "url": "cascading-event-editor",
             "ignoreOnBuild": true,
             "name": "Cascading Combos",
@@ -200,6 +293,30 @@
                     "views",
                     "resources",
                     "cssClass"
+                ]
+            }
+        },
+        {
+            "url": "partner-scheduler",
+            "name": "Partner Scheduler",
+            "category": "Product Use Case",
+            "type": "new",
+            "description": "This sample demonstrates synchronized horizontal scrolling and scroll-to-target navigation between partner Scheduler instances using ScrollTracker.",
+            "api": {
+                "Schedule": [
+                    "views",
+                    "currentView",
+                    "selectedDate",
+                    "showHeaderBar",
+                    "rowAutoHeight",
+                    "resources",
+                    "group",
+                    "eventSettings",
+                    "scrollChange",
+                    "setScrollPosition",
+                    "getScrollPosition",
+                    "scrollToTarget",
+                    "actionComplete"
                 ]
             }
         },
@@ -283,9 +400,29 @@
             }
         },
         {
+            "url": "event-placement",
+            "name": "Event Placement",
+            "type": "new",
+            "category": "Appointments",
+            "description": "This demo shows the difference between slot and exact event placement in Month and Timeline Month views, with overlapping appointments grouped by resource.",
+            "api": {
+                "Schedule": [
+                    "width",
+                    "height",
+                    "cssClass",
+                    "selectedDate",
+                    "currentView",
+                    "views",
+                    "resourceHeaderTemplate",
+                    "group",
+                    "resources",
+                    "eventSettings"
+                ]
+            }
+        },
+        {
             "url": "event-buffer",
             "name": "Event Buffer",
-            "type": "new",
             "category": "Appointments",
             "description": "This demo shows how to render bufferBefore and bufferAfter alongside each appointment using a custom template on the Vue Scheduler.",
             "api": {
@@ -595,6 +732,33 @@
             }
         },
         {
+            "url": "timeline-zooming",
+            "name": "Timeline Zooming",
+            "category": "Views",
+            "type": "new",
+            "description": "This demo shows the Vue Scheduler's built-in timeline zooming feature. A Syncfusion Slider in the toolbar drives the Scheduler's zoomLevel across ten presets spanning Timeline Year, Month, Week, and Day, while the Scheduler, the Slider, and the Zoom X of 10 label stay in sync through the zoomChange actionComplete event.",
+            "api": {
+                "Schedule": [
+                    "cssClass",
+                    "width",
+                    "height",
+                    "selectedDate",
+                    "workDays",
+                    "allowDragAndDrop",
+                    "allowResizing",
+                    "headerIndentTemplate",
+                    "resourceHeaderTemplate",
+                    "zoomLevels",
+                    "zoomLevel",
+                    "toolbarItems",
+                    "group",
+                    "resources",
+                    "eventSettings",
+                    "actionComplete"
+                ]
+            }
+        },
+        {
             "url": "timeline-resource",
             "name": "Room Scheduler",
             "category": "Multiple Resources",
@@ -746,6 +910,27 @@
                     "group",
                     "resources",
                     "eventSettings"
+                ]
+            }
+        },
+        {
+            "url": "frozen-rows",
+            "name": "Frozen Rows",
+            "category": "Resource Grouping",
+            "type": "new",
+            "description": "This demo showcases the Scheduler frozen resource row capability. Selected resource rows remain fixed at the top while additional resource rows scroll independently below. This enables users to continuously monitor important resources such as managers, critical teams, VIP schedules, or high-priority workstreams in large scheduling environments.",
+            "api": {
+                "Schedule": [
+                    "group",
+                    "resources",
+                    "resourceHeaderTemplate",
+                    "eventSettings",
+                    "selectedDate",
+                    "currentView",
+                    "views",
+                    "allowDragAndDrop",
+                    "allowResizing",
+                    "rowAutoHeight"
                 ]
             }
         },
@@ -1050,6 +1235,44 @@
             }
         },
         {
+            "url": "event-styles",
+            "name": "Event Styles",
+            "category": "Appointments",
+            "type": "new",
+            "description": "This demo showcases the different ways of styling the events that are displayed on Scheduler by making use of the eventRendered event, with support for multiple event styles while keeping the resource color intact.",
+            "api": {
+                "Schedule": [
+                    "eventSettings",
+                    "eventRendered",
+                    "resources",
+                    "group",
+                    "timeScale",
+                    "selectedDate",
+                    "currentView",
+                    "cssClass"
+                ]
+            }
+        },
+        {
+            "url": "event-spacing",
+            "name": "Event Spacing",
+            "category": "Appointments",
+            "type": "new",
+            "description": "This sample demonstrates Event Spacing in the Vue Scheduler by adjusting gap, leading space, and trailing space for overlapping events using sliders.",
+            "api": {
+                "Schedule": [
+                    "eventSettings",
+                    "eventSpacing",
+                    "resources",
+                    "group",
+                    "rowAutoHeight",
+                    "selectedDate",
+                    "currentView",
+                    "views"
+                ]
+            }
+        },
+        {
             "url": "excel-export",
             "name": "Excel Exporting",
             "category": "Exporting",
@@ -1116,6 +1339,28 @@
                     "selectedDate",
                     "allowKeyboardInteraction",
                     "allowClipboard"
+                ]
+            }
+        },
+        {
+            "url": "undo-redo",
+            "name": "Undo / Redo",
+            "type": "new",
+            "category": "Miscellaneous",
+            "description": "This demo demonstrates the Undo and Redo features of the Scheduler component, tracking event creations, modifications, deletions, drag-and-drop, and resizing operations with live stack visualization.",
+            "api": {
+                "Schedule": [
+                    "undoRedoSettings",
+                    "views",
+                    "currentView",
+                    "selectedDate",
+                    "eventSettings",
+                    "undo",
+                    "redo",
+                    "clearUndoRedoHistory",
+                    "getUndoRedoHistory",
+                    "eventRendered",
+                    "actionComplete"
                 ]
             }
         },

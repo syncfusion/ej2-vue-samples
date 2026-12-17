@@ -50,18 +50,14 @@
             id="aiAssistView"
             ref="aiAssistViewRef"
             :promptSuggestions="currentSuggestions"
-            :promptSuggestionItemTemplate="'suggestionItemTemplate'"
-            :enableStreaming="true"
             bannerTemplate="bannerTemplate"
             :promptRequest="onPromptRequest"
             :toolbarSettings="toolbarSettings"
-            :footerToolbarSettings="footerToolbarSettings"
             :responseToolbarSettings="responseToolbarSettings"
             :enableAttachments="true"
             :attachmentSettings="attachmentSettings"
             :speechToTextSettings="speechToTextSettings"
-            @created="onCreated"
-          >
+            @created="onCreated" :showConversationHistory="true">
             <template #bannerTemplate>
               <div class="banner-content">
                 <div class="e-icons e-assistview-icon"></div>
@@ -174,6 +170,7 @@ export default {
         removeUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Remove',
       },
       speechToTextSettings: { enable: true },
+      // promptSuggestionItemTemplate is commented out to match the updated template sample
 
       toolbarSettings: {
         items: [
@@ -184,20 +181,6 @@ export default {
           { iconCss: 'e-icons e-horizontal-line', align: 'Right', tooltip: 'Hide Chat' },
         ],
         itemClicked: (args) => this.toolbarItemClicked(args),
-      },
-
-      footerToolbarSettings: {
-        toolbarPosition: 'Bottom',
-        items: [
-          { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left',  tooltip: 'Attach File' },
-          { align: 'Left',  tooltip: 'Settings',    template: '<button id="settings-icon"></button>' },
-          { iconCss: 'e-icons e-edit',                   align: 'Left',  tooltip: 'Edit access', visible: false },
-          { iconCss: 'e-icons e-time-zone',              align: 'Left',  tooltip: 'Web access',  visible: false },
-          { align: 'Right', text: 'Auto', template: '<button id="custombtn">Auto</button>' },
-          { iconCss: 'e-icons e-assist-speech-to-text',  align: 'Right' },
-          { iconCss: 'e-icons e-assist-send',            align: 'Right' },
-        ],
-        itemClick: (args) => this.footerToolbarItemClicked(args),
       },
 
       responseToolbarSettings: {
@@ -589,9 +572,6 @@ export default {
   #notionSidebar .notion-aiassistview .e-footer {
       width: 95%;
   }
-  #notionSidebar .notion-aiassistview .banner-content {
-      height: 200px;
-  }
   .notion-aiassistview {
       width: auto;
       height: 500px;
@@ -655,14 +635,6 @@ export default {
 
   .notion-aiassistview .banner-content .e-assistview-icon:before {
       font-size: 35px;
-  }
-
-  .notion-aiassistview .banner-content {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      height: 120px;
-      text-align: left;
   }
 
   .ai-assist-banner {

@@ -1,7 +1,7 @@
 <template>
     <div class="col-lg-12 control-section">
         <div id="action-description">
-            <p>This demo showcases the DOM Virtualization feature in the Grid, enabling efficient handling of large datasets. Instead of rendering all records at once, the Grid intelligently displays only the rows visible within the viewport, ensuring smooth scrolling and responsive performance.</p>
+            <p>This demo showcases the DOM Virtualization feature in the Data Grid, enabling efficient handling of large datasets with many columns. Instead of rendering all rows and columns at once, the Data Grid displays only the rows and columns visible within the viewport, ensuring smooth scrolling and responsive performance.</p>
         </div>
         <div class="content-wrapper">
             <ejs-grid ref='grid' id='DOMVirtualGrid' :dataSource="getTradeData" :query="query" :allowSelection='true' :allowFiltering='true' :allowSorting='true' :enableVirtualization='true' :enableDomVirtualization='true' :domVirtualizationSettings='domVirtualizationSettings' :pageSettings='pageSettings' :filterSettings='filterSettings' height='400' :rowHeight='50'>
@@ -16,6 +16,24 @@
                     <e-column field='CurrentSalary' headerText='Current Salary' format='C2' textAlign='Right' width='160'></e-column>
                     <e-column field='Location' width='160' headerText='Location'></e-column>
                     <e-column field='Address' headerText='Address' width='240' :clipMode="'EllipsisWithTooltip'"></e-column>
+                    <e-column field='Department' headerText='Department' width='160'></e-column>
+                    <e-column field='Phone' headerText='Phone' width='150'></e-column>
+                    <e-column field='Experience' headerText='Experience' textAlign='Right' width='130'></e-column>
+                    <e-column field='Project' headerText='Project' width='180'></e-column>
+                    <e-column field='Manager' headerText='Manager' width='170'></e-column>
+                    <e-column field='Team' headerText='Team' width='150'></e-column>
+                    <e-column field='Shift' headerText='Shift' width='130'></e-column>
+                    <e-column field='WorkMode' headerText='Work Mode' width='140'></e-column>
+                    <e-column field='Bonus' headerText='Bonus' format='C2' textAlign='Right' width='140'></e-column>
+                    <e-column field='PerformanceScore' headerText='Performance' textAlign='Right' width='170'></e-column>
+                    <e-column field='Skills' headerText='Skills' width='200'></e-column>
+                    <e-column field='Certification' headerText='Certification' width='180'></e-column>
+                    <e-column field='Language' headerText='Language' width='140'></e-column>
+                    <e-column field='CountryCode' headerText='Country Code' width='140'></e-column>
+                    <e-column field='PostalCode' headerText='Postal Code' width='140'></e-column>
+                    <e-column field='City' headerText='City' width='150'></e-column>
+                    <e-column field='State' headerText='State' width='150'></e-column>
+                    <e-column field='EmploymentType' headerText='Employee Type' width='160'></e-column>
                 </e-columns>
 
                 <template v-slot:empAvatarTemplate="{data}">
@@ -54,19 +72,16 @@
 
         <div id="description">
             <p>
-                DOM virtualization is a performance optimization feature that renders only the visible rows within the Grid viewport instead of rendering the entire dataset. This significantly improves performance when working with large volumes of data.
+                DOM virtualization renders only visible rows and columns, adding or removing them during vertical or horizontal scrolling. The <code>rowBuffer</code> and <code>columnBuffer</code> settings control how many extra rows and columns are rendered beyond the viewport, reducing DOM size and improving performance for large datasets.
             </p>
             <p>
-                With this feature enabled, the Grid calculates the content height and renders only the necessary <code>tr</code> elements required for the visible portion of the Grid. As the user scrolls, previously rendered rows are replaced with newly required rows, ensuring that only a minimal number of DOM elements are maintained at any time. This behavior improves both rendering speed and memory usage, making the Grid highly efficient for large datasets.
-            </p>
-            <p>
-                DOM virtualization can be enabled by setting the <code>enableDomVirtualization</code> property to <code>true</code>. In this demo, the Grid is loaded with "100k" records using both DOM virtualization and row virtualization features. Row virtualization is enabled using the <code>enableVirtualization</code> property.
+                Enable DOM virtualization with <code>enableDomVirtualization</code> and choose rows, columns, or <code>Both</code> using <code>virtualDomType</code> in <code>domVirtualizationSettings</code>. This demo virtualizes both dimensions across 100,000 records and 25 columns, with row virtualization enabled through <code>enableVirtualization</code>.
             </p>
             <p>
                 <strong>Injecting Module</strong>
             </p>
             <p>
-                Features of the Grid component are organized into individual, feature-specific modules. To use DOM virtualization, inject the module by <code>Grid.Inject(DomVirtualization);</code>
+                Features of the Data Grid component are organized into individual, feature-specific modules. To use DOM virtualization, inject the module by <code>Grid.Inject(DomVirtualization)</code>.
             </p>
             <br />
             <p>
@@ -102,7 +117,7 @@ export default {
     return {
       pageSettings: { pageSize: 100 },
       filterSettings: { type: 'CheckBox' },
-      domVirtualizationSettings: { rowBuffer: 10 }
+      domVirtualizationSettings: { rowBuffer: 10, columnBuffer: 5, virtualDomType: 'Both' }
     };
   },
   methods: {

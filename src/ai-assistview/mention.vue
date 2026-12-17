@@ -8,17 +8,15 @@
         :mentions="mentions"
         :promptSuggestions="promptSuggestions"
         :promptRequest="onPromptRequest"
-        :toolbarSettings="toolbarSettings"
-        promptPlaceholder="Type a prompt and use '/' for commands or '@' for agents..."
-      >
+        promptPlaceholder="Type a prompt and use '/' for commands or '@' for agents..." :showConversationHistory="true">
         <template v-slot:bannerTemplate>
           <div class="banner-content">
             <div class="e-icons e-assistview-icon"></div>
             <h3>AI Assistant with Mentions</h3>
-            <i>
+            <p>
               Use mentions to quickly access contextual options and enhance prompts
               within the AI AssistView.
-            </i>
+            </p>
           </div>
         </template>
       </ejs-aiassistview>
@@ -32,7 +30,7 @@
     </p>
   </div>
   <div id="description">
-    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/index-default#mentions">mentions</a> property is used to configure multiple mention sources, enabling users to quickly access contextual actions within the AI AssistView. The <code>@</code> mentions expose purpose-bound agents such as <strong>TechSupport</strong>, <strong>HRAssistant</strong>, and <strong>KnowledgeBase</strong>; the <code>/</code> mentions expose use-case commands such as <strong>/table</strong>, <strong>/rewrite</strong>, and <strong>/checklist</strong>. The <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/index-default#bannertemplate">bannerTemplate</a> customizes the banner content, and  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/index-default#toolbarsettings">toolbarSettings</a> adds custom toolbar items like a right-aligned <code>Refresh</code> button. The <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/promptrequesteventargs">promptRequest</a> event processes the selected mentions and generates responses based on the chosen agents and commands.</p>
+    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/index-default#mentions">mentions</a> property is used to configure multiple mention sources, enabling users to quickly access contextual actions within the AI AssistView. The <code>@</code> mentions expose purpose-bound agents such as <strong>TechSupport</strong>, <strong>HRAssistant</strong>, and <strong>KnowledgeBase</strong>; the <code>/</code> mentions expose use-case commands such as <strong>/table</strong>, <strong>/rewrite</strong>, and <strong>/checklist</strong>. The <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/index-default#bannertemplate">bannerTemplate</a> customizes the banner content. The <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/promptrequesteventargs">promptRequest</a> event processes the selected mentions and generates responses based on the chosen agents and commands.</p>
   </div>
 </template>
 <script>
@@ -55,11 +53,7 @@ export default {
         { id: 'rewrite', name: '/rewrite', description: 'Rewrite content for clarity and professionalism.', placeholder: 'Improve clarity and professional tone', iconCss: 'e-icons e-rename' },
         { id: 'checklist', name: '/checklist', description: 'Convert a process into a step-by-step checklist.', iconCss: 'e-icons e-list-unordered' }
       ],
-      promptSuggestions: data.mentionSuggestions || [],
-      toolbarSettings: {
-        items: [{ iconCss: 'e-icons e-refresh', align: 'Right', tooltip: 'Clear Prompts' }],
-        itemClicked: (args) => { this.toolbarItemClicked(args); }
-      }
+      promptSuggestions: data.mentionSuggestions || []
     };
   },
   computed: {
@@ -84,12 +78,6 @@ export default {
     }
   },
   methods: {
-    toolbarItemClicked(args) {
-      const aiAssistInst = this.$refs.aiAssist.ej2Instances;
-      aiAssistInst.prompts = [];
-      aiAssistInst.promptSuggestions = [...this.promptSuggestions];
-      this.stopAIResponse();
-    },
     stopAIResponse() {
       if (this.abortController) {
         this.abortController.abort();
@@ -161,13 +149,6 @@ export default {
   font-size: 35px;
 }
 
-.mention-aiassistview .banner-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 330px;
-  text-align: center;
-}
 @media only screen and (max-width: 750px) {
   .mention-aiassistview {
     width: 100%;

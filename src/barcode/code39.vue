@@ -20,7 +20,7 @@
           class="allowedText"
           style=" margin-left: 14px;margin-right: 17px;margin-top: 14px;width: auto;height: auto;"
         >
-          <span style="font-weight: 600;"> Allowed Input characters : A-Z, 0-9 </span> 
+          <span style="font-weight: 600;">Allowed Input Characters:</span> A-Z, 0-9.
         </div>
       </div>
     </div>
@@ -245,7 +245,7 @@ padding-left: 18px;">
     </div>
     <div id="description">
       <p>
-        This sample shows how to create the Code 39 self-checking symbology type barcode image. The `type` property can be used to set the barcode type as `Code39`.
+        This sample shows how to create the Code 39 self-checking symbology type barcode image. The <code>type</code> property can be used to set the barcode type as <code>Code39</code>.
        
       </p>
  <br>

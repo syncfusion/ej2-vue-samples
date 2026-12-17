@@ -5,19 +5,17 @@
       id="aiAssistView"
       ref="aiAssist"
       bannerTemplate="bannerTemplate"
+      conversationStorage="Memory"
       :prompt-request="onPromptRequest"
-      :footer-toolbar-settings="footerToolbarSettings"
       :enable-attachments="true"
       :attachment-settings="attachmentSettings"
       :speech-to-text-settings="speechToTextSettings"
-      :toolbarSettings="toolbarSettings"
-      :stop-responding-click="stopRespondingClick"
-    >
+      :stop-responding-click="stopRespondingClick" :showConversationHistory="true">
       <template v-slot:bannerTemplate>
         <div class="banner-content">
           <div class="e-icons e-listen-icon"></div>
           <h3>Speech To Text</h3>
-          <i>Click the below mic-button to convert your voice to text.</i>
+          <p>Click the below mic-button to convert your voice to text.</p>
         </div>
       </template>
     </ejs-aiassistview>
@@ -37,16 +35,10 @@
     </p>
     <ul>
       <li>
-        The <code>footerToolbarSettings</code> to customize the footer options with speech to text, attachments and a send icon.
-      </li>
-      <li>
-        The <code>speechToTextSettings</code> adds the speech to text button at the footer to captures voice input and transcribes it into text.
+        The <code>speechToTextSettings</code> adds the speech to text button at the footer to capture voice input and transcribe it into text.
       </li>
       <li>
         The <code>attachmentSettings</code> to allow file uploads for the attached files.
-      </li>
-      <li>
-        The <code>toolbarSettings</code> adds a right-aligned <code>Refresh</code> button to clear previous prompts.
       </li>
       <li>
         Responses are streamed dynamically using the <code>addPromptResponse</code> method for a real-time experience.
@@ -75,15 +67,6 @@ const aiAssist = ref(null);
 const assistviewFooter = ref(null);
 const assistviewSendButton = ref(null);
 
-const footerToolbarSettings = {
-  toolbarPosition: 'Bottom',
-  items: [
-    { iconCss: 'e-icons e-assist-send', align: 'Right' },
-    { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left', tooltip: 'Attach File' },
-    { iconCss: 'e-icons e-assist-speech-to-text', align: 'Left' }
-  ]
-};
-
 const attachmentSettings = {
   saveUrl: 'https://services.syncfusion.com/vue/production/api/FileUploader/Save',
   removeUrl: 'https://services.syncfusion.com/vue/production/api/FileUploader/Remove'
@@ -91,20 +74,6 @@ const attachmentSettings = {
 
 const speechToTextSettings = {
   enable: true
-};
-
-const toolbarSettings = {
-  items: [
-    {
-      iconCss: 'e-icons e-refresh',
-      align: 'Right',
-      tooltip: 'Clear Prompts',
-    },
-  ],
-  itemClicked: () => {
-    aiAssist.value.ej2Instances.prompts = [];
-    stopStreaming.value = true;
-  },
 };
 
 const streamResponse = async (response) => {
@@ -154,8 +123,8 @@ const stopRespondingClick = () => {
 
 <style>
 .integration-speechtotext-section {
-  height: 550px;
-  width: 550px;
+  height: 620px;
+  width: 70vw;
   margin: 0 auto;
 }
 
@@ -169,14 +138,6 @@ const stopRespondingClick = () => {
 
 .integration-speechtotext-section .banner-content .e-listen-icon:before {
   font-size: 35px;
-}
-
-.integration-speechtotext-section .banner-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 330px;
-  text-align: center;
 }
 
 @media only screen and (max-width: 750px) {

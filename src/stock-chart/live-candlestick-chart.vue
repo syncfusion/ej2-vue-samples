@@ -31,7 +31,6 @@
             aria-label="Current candle open value"
           >&mdash;</span>
         </div>
-
         <div class="info-cell">
           <span class="info-label">High</span>
           <span
@@ -40,7 +39,6 @@
             aria-label="Current candle high value"
           >&mdash;</span>
         </div>
-
         <div class="info-cell">
           <span class="info-label">Low</span>
           <span
@@ -49,7 +47,6 @@
             aria-label="Current candle low value"
           >&mdash;</span>
         </div>
-
         <div class="info-cell">
           <span class="info-label">Close</span>
           <span
@@ -58,7 +55,6 @@
             aria-label="Current candle close value"
           >&mdash;</span>
         </div>
-
         <div class="info-cell">
           <span class="info-label">Volume</span>
           <span
@@ -135,7 +131,6 @@
         <code>series.addPoint()</code>.
       </p>
     </div>
-
     <div id="description">
       <p>
         In this example, the chart uses a plain in-memory array as its data
@@ -179,24 +174,17 @@
 
       <br />
 
-      <p style="font-weight: 500">
-        <b>Injecting Module</b>
-      </p>
-
+      <p style="font-weight: 500"><b>Injecting Module</b></p>
       <p>
-        The Stock Chart component features are segregated into individual
-        feature-wise modules. To use the date-time axis and candlestick
-        series, inject the <code>DateTime</code> and
-        <code>CandleSeries</code> modules using
-        <code>provide: { stockChart: [DateTime, CandleSeries] }</code>.
+        The stock chart component features are segregated into individual feature-wise modules. To use date-time axis and
+        candlestick, inject the
+        <code>DateTime</code> and <code>CandleSeries</code> module using <code> provide: { stockchart: [ DateTime, CandleSeries] },</code> method.
       </p>
-
       <p>
-        To display the latest data value on the chart axis, inject the
-        <code>LastValueLabel</code> module. To enable the export menu, inject
-        the <code>Export</code> module.
+        To display the latest data value on the chart axis, inject the <code>LastValueLabel</code> module using
+        <code> provide: { stockchart: [ LastValueLabel] },</code> method. To enable the export menu, inject the
+        <code>Export</code> module using <code> provide: { stockchart: [ Export] },</code> method.
       </p>
-
       <p>
         More information about configuring the Stock Chart component is
         available in the
@@ -344,6 +332,12 @@ import {
 } from "@syncfusion/ej2-vue-charts";
 import { loadStockChartTheme } from "./theme-color";
 
+/*
+ * =====================================================
+ * CONFIGURATION
+ * =====================================================
+ */
+
 const ONE_MINUTE_MS = 60 * 1000;
 const UPDATE_INTERVAL_MS = 100;
 const UPDATES_PER_CANDLE = 10;
@@ -352,6 +346,12 @@ const ADD_ANIMATION_DURATION = 100;
 const PRICE_MOVEMENT_MULTIPLIER = 2;
 const INITIAL_CANDLE_COUNT = 120;
 const INITIAL_PRICE = 375;
+
+/*
+ * =====================================================
+ * HTML ELEMENT IDS
+ * =====================================================
+ */
 
 const ELEMENT_IDS = {
   stockChart: "liveCandlestickChart",
@@ -364,9 +364,14 @@ const ELEMENT_IDS = {
   volumeValue: "volume-value"
 };
 
+/*
+ * =====================================================
+ * DISPLAY HELPERS
+ * =====================================================
+ */
+
 function setElementValue(elementId, value) {
   const element = document.getElementById(elementId);
-
   if (element) {
     element.textContent = value;
   }
@@ -374,11 +379,9 @@ function setElementValue(elementId, value) {
 
 function updateConnectionStatus(message, statusClass) {
   const element = document.getElementById(ELEMENT_IDS.connectionStatus);
-
   if (!element) {
     return;
   }
-
   element.textContent = message;
   element.className = "connection-status " + statusClass;
 }
@@ -387,7 +390,6 @@ function formatPrice(value) {
   if (!isFinite(value)) {
     return "—";
   }
-
   return Number(value).toFixed(2);
 }
 
@@ -395,7 +397,6 @@ function formatVolume(value) {
   if (!isFinite(value)) {
     return "—";
   }
-
   return Number(value).toFixed(4);
 }
 
@@ -403,7 +404,6 @@ function updateMarketValues(candle, status) {
   if (!candle) {
     return;
   }
-
   setElementValue(ELEMENT_IDS.openValue, formatPrice(candle.open));
   setElementValue(ELEMENT_IDS.highValue, formatPrice(candle.high));
   setElementValue(ELEMENT_IDS.lowValue, formatPrice(candle.low));
@@ -413,21 +413,21 @@ function updateMarketValues(candle, status) {
 }
 
 /**
- * Round a number to four decimal places.
+ * Round a number to 4 decimal places.
  */
 function correctFloat(value) {
   return Number(value.toFixed(4));
 }
 
 /**
- * Return a random number between the supplied minimum and maximum.
+ * Random number between min and max.
  */
 function randomBetween(minimum, maximum) {
   return minimum + Math.random() * (maximum - minimum);
 }
 
 /**
- * Return the timestamp representing the start of the current minute.
+ * The timestamp (ms) representing the start of the current minute.
  */
 function getCurrentMinute() {
   return Math.floor(Date.now() / ONE_MINUTE_MS) * ONE_MINUTE_MS;
@@ -445,7 +445,6 @@ function createHistoricalCandle(timestamp, openingPrice) {
   const low = correctFloat(
     Math.max(1, Math.min(openingPrice, close) - randomBetween(0.05, 0.7))
   );
-
   return {
     x: new Date(timestamp),
     open: correctFloat(openingPrice),
@@ -457,7 +456,8 @@ function createHistoricalCandle(timestamp, openingPrice) {
 }
 
 /**
- * Build an updated version of the current in-progress candle.
+ * Build an updated version of the current (in-progress) candle.
+ * Open price is preserved; close/high/low/volume are re-randomized.
  */
 function createUpdatedCandle(currentCandle) {
   const movement = correctFloat(
@@ -466,7 +466,6 @@ function createUpdatedCandle(currentCandle) {
   const newClose = correctFloat(
     Math.max(1, currentCandle.close + movement)
   );
-
   return {
     x: currentCandle.x,
     open: currentCandle.open,
@@ -482,7 +481,6 @@ function createUpdatedCandle(currentCandle) {
  */
 function createNewCandle(previousCandle) {
   const openingPrice = previousCandle.close;
-
   return {
     x: new Date(previousCandle.x.getTime() + ONE_MINUTE_MS),
     open: openingPrice,
@@ -494,50 +492,49 @@ function createNewCandle(previousCandle) {
 }
 
 /**
- * Create the initial historical candle collection.
+ * Populate `data` with `INITIAL_CANDLE_COUNT` historical candles.
+ * This replaces the typical "fetch every minute from an API" flow
+ * with a deterministic local array.
  */
 function createInitialLocalData() {
   const currentMinute = getCurrentMinute();
   const startingTime =
     currentMinute - (INITIAL_CANDLE_COUNT - 1) * ONE_MINUTE_MS;
-  const data = [];
   let price = INITIAL_PRICE;
-
+  const data = [];
   for (let index = 0; index < INITIAL_CANDLE_COUNT; index++) {
     const timestamp = startingTime + index * ONE_MINUTE_MS;
     const candle = createHistoricalCandle(timestamp, price);
-
     data.push(candle);
     price = candle.close;
   }
-
   return data;
 }
 
 export default {
   name: "LiveCandlestickChart",
-
   components: {
     "ejs-stockchart": StockChartComponent,
     "e-stockchart-series-collection": StockChartSeriesCollectionDirective,
     "e-stockchart-series": StockChartSeriesDirective
   },
-
   provide: {
-    stockChart: [
-      DateTime,
-      Export,
-      CandleSeries,
-      LastValueLabel
-    ]
+    stockChart: [DateTime, Export, CandleSeries, LastValueLabel]
   },
-
   data() {
+    // CRITICAL: seed seriesData synchronously before the chart mounts
+    // so the StockChart is created with the dataSource already populated
+    // (matches the working TS pattern: data is ready before StockChart()).
+    const seriesData = createInitialLocalData();
+
     return {
-      seriesData: createInitialLocalData(),
+      // Reactive state used by the chart and the simulation loop.
+      seriesData: seriesData,
+      // Counts ticks since the last candle was added.
       updateIndex: 0,
+      // Interval id for the dynamic update timer.
       updateTimer: null,
-      updateInstanceId: 0,
+      // Guards timers/listeners when the sample is being torn down.
       isPageClosing: false,
       theme: loadStockChartTheme(),
       title: "Real-Time Stock Market Data",
@@ -545,380 +542,193 @@ export default {
         valueType: "DateTime",
         intervalType: "Auto",
         labelFormat: "HH:mm",
-        lineStyle: {
-          color: "transparent"
-        },
-        crosshairTooltip: {
-          enable: false
-        }
+        lineStyle: { color: "transparent" },
+        majorGridLines: { width: 1, color: "#e5e7eb" },
+        crosshairTooltip: { enable: false }
       },
       primaryYAxis: {
         labelPosition: "Outside",
-        lineStyle: {
-          color: "transparent"
-        },
-        majorTickLines: {
-          color: "transparent",
-          height: 0
-        },
-        crosshairTooltip: {
-          enable: false
-        }
+        lineStyle: { color: "transparent" },
+        majorTickLines: { color: "transparent", height: 0 },
+        majorGridLines: { width: 0.5, color: "#e5e7eb" },
+        crosshairTooltip: { enable: false }
       },
-      chartArea: {
-        border: {
-          width: 0
-        }
-      },
-      crosshair: {
-        enable: false
-      },
-      tooltip: {
-        enable: false
-      },
+      chartArea: { border: { width: 0 } },
+      crosshair: { enable: false },
+      tooltip: { enable: false },
       seriesType: [],
       indicatorType: [],
       trendlineType: [],
       periods: [
-        {
-          text: "15m",
-          interval: 15,
-          intervalType: "Minutes"
-        },
-        {
-          text: "1h",
-          interval: 1,
-          intervalType: "Hours",
-          selected: true
-        },
-        {
-          text: "All"
-        }
+        { text: "15m", interval: 15, intervalType: "Minutes" },
+        { text: "1h", interval: 1, intervalType: "Hours", selected: true },
+        { text: "All" }
       ],
       enableCustomRange: false,
-      border: {
-        width: 1
-      },
-      animation: {
-        enable: false
-      },
+      border: { width: 1 },
+      animation: { enable: false },
       lastValueLabel: {
         enable: true,
         background: "#FF7F7F",
         dashArray: "3,2",
         lineWidth: 0.5,
-        font: {
-          color: "#ffffff",
-          size: "11px"
-        }
+        font: { color: "#ffffff", size: "11px" }
       }
     };
   },
-
   mounted() {
-    this.isPageClosing = false;
-
     updateConnectionStatus("Local data ready", "connected");
-
-    const lastCandle = this.seriesData.length
+    const last = this.seriesData.length
       ? this.seriesData[this.seriesData.length - 1]
       : null;
-
     updateMarketValues(
-      lastCandle,
-      this.seriesData.length
-        ? "Local data loaded"
-        : "No local data available"
+      last,
+      this.seriesData.length ? "Local data loaded" : "No local data available"
     );
 
     window.addEventListener("beforeunload", this.handleBeforeUnload);
   },
-
   beforeUnmount() {
-    /*
-     * Stop the timer before Vue destroys the StockChart wrapper and
-     * Syncfusion clears the underlying Chart series references.
-     */
-    this.disposeSample();
+    this.handleBeforeUnload();
     window.removeEventListener("beforeunload", this.handleBeforeUnload);
   },
-
   methods: {
     /**
-     * Return the underlying EJ2 StockChart instance.
-     */
-    getStockChartInstance() {
-      const stockChartReference = this.$refs && this.$refs.stockChart;
-
-      if (!stockChartReference) {
-        return null;
-      }
-
-      const instances = stockChartReference.ej2Instances;
-
-      if (Array.isArray(instances)) {
-        return instances.length ? instances[0] : null;
-      }
-
-      return instances || stockChartReference;
-    },
-
-    /**
-     * Return whether the StockChart and its inner Chart remain mounted.
-     */
-    isChartAvailable() {
-      if (this.isPageClosing) {
-        return false;
-      }
-
-      const chartElement = document.getElementById(ELEMENT_IDS.stockChart);
-
-      if (!chartElement || !chartElement.isConnected) {
-        return false;
-      }
-
-      const stockChart = this.getStockChartInstance();
-
-      if (!stockChart || stockChart.isDestroyed) {
-        return false;
-      }
-
-      const innerChart = stockChart.chart;
-
-      return Boolean(
-        innerChart &&
-        !innerChart.isDestroyed &&
-        innerChart.element &&
-        innerChart.element.isConnected
-      );
-    },
-
-    /**
-     * Resolve a Candle series whose parent Chart is still active.
+     * Resolve the underlying Candle series that supports
+     * setData / addPoint on the Vue StockChart instance.
+     * Tries the StockChart series first, then falls back to
+     * the inner Chart series for older builds.
      */
     getCandleSeries() {
-      if (!this.isChartAvailable()) {
+      const ref = this.$refs && this.$refs.stockChart;
+      if (!ref) {
         return null;
       }
-
-      try {
-        const stockChart = this.getStockChartInstance();
-        const innerChart = stockChart.chart;
-        const stockSeries =
-          stockChart.series && stockChart.series.length
-            ? stockChart.series[0]
-            : null;
-
-        if (
-          stockSeries &&
-          stockSeries.chart &&
-          !stockSeries.chart.isDestroyed &&
-          typeof stockSeries.setData === "function" &&
-          typeof stockSeries.addPoint === "function"
-        ) {
-          return stockSeries;
-        }
-
-        const innerSeries =
-          innerChart.series && innerChart.series.length
-            ? innerChart.series[0]
-            : null;
-
-        if (
-          innerSeries &&
-          innerSeries.chart &&
-          !innerSeries.chart.isDestroyed &&
-          typeof innerSeries.setData === "function" &&
-          typeof innerSeries.addPoint === "function"
-        ) {
-          return innerSeries;
-        }
-      } catch (error) {
+      const instances = ref.ej2Instances;
+      const chart = instances
+        ? (Array.isArray(instances) ? instances[0] : instances)
+        : ref;
+      if (!chart) {
         return null;
       }
-
+      if (chart.series && chart.series.length) {
+        return chart.series[0];
+      }
+      if (chart.chart && chart.chart.series && chart.chart.series.length) {
+        return chart.chart.series[0];
+      }
       return null;
     },
 
     /**
-     * Replace the current Candle point.
+     * Same timestamp as the last candle -> update the current candle.
+     * >>> series.setData() is called here to replace the last point <<<
      */
     updateCurrentPoint(candle) {
       const series = this.getCandleSeries();
-
       if (!series) {
-        return false;
+        return;
       }
-
-      try {
+      if (typeof series.setData === "function") {
         series.setData(candle, UPDATE_ANIMATION_DURATION);
-        return true;
-      } catch (error) {
-        /*
-         * The StockChart may have entered its destruction cycle after
-         * getCandleSeries() completed but before setData() was called.
-         */
-        this.stopDynamicUpdates();
-        return false;
       }
     },
 
     /**
-     * Append a new Candle point.
+     * New timestamp (one minute later) -> append a new candle.
+     * >>> series.addPoint() is called here to append a new point <<<
      */
     addNewPoint(candle) {
       const series = this.getCandleSeries();
-
       if (!series) {
-        return false;
+        return;
       }
-
-      try {
+      if (typeof series.addPoint === "function") {
         series.addPoint(candle, ADD_ANIMATION_DURATION);
-        return true;
-      } catch (error) {
-        /*
-         * The StockChart may have entered its destruction cycle after
-         * getCandleSeries() completed but before addPoint() was called.
-         */
-        this.stopDynamicUpdates();
-        return false;
       }
     },
 
     /**
-     * Update the current candle or append a new candle.
+     * Decide whether the current tick should update the existing candle
+     * or append a new one, then call the appropriate series method.
      */
-    processDynamicUpdate(instanceId) {
-      if (
-        instanceId !== this.updateInstanceId ||
-        this.isPageClosing
-      ) {
+    processDynamicUpdate() {
+      if (this.isPageClosing || !this.seriesData.length) {
         return;
       }
-
-      if (!this.isChartAvailable()) {
+      // Stop ticking if the chart container is gone (sample changed).
+      if (!document.getElementById(ELEMENT_IDS.stockChart)) {
         this.stopDynamicUpdates();
         return;
       }
-
-      if (!this.seriesData.length || !this.getCandleSeries()) {
-        return;
-      }
-
       const lastIndex = this.seriesData.length - 1;
       const currentCandle = this.seriesData[lastIndex];
       const shouldAddNewCandle =
-        this.updateIndex > 0 &&
-        this.updateIndex % UPDATES_PER_CANDLE === 0;
+        this.updateIndex > 0 && this.updateIndex % UPDATES_PER_CANDLE === 0;
 
       if (shouldAddNewCandle) {
         const newCandle = createNewCandle(currentCandle);
-
-        /*
-         * Update the EJ2 series before mutating the local array. If the
-         * chart is being destroyed, the local state remains unchanged.
-         */
-        if (!this.addNewPoint(newCandle)) {
-          return;
-        }
-
         this.seriesData.push(newCandle);
-        updateMarketValues(
-          newCandle,
-          "New simulated one-minute candle"
-        );
+        this.addNewPoint(newCandle);
+        updateMarketValues(newCandle, "New simulated one-minute candle");
       } else {
         const updatedCandle = createUpdatedCandle(currentCandle);
-
-        if (!this.updateCurrentPoint(updatedCandle)) {
-          return;
-        }
-
+        // Vue 3 reactivity tracks array index assignment.
         this.seriesData[lastIndex] = updatedCandle;
-        updateMarketValues(
-          updatedCandle,
-          "Current candle updated"
-        );
+        this.updateCurrentPoint(updatedCandle);
+        updateMarketValues(updatedCandle, "Current candle updated");
       }
-
       this.updateIndex++;
     },
 
     /**
-     * Start a new update interval for the active chart instance.
+     * Start the simulated "every minute" tick. For the demo this fires
+     * every UPDATE_INTERVAL_MS milliseconds.
      */
     startDynamicUpdates() {
-      this.stopDynamicUpdates();
-
-      if (this.isPageClosing || !this.getCandleSeries()) {
+      if (this.updateTimer !== null) {
         return;
       }
-
-      const instanceId = ++this.updateInstanceId;
-
-      this.updateTimer = window.setInterval(() => {
-        this.processDynamicUpdate(instanceId);
-      }, UPDATE_INTERVAL_MS);
+      this.updateTimer = window.setInterval(
+        this.processDynamicUpdate,
+        UPDATE_INTERVAL_MS
+      );
     },
 
-    /**
-     * Stop the current interval and invalidate its queued callbacks.
-     */
     stopDynamicUpdates() {
-      this.updateInstanceId++;
-
       if (this.updateTimer !== null) {
         window.clearInterval(this.updateTimer);
         this.updateTimer = null;
       }
     },
 
-    /**
-     * Apply the selected Syncfusion theme.
-     */
     load(args) {
       loadStockChartTheme(args);
     },
 
     /**
-     * Start dynamic updates after the StockChart has rendered its series.
-     *
-     * loaded can fire again when the chart is refreshed. Starting through
-     * this method clears the previous interval before creating a new one.
+     * loaded: start the dynamic update loop once the chart
+     * is fully rendered and the series API is available.
+     * This is the same pattern the working TS sample uses.
      */
     loaded() {
-      if (this.isPageClosing || !this.isChartAvailable()) {
+      if (this.isPageClosing) {
         return;
       }
-
+      if (!document.getElementById(ELEMENT_IDS.stockChart)) {
+        return;
+      }
       this.startDynamicUpdates();
     },
 
-    /**
-     * Dispose resources owned by this Vue component.
-     *
-     * Vue and the Syncfusion Vue wrapper remain responsible for destroying
-     * the StockChart component itself.
-     */
-    disposeSample() {
-      if (this.isPageClosing) {
-        this.stopDynamicUpdates();
-        return;
-      }
-
+    handleBeforeUnload() {
       this.isPageClosing = true;
       this.stopDynamicUpdates();
-      this.updateIndex = 0;
-    },
-
-    /**
-     * Handle browser unload with the same centralized cleanup.
-     */
-    handleBeforeUnload() {
-      this.disposeSample();
     }
   }
 };
 </script>
+
+
+
 

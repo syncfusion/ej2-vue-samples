@@ -36,6 +36,8 @@
             <li> NodeJS provider</li>
             <li> Azure provider</li>
             <li> Amazon S3 provider</li>
+            <li> OneDrive provider</li>
+
         </ul>
         <p>To efficiently upload large files and folders to the server in manageable chunks, use the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/file-manager/uploadsettingsmodel/#chunksize">chunkSize</a> property to specify the desired chunk size.</p>
          <p>

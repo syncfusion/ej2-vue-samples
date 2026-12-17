@@ -161,7 +161,8 @@
       "name": "Scrolling",
       "order": 1,
       "description": "This demo for Essential<sup>®</sup> JS2 Diagram component visualizes how to scroll a diagram using vertical and horizontal scrollbars",
-      "category": "User Interaction"
+      "category": "User Interaction",
+      "type": "update"
     },
     {
       "url": "drawing-tool",
@@ -310,8 +311,9 @@
       "url": "bpmn-editor",
       "name": "BPMN Editor",
       "order": 8,
-      "description": "This demo for Essential<sup>®</sup> JS2 Diagram component visualizes the hotel booking reservation system and its built with readymade BPMN shapes.",
-      "category": "Use Case Diagram"
+      "description": "This sample opens a BPMN 2.0 file from another modeler, lets you edit it with BPMN shapes, and saves it back as BPMN with import and export notes.",
+      "category": "Use Case Diagram",
+      "type": "update"
     },
     {
       "url": "logical-circuit",
@@ -423,7 +425,6 @@
       "name": "Purchase Approval Workflow",
       "order": 9,
       "description": "This sample demonstrates an interactive purchase approval workflow that checks the budget first, then routes requests through manager approval, purchase processing, or rejection.",
-      "type":"new",
       "category": "Real-time Diagrams"
     },
     {

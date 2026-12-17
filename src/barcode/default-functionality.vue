@@ -236,29 +236,17 @@ padding-left: 18px;"
       </div>
     </div>
     <div id="action-description">
-      <p>This sample visualizes the processing of an order placed using credit card with built-in flow shapes.</p>
+      <p>This sample visualizes a Codabar barcode with its 16-character set, including four start and stop characters.</p>
     </div>
     <div id="description">
       <p>
-        This example shows how to create a simple flow chart using the diagram control. The
-        <code>nodes</code> property can be used to define different stages of a process. To define the flow between different stages, the
-        <code>connectors</code> property can be used. The
-        <code>getNodeDefaults</code> and
-        <code>getConnectorDefaults</code> properties define the default behavior of shapes and connectors.
+        This sample shows a Codabar barcode with a character set of 16 letters and four start and stop characters. The <code>type</code> property sets the barcode type to <code>Codabar</code>.
       </p>
 
       <p>
-        To easily build flow diagrams, few shapes are predefined and added to symbol palette. You can drag-and-drop predefined shapes into the drawing area. The
-        <code>symbols</code> property allows you to add predefined symbols to the palette.
+        The <code>value</code> property specifies the data encoded in the barcode. The allowed input characters are 0-9, -, $, :, /, ., +, and the start/stop characters A-D.
       </p>
 
-      <p>In this example, undo and redo support is enabled.</p>
-      <p style="font-weight: 500">Injecting Module</p>
-      <p>
-        The diagram component’s features are segregated into individual feature-wise modules. To enable undo and redo support, inject
-        <code>UndoRedo</code> module using
-        <code>provide: { diagram: [UndoRedo] }</code> method.
-      </p>
       <br>
     </div>
   </div>

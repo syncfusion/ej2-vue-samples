@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
         <div>
-            <ejs-chart ref='chart' :theme="theme" style='display:block' :animation="animation" align='center'
+            <ejs-chart ref='chart' :theme="theme" :load="load" style='display:block' :animation="animation" align='center'
                 id='chartcontainer'  :pointRender='pointRender' :title='title' :primaryXAxis='primaryXAxis'   :width="width" :primaryYAxis='primaryYAxis'
                 :chartArea='chartArea' :tooltip='tooltip' :highlightColor='highlightColor' :legendSettings='legendSettings' :tooltipRender='tooltipRender'>
                 <e-series-collection>
@@ -128,6 +128,9 @@ export default {
         chart: [ColumnSeries, Category, ErrorBar, Tooltip]
     },
     methods: {
+        load: function (args) {
+            loadChartTheme(args);
+        },
         tooltipRender: function (args) {
             args.text = '<b>' + args.data.pointX + ' Count' + ': ' + args.data.pointY + '</b> (error range: ' + (args.data.pointY - args.series.visiblePoints[args.data.pointIndex].verticalError / 2) + '-' + (args.data.pointY + args.series.visiblePoints[args.data.pointIndex].verticalError / 2) + ')';
         },

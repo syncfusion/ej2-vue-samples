@@ -22,7 +22,7 @@ export const FULL_FEATURED_CONTENT = {
       children: [
         {
           type: "text",
-          text: "The Rich Text Editor is a WYSIWYG editor for creating, editing, and formatting structured content. Use the toolbar or slash commands to explore the available editing features.",
+          text: "The Modern Rich Text Editor is a WYSIWYG editor for creating, editing, and formatting structured content. Use the toolbar or slash commands to explore the available editing features.",
           attrs: {},
           children: [],
           marks: [],
@@ -828,7 +828,7 @@ export const FULL_FEATURED_CONTENT = {
       children: [
         {
           type: "text",
-          text: "const editor = new RichTextEditorUI({\n    slashCommandSettings: {\n        enable: true\n    }\n});\n\neditor.appendTo('#editor');",
+          text: "const editor = new RichTextEditorUI({\n    extensions: [basicExtension, slashCommandExtension]\n});\n\neditor.appendTo('#editor');",
           attrs: {},
           children: [],
           marks: [],
@@ -869,7 +869,7 @@ export const FULL_FEATURED_CONTENT = {
       type: "image",
       attrs: {
         src: "https://cdn.syncfusion.com/ej2/richtexteditor-resources/RTE-Overview.png",
-        alt: "Rich Text Editor overview",
+        alt: "Modern Rich Text Editor overview",
         title: "",
         width: 480,
         height: 270,
@@ -888,7 +888,7 @@ export const FULL_FEATURED_CONTENT = {
       children: [
         {
           type: "text",
-          text: "Rich Text Editor content overview",
+          text: "Modern Rich Text Editor content overview",
           attrs: {},
           children: [],
           marks: [],
@@ -903,7 +903,7 @@ export const FULL_FEATURED_CONTENT = {
         { type: "text", text: "Explore the ", attrs: {}, children: [], marks: [] },
         {
           type: "text",
-          text: "Rich Text Editor documentation",
+          text: "Modern Rich Text Editor documentation",
           attrs: {},
           children: [],
           marks: [

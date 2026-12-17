@@ -10,12 +10,13 @@
             <div class="html-preview-editor-pane">
                 <ejs-richtexteditor-ui
                     ref="editor"
+                    :extensions="extensions"
                     height="100%"
                     valueFormat="html"
                     :value="value"
                     :saveInterval="1"
                     :toolbarSettings="toolbarSettings"
-                    :actionComplete="syncEditorToCodeMirror"
+                    :commandExecuted="syncEditorToCodeMirror"
                     :change="syncEditorToCodeMirror"
                     :created="initializeCodeMirror">
                 </ejs-richtexteditor-ui>
@@ -51,7 +52,7 @@
 <script>
 import { Browser } from '@syncfusion/ej2-base';
 
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-vue-richtexteditor-ui';
+import { RichTextEditorUIComponent, basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension } from '@syncfusion/ej2-vue-richtexteditor-ui';
 
 import { SplitterComponent } from '@syncfusion/ej2-vue-layouts';
 
@@ -71,6 +72,7 @@ export default {
 
     data() {
         return {
+            extensions: [basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension],
             codeMirrorObj: null,
 
             paneSettings: [

@@ -1,30 +1,30 @@
 <template>
 <div>
-<div class="control-section">
-    <div class="col-lg-9">
-    <ejs-diagram id="diagram" ref="diagramObj" :width='width' :height='height' :nodes='nodes' :getNodeDefaults='getNodeDefaults' :selectionChange="selectionChange" :snapSettings='snapSettings' :connectors='connectors' :getConnectorDefaults='getConnectorDefaults' :getCustomTool='getCustomTool' :selectedItems='selectedItems' :drawingObject = 'drawingObject'
+<div>
+    <div class="col-lg-9 control-section">
+    <ejs-diagram id="diagram" ref="diagramObj" :width='width' :height='height' :nodes='nodes' :getNodeDefaults='getNodeDefaults' :selectionChange="selectionChange" :snapSettings='snapSettings' :connectors='connectors' :getConnectorDefaults='getConnectorDefaults' :getCustomTool='getCustomTool' :selectedItems='selectedItems' :drawingObject = 'drawingObject' @created='created' @load='load'
         ></ejs-diagram>
     </div>
-    <div class="col-lg-3">
-        <span class="property-panel-header">
-            Properties
-        </span>
+    <div class="col-lg-3 property-section">
+        <div class="property-panel-header">
+                Properties
+        </div>
         <div class="diagram-snapping db-prop-row">
             <div class="db-prop-text-style">
                 <span class="db-prop-text-style text-content">Snapping Interval </span>
                 <div style="float: right;margin-right: 10px;">
-                   <ejs-numerictextbox id = "snappingInterval" :value="20" format="n0" :min="1" :step="1" :width="150" :change="snappingInterval" ></ejs-numerictextbox>
+                   <ejs-numerictextbox id = "snappingInterval" :value="20" format="n0" :min="1" :step="1" :width="120" :change="snappingInterval" ></ejs-numerictextbox>
                 </div>
             </div>
             <div class="db-prop-text-style">
                 <span class="db-prop-text-style text-content">Snapping Angle</span>
                 <div style="float: right;margin-right: 10px;">
-                   <ejs-numerictextbox :value="5" format="n0" :min="1" :step="1" :width="150" :change="snappingAngle"></ejs-numerictextbox>
+                   <ejs-numerictextbox :value="5" format="n0" :min="1" :step="1" :width="120" :change="snappingAngle"></ejs-numerictextbox>
                 </div>
             </div>
             <div class="db-prop-text-style">
                 <span class="db-prop-text-style text-content">Snapping Line Color</span>
-                <div class="db-text-input" style="float: right;margin-right: 22px;width:40%">
+                <div class="db-text-input" style="float: right;margin-right: 15px;width:40%">
                  <ejs-colorpicker id="color-picker" value="#07EDE1" width="100%" type = "color" mode="Palette" :change="colorChange"></ejs-colorpicker>
                 </div>
             </div>
@@ -81,10 +81,8 @@
     }
 
     .diagram-snapping .db-prop-text-style {
-    font-size: 13px;
-    font-weight: normal;
-    font-family: 'Calibri';
-    margin-top: 25px;
+        font-weight: normal;
+        margin-top: 25px;
     }
     .diagram-snapping .radio-text-style{
     font-size: 13px;
@@ -93,17 +91,11 @@
     margin-top: 10px;
     }
     .diagram-snapping .text-content{
-        margin-left: 10px;
+        margin-top: 10px;
     }
   
     .diagram-snapping .db-text-input{
         height: 25px!important;
-    }
-    
-    #properties_Container{
-    /* background: #e3e3e3; */
-    float: right;
-    /* margin-left: 20px; */
     }
    
 </style>
@@ -325,9 +317,19 @@ export default {
     diagram: [DiagramContextMenu, UndoRedo, Snapping, ConnectorEditing]
   },
   mounted: function() {
-       let diagram = this.$refs.diagramObj.ej2Instances;
-       diagram.fitToPage();
+       this.diagram = this.$refs.diagramObj.ej2Instances;
     },
+    methods: {
+      created() {
+        this.diagramCreated = true;
+        setTimeout(() => this.diagram.fitToPage(), 10);
+      },
+      load() {
+        if (this.diagramCreated) {
+          this.diagram.fitToPage();
+        }
+      }
+    }
 }
 // Updates the scaled intervals for horizontal and vertical gridlines 
 function scale(){

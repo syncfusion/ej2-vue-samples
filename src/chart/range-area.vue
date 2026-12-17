@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width'  :legendSettings='legendSettings' :tooltip='tooltip'>
             <e-series-collection>
                 <e-series :dataSource='cData' type='RangeArea' xName='x' :border='border' width=2 opacity=0.4 high='high' low='low' :enableTooltip='enableTooltip'> </e-series>
@@ -100,7 +100,9 @@ export default {
     chart: [RangeAreaSeries,  DateTime, LineSeries, Tooltip]
   },
   methods: {
-    
+    load: function (args) {
+      loadChartTheme(args);
+    }
   },
  
 };

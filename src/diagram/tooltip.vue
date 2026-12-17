@@ -2,7 +2,7 @@
     <div>
         <div class="col-lg-8 control-section">
             <div id="tooltipDiagramSection" class="content-wrapper" style="width: 100%">
-                <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors='connectors' :snapSettings='snapSettings' :constraints='constraints' :getNodeDefaults='getNodeDefaults' :tooltip='tooltip'></ejs-diagram>
+                <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors='connectors' :snapSettings='snapSettings' :constraints='constraints' :getNodeDefaults='getNodeDefaults' :tooltip='tooltip' @created='created' @load='load'></ejs-diagram>
             </div>
         </div>
         <div id="tooltipPropertySection" class="col-lg-4 property-section">
@@ -365,7 +365,17 @@ export default {
 
     mounted: function() {
         diagramInstance = this.$refs.diagramObj.ej2Instances;
-        diagramInstance.fitToPage({ mode: 'Width' });
+    },
+    methods: {
+        created() {
+            this.diagramCreated = true;
+            setTimeout(() => diagramInstance.fitToPage({ mode: 'Width' }), 10);
+        },
+        load() {
+            if (this.diagramCreated) {
+                diagramInstance.fitToPage({ mode: 'Width' });
+            }
+        }
     }
 }
 //set content for diagram tooltip

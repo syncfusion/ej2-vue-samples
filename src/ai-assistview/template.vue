@@ -1,11 +1,11 @@
 <template>
     <div class="col-lg-12 control-section">
         <div class="template-aiassistview">
-            <ejs-aiassistview id="aiAssistView" ref="aiassist" bannerTemplate="bannerTemplate" responseItemTemplate="responseItemTemplate" responseAnimationTemplate="responseAnimationTemplate" promptSuggestionItemTemplate="promptSuggestionItemTemplate" :enableStreaming="true" promptItemTemplate="promptItemTemplate" :promptSuggestionsHeader="promptSuggestionsHeader" :promptSuggestions="suggestion" :promptRequest="onPromptRequest" :toolbarSettings="assistToolbars" :created="onCreated">
+            <ejs-aiassistview id="aiAssistView" conversationStorage="Memory" :showResponseAvatar="false" ref="aiassist" bannerTemplate="bannerTemplate" responseItemTemplate="responseItemTemplate" promptItemTemplate="promptItemTemplate" :promptSuggestions="suggestion" :promptRequest="onPromptRequest" :toolbarSettings="assistToolbars" :created="onCreated" :showConversationHistory="true">
                 <template v-slot:bannerTemplate="">
                     <div class="banner-content">
                         <h3><span class="e-icons e-assistview-icon"></span>AI Assistance</h3>
-                        <ejs-carousel id="bannerCarousel" ref="carousel" width="100%" height="60%" :partialVisible="true" :showIndicators="false" :dataSource="dataSource" buttonsVisibility="Visible" :itemTemplate="productTemplate"></ejs-carousel>
+                        <div id="bannerCarouselHost"></div>
                     </div>
                 </template>
                 <template v-slot:promptItemTemplate="{data}">
@@ -25,36 +25,18 @@
                         <div class="assist-response-content" v-html="data.response"></div>
                     </div>
                 </template>
-                <template v-slot:promptSuggestionItemTemplate="{data}">
-                    <div class='suggestion-item active'>
-                        <span class="e-icons e-circle-info"></span>
-                        <div class="assist-suggestion-content">{{data.promptSuggestion}}</div>
-                    </div>
-                </template>
-                <template v-slot:responseAnimationTemplate>
-                    <div class="assistview-loading-status">
-                        <div class="assistview-grid-icon">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        </div>
-                       <span class="assistview-loading-label">Generating</span>
-                    </div>
-                </template>
+                <!-- promptSuggestionItemTemplate is commented out to match the updated template sample -->
             </ejs-aiassistview>
+            <teleport v-if="carouselHost" :to="carouselHost">
+                <ejs-carousel id="bannerCarousel" width="100%" height="60%" :partialVisible="true" :showIndicators="false" :dataSource="dataSource" buttonsVisibility="Visible" :itemTemplate="productTemplate" @click="handleAction" @touchstart="handleAction"></ejs-carousel>
+            </teleport>
         </div>
     </div>
     <div id="action-description">
         <p>This sample demonstrates the template functionality of the AI AssistView component.</p>
     </div>
     <div id="description">
-        <p>In this example, the AI AssistView component uses customizable templates for the banner, prompts, responses, loading indicator and suggestions. We have used the  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#promptitemtemplate">promptItemTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#responseitemtemplate">responseItemTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#promptsuggestionitemtemplate">promptSuggestionItemTemplate</a> and responseAnimationTemplate to define the structure and appearance of these elements.
+        <p>In this example, the AI AssistView component uses customizable templates for the banner, prompts, and responses. We have used the  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#promptitemtemplate">promptItemTemplate</a>, and  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#responseitemtemplate">responseItemTemplate</a> to define the structure and appearance of these elements.
         </p>
         <p>
             By using the  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#executeprompt">executePrompt</a> method you can trigger the prompt request externally and generate the output based on the  <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview#promptrequest">promptRequest</a> data returned. If found, the response will be displayed and suggestions updated.
@@ -67,16 +49,20 @@ import { CarouselComponent } from "@syncfusion/ej2-vue-navigations";
 import { DropDownButton } from '@syncfusion/ej2-vue-splitbuttons';
 import { createApp } from 'vue';
 import * as data from './promptResponseData.json';
+import moscow from './images/moscow.jpg';
+import bridge from './images/bridge.jpg';
+import london from './images/london.jpg';
+import tokyo from './images/tokyo.jpg';
 
 var app = createApp();
 var productVue = app.component("product", {
   template:
-    '<div className="carousel-template">' +
+    '<div class="carousel-template">' +
     '<img :src="getImage" :alt="getAlt" />' +
-    '<div className="e-card">' +
-    "<div className='e-card-header'>{{data.suggestion}}</div>" +
-    "</div>" +
-    "</div>",
+    '<div class="e-card">' +
+    '<div class="e-card-header">{{data.suggestion}}</div>' +
+    '</div>' +
+    '</div>',
   data() {
     return {
       data: {},
@@ -101,19 +87,20 @@ export default {
 
     data: function () {
         return {
+            carouselHost: null,
             suggestion: data['defaultSuggestions'],
             prompts: data['defaultPromptResponseData'],
-            promptSuggestionsHeader: 'Hello! Ask Questions, to better understand how your prompt interacts with AI AssistView!',
+            // promptSuggestionsHeader: 'Hello! Ask Questions, to better understand how your prompt interacts with AI AssistView!',
             assistToolbars: {
                 items: [
                     { type: 'Input', template: '<button id="ddMenu"></button>', align: 'Right' }
                 ]
             },
             dataSource: [
-                { imagePath: 'src/ai-assistview/images/moscow.jpg', title:'Moscow', suggestion: 'How do I prioritize tasks effectively?'  },
-                { imagePath: 'src/ai-assistview/images/bridge.jpg', title:'Bridge', suggestion: 'How do I set daily goals in my work day?'  },
-                { imagePath: 'src/ai-assistview/images/london.jpg', title:'London', suggestion: 'Steps to publish a e-book with marketing strategy'  },
-                { imagePath: 'src/ai-assistview/images/tokyo.jpg', title:'Tokyo', suggestion: 'What tools or apps can help me prioritize tasks?'  }
+                { imagePath: moscow, title:'Moscow', suggestion: 'How do I prioritize tasks effectively?'  },
+                { imagePath: bridge, title:'Bridge', suggestion: 'How do I set daily goals in my work day?'  },
+                { imagePath: london, title:'London', suggestion: 'Steps to publish a e-book with marketing strategy'  },
+                { imagePath: tokyo, title:'Tokyo', suggestion: 'What tools or apps can help me prioritize tasks?'  }
             ]
         };
     },
@@ -129,11 +116,6 @@ export default {
 
             }, 2000);
         },
-        productTemplate: function (e) {
-            return {
-                template: productVue,
-            };
-        },
         cleanPrompt: function (prompt) {
             return prompt.replace('<span class="e-icons e-circle-info"></span>', '');
         },
@@ -148,14 +130,17 @@ export default {
            }
            if (prompt) { defaultAiassist.executePrompt(prompt); }
         },
-        onCreated: function() {           
-            let carouselProxy = document.getElementById('bannerCarousel');
-            carouselProxy.addEventListener('click', (e) => {
-                this.handleAction(e);
-            });
-            carouselProxy.addEventListener('touchstart', (e) => {
-                this.handleAction(e);
-            });
+        productTemplate: function (e) {
+            return {
+                template: productVue,
+            };
+        },
+        onCreated: function() {
+            const syncHost = () => {
+                this.carouselHost = document.getElementById('bannerCarouselHost');
+            };
+            syncHost();
+            new MutationObserver(syncHost).observe(this.$refs.aiassist.ej2Instances.element, { childList: true, subtree: true });
 
             new DropDownButton({
                 items: [
@@ -173,8 +158,8 @@ export default {
 
 <style>
     .template-aiassistview {
-        height: 650px;
-        width: 65vw;
+        height: 620px;
+        width: 70vw;
         margin: 0 auto;
     }
 
@@ -189,25 +174,8 @@ export default {
         margin-left: 10px;
     }
 
-    .template-aiassistview .banner-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        align-items: center;
-        padding: 10px;
-        width: 65%;
-        margin: 0 auto;
-    }
-
     .template-aiassistview .e-carousel.e-partial .e-carousel-slide-container {
         padding: 0 50px;
-    }
-
-    .template-aiassistview .banner-content h3 {
-        display: flex;
-        margin: 20px 0px;
-        font-size: 25px;
     }
 
     .template-aiassistview .banner-content .carousel-template {
@@ -264,11 +232,20 @@ export default {
         border-radius: 50%;
     }
 
+    .template-aiassistview .banner-content h3 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 20px 0;
+        font-size: 25px;
+    }
+
     .template-aiassistview .promptItemContent,
     .template-aiassistview .responseItemContent {
         display: flex;
         flex-direction: column;
         gap: 10px;
+        white-space: nowrap;
     }
 
     .template-aiassistview .promptItemContent {
@@ -278,10 +255,6 @@ export default {
 
     .template-aiassistview .e-response-item-template .e-toolbar-items {
         margin-left: 35px;
-    }
-
-    .template-aiassistview .responseItemContent {
-        margin-left: 20px
     }
 
     .template-aiassistview .promptItemContent .prompt-header,
@@ -307,10 +280,8 @@ export default {
 
     .template-aiassistview .promptItemContent .assist-prompt-content {
         margin-right: 35px;
-    }
-
-    .template-aiassistview .responseItemContent .assist-response-content {
-        margin-left: 35px;
+        align-items: flex-end;
+        text-wrap: wrap;
     }
 
     .template-aiassistview .e-carousel .e-carousel-navigators .e-next .e-next-button,
@@ -346,8 +317,7 @@ export default {
     }
 
     @media only screen and (max-width: 840px) {
-        .template-aiassistview,
-        .template-aiassistview .banner-content {
+        .template-aiassistview {
             width: 100%;
         }
     }

@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="col-md-8 control-section sb-property-border">
-        <ejs-chart ref="chart" style='display:block' :theme='theme' align='center' id='chartcontainer' :legendSettings='legendSettings' :title='title' :primaryXAxis='primaryXAxis'
+        <ejs-chart ref="chart" style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :legendSettings='legendSettings' :title='title' :primaryXAxis='primaryXAxis'
          :tooltip='tooltip'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' :type='seriesType' xName='x' yName='y' name='Cardioid (unidirectional)' width=2 drawType='Spline' dashArray='5 5 2' :isClosed='isClosed'> </e-series>
@@ -125,6 +125,7 @@ export default {
     });
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     polarType: function(args) {
        this.seriesType = SelectSeriesType.value;     
           

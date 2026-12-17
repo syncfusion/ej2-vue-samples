@@ -3,7 +3,7 @@
 <div class="control-section">
     <div class="content-wrapper">
         <ejs-pivotview id="pivotview" ref="pivotview" :dataSourceSettings="dataSourceSettings" :width="width" :height="height" :showFieldList="showFieldList" :showGroupingBar="showGroupingBar" :dataBound="dataBound" :allowDataCompression="allowDataCompression"
-        :gridSettings="gridSettings" :allowExcelExport="allowExcelExport" :allowPdfExport="allowPdfExport" :showToolbar="showToolbar" :toolbarRender="beforeToolbarRender"
+        :gridSettings="gridSettings" :allowExcelExport="allowExcelExport" :allowPdfExport="allowPdfExport" :allowHtmlExport="allowHtmlExport" :allowImageExport="allowImageExport" :showToolbar="showToolbar" :toolbarRender="beforeToolbarRender"
         :toolbar="toolbar" :beforeExport="beforeExport">        
         </ejs-pivotview>
     </div>
@@ -59,7 +59,7 @@
 </div>
 </template>
 <script lang="ts">
-import { PivotViewComponent, IDataSet, VirtualScroll, FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport, ToolbarArgs, BeforeExportEventArgs } from "@syncfusion/ej2-vue-pivotview";
+import { PivotViewComponent, IDataSet, VirtualScroll, FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport, ToolbarArgs, BeforeExportEventArgs, HtmlExport } from "@syncfusion/ej2-vue-pivotview";
 import { extend, enableRipple, Browser } from '@syncfusion/ej2-base';
 import { Menu } from '@syncfusion/ej2-navigations';
 import { ExcelExportProperties, PdfExportProperties } from '@syncfusion/ej2-grids';
@@ -240,6 +240,8 @@ export default {
       height: 450,
       allowExcelExport: true,
       allowPdfExport: true,
+      allowHtmlExport: true,
+      allowImageExport: true,
       showToolbar: true,
       gridSettings: {
           columnWidth: Browser.isDevice ? 100 : 120,
@@ -252,7 +254,7 @@ export default {
     };
   },
   provide: {
-    pivotview: [FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport]
+    pivotview: [FieldList, GroupingBar, Toolbar, PDFExport, ExcelExport, HtmlExport]
   }
 }
 </script>

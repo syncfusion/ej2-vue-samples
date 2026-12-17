@@ -289,12 +289,8 @@ body.fluent2-dark,
     border-top: 1px solid #666;
 }
 
-.sdk-wrapper {
+.fluent2-dark .sdk-wrapper {
     background:none;
-}
-.fluent2-dark .sf-axe-msg.e-message {
-    background-color: #1f1f1f;
-    border: 2px solid #3b3a39;
 }
 .fluent2-dark .sf-axe-desc{
     font-size: 14px !important;

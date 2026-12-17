@@ -6,7 +6,9 @@
         <ejs-pivotview id="pivotview" ref="pivotview" :dataSourceSettings="dataSourceSettings"
           :gridSettings="gridSettings" :width="width" :height="height" :allowExcelExport="allowExcelExport"
           :allowConditionalFormatting="allowConditionalFormatting" :allowNumberFormatting="allowNumberFormatting"
-          :allowPdfExport="allowPdfExport" :showToolbar="showToolbar" :allowCalculatedField="allowCalculatedField"
+          :allowPdfExport="allowPdfExport"
+          :allowHtmlExport="allowHtmlExport"
+          :allowImageExport="allowImageExport" :showToolbar="showToolbar" :allowCalculatedField="allowCalculatedField"
           :showFieldList="showFieldList" :enableVirtualization="enableVirtualization" :exportAllPages="exportAllPages"
           :allowDeferLayoutUpdate="allowDeferLayoutUpdate" :allowDrillThrough="allowDrillThrough"
           :maxNodeLimitInMemberEditor="maxNodeLimitInMemberEditor" :showGroupingBar="showGroupingBar"
@@ -20,11 +22,6 @@
             <span class="template-wrap" v-html="getCellContent(data)"></span>
           </template>
         </ejs-pivotview>
-      </div>
-      <div class="urllink">
-        Source:
-        <a href="https://www.topuniversities.com/university-rankings?utm_source=topnav" target="_blank">QS World
-          University Rankings</a>
       </div>
     </div>
 
@@ -78,6 +75,7 @@ import {
   Toolbar,
   PDFExport,
   ExcelExport,
+  HtmlExport,
   ConditionalFormatting,
   NumberFormatting,
   VirtualScroll,
@@ -184,6 +182,8 @@ export default {
       allowConditionalFormatting: true,
       allowNumberFormatting: true,
       allowPdfExport: true,
+      allowHtmlExport: true,
+      allowImageExport: true,
       displayOption: { view: 'Both' },
       chartSettings: {
         theme: theme,
@@ -419,6 +419,7 @@ export default {
       Toolbar,
       PDFExport,
       ExcelExport,
+      HtmlExport,
       ConditionalFormatting,
       NumberFormatting,
       VirtualScroll,
@@ -462,9 +463,4 @@ export default {
   margin-right: 5px;
 }
 
-/deep/ .urllink {
-  float: right;
-  margin-right: 10px;
-  margin-top: 10px;
-}
 </style>

@@ -2,7 +2,6 @@
     "name": "TreeView",
     "directory": "treeview",
     "category": "Navigation",
-    "type": "update",
     "ftName" :"treeview",
     "samples": [{
             "url": "default",
@@ -80,7 +79,6 @@
             "url": "virtualization",
             "name": "Virtualization",
             "category": "TreeView",
-            "type": "new",
             "description": "The tree view component supports virtualization which improves the performance of the component when dealing with a large amount of data.",
              "sourceFiles":[
                 { "displayName":"virtualization.vue", "path":"src/treeview/virtualization.vue" }

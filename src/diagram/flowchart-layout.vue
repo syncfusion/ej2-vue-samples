@@ -22,14 +22,14 @@
                 <div class="row">
                     <label>Yes branch direction</label>
                     <div class="input-element">
-                        <ejs-dropdownlist id='yesBranchDirection' :enabled=true :value="'Left in flow'"
+                        <ejs-dropdownlist ref="yesBranchDirectionObj" id='yesBranchDirection' :enabled=true :value="'Left in flow'"
                             :dataSource='branchData' :change='yesBranchDirectionChange' />
                     </div>
                 </div>
                 <div class="row">
                     <label>No branch direction</label>
                     <div class="input-element">
-                        <ejs-dropdownlist id='noBranchDirection' :enabled=true :value="'Right in flow'"
+                        <ejs-dropdownlist ref="noBranchDirectionObj" id='noBranchDirection' :enabled=true :value="'Right in flow'"
                             :dataSource='branchData' :change='noBranchDirectionChange' />
                     </div>
                 </div>
@@ -259,6 +259,7 @@ export default {
                 this.$refs.yesBranchDirectionObj.ej2Instances.index = flippedValue === 'LeftInFlow' ? 0 : 1;
             }
             diagramInstance.doLayout();
+
         },
         horizontalSpacingChange: function (args) {
             let value = args.value;

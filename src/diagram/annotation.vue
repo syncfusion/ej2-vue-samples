@@ -1,9 +1,9 @@
 <template>
-<div class="control-section diagram-annotation">
+<div class="diagram-annotation">
 <div class="col-lg-8 control-section">
     <div class="content-wrapper">
         <ejs-diagram style='display:block' ref="diagramControl" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors='connectors' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults'
-        :selectionChange='selectionChange' :snapSettings='snapSettings'></ejs-diagram>
+        :selectionChange='selectionChange' :snapSettings='snapSettings' @created='created' @load='load'></ejs-diagram>
     </div>
 </div>
 <div class="col-lg-4 property-section diagram-property-annotation">
@@ -470,10 +470,21 @@ data: function() {
   };
 },
 
+methods: {
+  created() {
+    this.diagramCreated = true;
+    setTimeout(() => diagramInstance.fitToPage(), 10);
+  },
+  load() {
+    if (this.diagramCreated) {
+      diagramInstance.fitToPage();
+    }
+  }
+},
+
 mounted: function() {
   // Initialize diagram instance and related components
   diagramInstance = this.$refs.diagramControl.ej2Instances;
-  diagramInstance.fitToPage();
   diagramInstance.select([diagramInstance.nodes[0]]);
 
   // References to UI components

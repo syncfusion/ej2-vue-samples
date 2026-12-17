@@ -15,31 +15,42 @@
         </div>
 
         <div class="col-lg-4 property-section">
-            <div class="property-panel-table" title="Properties">
-                <div class="property-panel-content" id="propertypanel">
-                    <div class="property-row" style="display: flex; align-items: center; height: 70px;">
-                        <div class="property">
-                            <ejs-radiobutton id="radio1" cssClass="schedule-radio-button" name="eventDisplay" value="all" :checked="displayMode === 'all'"
-                                :change="() => this.onDisplayModeChange('all')">
-                            </ejs-radiobutton>
-                        </div>
-                        <div class="property-label" style="display: flex; align-items: center; margin-left: 30px;">
-                            <span style="font-size: 16px;"><b>Show all events</b></span>
-                        </div>
-                    </div>
-                    <div class="property-row" style="display: flex; align-items: center; height: 70px;">
-                        <div class="property">
-                            <ejs-radiobutton id="radio2" cssClass="schedule-radio-button" name="eventDisplay" value="limited" :checked="displayMode === 'limited'"
-                                :change="() => this.onDisplayModeChange('limited')">
-                            </ejs-radiobutton>
-                        </div>
-                        <div class="property-label" style="display: flex; align-items: center; font-size: 16px; gap: 6px; margin-left: 30px;">
-                            <span><b>Show up to</b></span>
-                            <ejs-numerictextbox id="limit" :value="maxEventsLimit" :min="1" :width="'80px'"
-                                        :enabled="displayMode === 'limited'" :change="onLimitChange">
-                                    </ejs-numerictextbox>
-                            <span><b>labels</b></span>
-                        </div>
+            <div class="property-panel-section">
+                <div class="property-panel-header">Properties</div>
+                <div class="property-panel-content">
+                    <div id="property" class="property-panel-table" title="Properties">
+                        <table id="property" title="Properties" style="width: 100%">
+                            <tbody>
+                                <tr style="height: 50px">
+                                    <td style="width: 100%;">
+                                        <div style="display: flex; align-items: center;">
+                                            <ejs-radiobutton id="radio1" cssClass="schedule-radio-button" name="eventDisplay" value="all" :checked="displayMode === 'all'"
+                                                :change="() => this.onDisplayModeChange('all')">
+                                            </ejs-radiobutton>
+                                            <span style="font-size: 16px; margin-left: 30px;">
+                                                <b>Show all events</b>
+                                            </span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr style="height: 50px">
+                                    <td style="width: 100%;">
+                                        <div style="display: flex; align-items: center;">
+                                            <ejs-radiobutton id="radio2" cssClass="schedule-radio-button" name="eventDisplay" value="limited" :checked="displayMode === 'limited'"
+                                                :change="() => this.onDisplayModeChange('limited')">
+                                            </ejs-radiobutton>
+                                            <span style="display: flex; align-items: center; font-size: 16px; margin-left: 30px; gap: 6px;">
+                                                <b>Show up to</b>
+                                                <ejs-numerictextbox id="limit" :value="maxEventsLimit" :min="1" :width="'110px'" format="n0"
+                                                    :enabled="displayMode === 'limited'" :change="onLimitChange">
+                                                </ejs-numerictextbox>
+                                                <b>labels</b>
+                                            </span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -74,7 +85,7 @@
 
 <style>
     .schedule-radio-button .e-radio + label {
-        margin-top: -25px;
+        margin-top: -15px;
     }
 </style>
 

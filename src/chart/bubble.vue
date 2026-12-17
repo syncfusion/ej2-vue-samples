@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div class="trackball-control-section" align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart :load='load' style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
              :width='width' :tooltip='tooltip' :pointRender='pointRender' :legendSettings='legendSettings' >
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='Bubble' xName='Literacy' size='BubbleSize' yName='GDPGrowth' name='Pound' :marker='marker' minRadius=3  maxRadius=8 :border='border' tooltipMappingName='Text'> </e-series>
@@ -118,6 +118,7 @@ export default {
     chart: [BubbleSeries, Tooltip, Legend, DataLabel]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
   }
  
 };

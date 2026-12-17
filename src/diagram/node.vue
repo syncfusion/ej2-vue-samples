@@ -1,13 +1,13 @@
 <template>
 
-<div class="col-lg-9 control-section">
+<div class="col-lg-8 control-section">
   <!-- Diagram component section -->
     <div class="content-wrapper">
-        <ejs-diagram style='display:block' ref="diagramObject" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors='connectors' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :selectionChange='selectionChange'></ejs-diagram>
+        <ejs-diagram style='display:block' ref="diagramObject" id="diagram" :width='width' :height='height' :nodes='nodes' :connectors='connectors' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :snapSettings='snapSettings' :selectionChange='selectionChange' @created='created' @load='load'></ejs-diagram>
     </div>
 </div>
 <!-- Property panel section -->
-<div class="col-lg-3 property-section diagramNodes-property">
+<div class="col-lg-4 property-section diagramNodes-property">
     <div class="property-panel-header">
         Properties
     </div>
@@ -206,9 +206,8 @@ export default {
     };
   },
   mounted: function() {
-     // Initialize diagram instance and checkbox instances
+    // Initialize diagram instance and checkbox instances
     diagramInstance = this.$refs.diagramObject.ej2Instances;
-    diagramInstance.fitToPage();
     element = this.$refs.aspectRatioobj.ej2Instances;
     lockElement = this.$refs.lockoobj.ej2Instances;
     //Click event for Appearance of the Property Panel
@@ -292,6 +291,17 @@ export default {
         }
       }
     };
+  },
+  methods: {
+    created() {
+      this.diagramCreated = true;
+      setTimeout(() => diagramInstance.fitToPage(), 10);
+    },
+    load() {
+      if (this.diagramCreated) {
+        diagramInstance.fitToPage();
+      }
+    }
   }
 }
 

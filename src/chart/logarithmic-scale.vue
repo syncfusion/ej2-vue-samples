@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-      <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
+      <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :width='width' :tooltip='tooltip'
         :legendSettings='legendSettings'>
         <e-series-collection>
@@ -117,6 +117,9 @@ export default {
     chart: [SplineSeries, DateTime, Logarithmic, Tooltip, Legend]
   },
   methods: {
+    load: function (args) {
+      loadChartTheme(args);
+    }
   },
 
 };

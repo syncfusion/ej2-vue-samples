@@ -1,0 +1,16 @@
+{
+  "name": "Aztec",
+  "directory": "aztec",
+  "category": "Data Visualization",
+  "ftName": "aztec",
+  "type": "new",
+  "samples": [
+    {
+      "url": "aztec",
+      "name": "Aztec",
+      "description": "This sample demonstrates how to generate an Aztec Code barcode. Its compact two-dimensional symbol with a central bullseye finder pattern supports configurable symbol form, layers and error correction.",
+      "category": "Getting Started",
+      "type": "new"
+    }
+  ]
+}

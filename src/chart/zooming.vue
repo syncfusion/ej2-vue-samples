@@ -3,7 +3,7 @@
   <div>
       <div class="control-section">
           <div align='center'>
-              <ejs-chart style='display:block;width: 100%' :theme='theme' :chartArea='chartArea' :width='width'
+              <ejs-chart style='display:block;width: 100%' :theme='theme' :load='load' :chartArea='chartArea' :width='width'
                   align='center' id='chart-zooming' :primaryXAxis='primaryXAxis' :legendSettings='legend' :tooltip='tooltip' :margin = 'margin' :titleStyle = 'titleStyle'
                   :zoomSettings='zoomSettings' :title='title' :primaryYAxis='primaryYAxis'>
                   <e-series-collection>
@@ -307,6 +307,7 @@ export default {
       chart: [LineSeries, DateTime, Zoom, ScrollBar, Tooltip, Highlight]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
   }
 };
 </script>

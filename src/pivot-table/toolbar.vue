@@ -13,6 +13,8 @@
           :allowConditionalFormatting="allowConditionalFormatting"
           :allowNumberFormatting="allowNumberFormatting"
           :allowPdfExport="allowPdfExport"
+          :allowHtmlExport="allowHtmlExport"
+          :allowImageExport="allowImageExport"
           :showToolbar="showToolbar"
           :allowCalculatedField="allowCalculatedField"
           :showFieldList="showFieldList"
@@ -117,6 +119,12 @@
         </td>
         <td>Provides option to alter the report dynamically through UI.</td>
         </tr>
+        <tr>
+        <td style="vertical-align: top;padding: 4px 0;">
+        <code>Full Screen:</code>
+        </td>
+        <td>Allows user to view the pivot table in full-screen mode.</td>
+        </tr>
         </table><br />
         <p>
             More information on the toolbar can be found in this <a target="_blank"
@@ -138,6 +146,7 @@ import {
   Toolbar,
   PDFExport,
   ExcelExport,
+  HtmlExport,
   ConditionalFormatting,
   NumberFormatting
 } from "@syncfusion/ej2-vue-pivotview";
@@ -181,6 +190,8 @@ export default {
       allowConditionalFormatting: true,
       allowNumberFormatting: true,
       allowPdfExport: true,
+      allowHtmlExport: true,
+      allowImageExport: true,
       displayOption: { view:'Both' },
       chartSettings: {
         theme: theme,
@@ -207,7 +218,8 @@ export default {
         "SubTotal",
         "GrandTotal",
         "Formatting",
-        "FieldList"
+        "FieldList",
+        "FullScreen"
       ]
     };
   },
@@ -353,6 +365,7 @@ export default {
       Toolbar,
       PDFExport,
       ExcelExport,
+      HtmlExport,
       ConditionalFormatting,
       NumberFormatting
     ]

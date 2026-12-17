@@ -14,7 +14,7 @@
       <div>
         <ejs-pivotview id="pivotview" ref="pivotview" :dataSourceSettings="dataSourceSettings"
           :gridSettings="gridSettings" :width="width" :height="height" :showFieldList="true" :allowExcelExport="allowExcelExport"
-          :allowPdfExport="allowPdfExport" :showToolbar="showToolbar" :toolbar="toolbar">
+          :allowPdfExport="allowPdfExport" :allowHtmlExport="allowHtmlExport" :allowImageExport="allowImageExport" :showToolbar="showToolbar" :toolbar="toolbar">
         </ejs-pivotview>
       </div>
     </div>
@@ -52,7 +52,7 @@
   </div>
 </template>
 <script lang="ts">
-import { PivotViewComponent, IDataSet, FieldList,  Toolbar, PDFExport, ExcelExport } from "@syncfusion/ej2-vue-pivotview";
+import { PivotViewComponent, IDataSet, FieldList,  Toolbar, PDFExport, ExcelExport, HtmlExport } from "@syncfusion/ej2-vue-pivotview";
 import { SwitchComponent } from "@syncfusion/ej2-vue-buttons";
 import { Browser, extend, enableRipple } from '@syncfusion/ej2-base';
 import { Pivot_Data } from "./data-source";
@@ -89,6 +89,8 @@ export default {
       showFieldList: true,
       allowExcelExport: true,
       allowPdfExport: true,
+      allowHtmlExport: true,
+      allowImageExport: true,
       showToolbar: true,
       toolbar: [
         "Export",
@@ -121,7 +123,7 @@ export default {
   },
   provide: {
     pivotview: [
-      FieldList, Toolbar, PDFExport, ExcelExport
+      FieldList, Toolbar, PDFExport, ExcelExport, HtmlExport
     ]
   }
 }

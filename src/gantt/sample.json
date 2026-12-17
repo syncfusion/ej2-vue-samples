@@ -23,7 +23,6 @@
       },
       "description": "This example demonstrates the simple Gantt chart with summary task, child tasks, milestone tasks, dependencies with event markers of project"
     },
-
     {
       "url": "default",
       "name": "Default Functionalities",
@@ -40,7 +39,6 @@
       },
       "description": "This example demonstrates the simple Gantt chart with summary task, child tasks, milestone tasks, dependencies with event markers of project"
     },
-
     {
       "url": "loading-animation",
       "name": "Loading Animation",
@@ -170,28 +168,28 @@
       "description": "This demo explains how to resize the width of the Gantt columns in Syncfusion<sup>®</sup> Essential Javascript 2 Gantt control"
     },
     {
-       "url":"frozen-column",
-       "name": "Frozen Columns",
-       "category":"Columns",
-       "api":{
-          "Gantt":[
-             "dataSource",
-             "taskFields",
-             "columns",
-             "toolbar",
-             "splitterSettings",
-             "gridLines",
-             "highlightWeekends",
-             "timelineSettings",
-             "labelSettings",
-             "taskbarHeight",
-             "rowHeight",
-             "height",
-             "projectStartDate",
-             "projectEndDate"
-          ]
-       },
-       "description": "This example demonstrates how to pin columns to the left or right, keeping key fields in view during horizontal scrolling."
+      "url": "frozen-column",
+      "name": "Frozen Columns",
+      "category": "Columns",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "taskFields",
+          "columns",
+          "toolbar",
+          "splitterSettings",
+          "gridLines",
+          "highlightWeekends",
+          "timelineSettings",
+          "labelSettings",
+          "taskbarHeight",
+          "rowHeight",
+          "height",
+          "projectStartDate",
+          "projectEndDate"
+        ]
+      },
+      "description": "This example demonstrates how to pin columns to the left or right, keeping key fields in view during horizontal scrolling."
     },
     {
       "url": "column-menu",
@@ -260,14 +258,12 @@
           "enableAutoWbsUpdate"
         ]
       },
-
       "description": "This example demonstrates how to enable and automatically update the WBS (Work Breakdown Structure) column."
     },
     {
       "url": "serial-number-column",
       "name": "Serial Number Column",
       "category": "Columns",
-      "type": "new",
       "api": {
         "Gantt": [
           "dataSource",
@@ -287,8 +283,32 @@
           "toolbar"
         ]
       },
-
       "description": "This example demonstrates how to enable and automatically update the Serial Number column based on the current visible row order."
+    },
+    {
+      "url": "stacked-header",
+      "name": "Stacked Header",
+      "category": "Columns",
+      "type": "new",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "renderBaseline",
+          "taskFields",
+          "columns",
+          "treeColumnIndex",
+          "splitterSettings",
+          "allowSelection",
+          "allowResizing",
+          "includeWeekend",
+          "rowHeight",
+          "taskbarHeight",
+          "height",
+          "projectStartDate",
+          "projectEndDate"
+        ]
+      },
+      "description": "This sample demonstrates how to configure stacked headers in the Gantt Chart."
     },
     {
       "url": "timeline",
@@ -426,7 +446,6 @@
       "url": "default-editing",
       "name": "Default Editing",
       "category": "Editing",
-      "type": "update",
       "api": {
         "Gantt": [
           "dataSource",
@@ -503,14 +522,20 @@
           "highlightWeekends",
           "timelineSettings",
           "labelSettings",
-          "labelSettings",
           "projectStartDate",
           "projectEndDate",
           "enableContextMenu",
-          "contextMenuItems"
+          "allowTaskCopyPaste",
+          "contextMenuItems",
+          "allowResizing",
+          "allowSorting",
+          "contextMenuOpen",
+          "contextMenuClick",
+          "eventMarkers",
+          "editDialogFields"
         ]
       },
-      "description": "This demo explains the usage of context menu and the default context menu items in Syncfusion<sup>®</sup> Gantt control."
+      "description": "This demo explains the usage of context menu and task copy/paste in Syncfusion<sup>®</sup> Gantt control."
     },
     {
       "url": "drag-and-drop",
@@ -674,30 +699,29 @@
       "description": "This example demonstrates how to highlight some important details of tasks on specified date in the project with the label and icons."
     },
     {
-         "url": "task-calendar",
-         "name": "Task Calendar",
-         "category": "Project Calendar",
-         "type": "new",
-         "api": {
-            "Gantt": [
-               "dataSource",
-               "taskFields",
-               "calendarSettings",
-               "hoursPerDay",
-               "projectStartDate",
-               "projectEndDate",
-               "timelineSettings",
-               "toolbar",
-               "allowSelection",
-               "editSettings",
-               "columns",
-               "labelSettings",
-               "splitterSettings",
-               "highlightWeekends",
-               "allowSorting"
-            ]
-         },
-         "description": "Demonstrates project and task-level calendar settings including working time intervals, holidays, and exceptions. Includes Hours-per-day to affect duration calculations"
+      "url": "task-calendar",
+      "name": "Task Calendar",
+      "category": "Project Calendar",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "taskFields",
+          "calendarSettings",
+          "hoursPerDay",
+          "projectStartDate",
+          "projectEndDate",
+          "timelineSettings",
+          "toolbar",
+          "allowSelection",
+          "editSettings",
+          "columns",
+          "labelSettings",
+          "splitterSettings",
+          "highlightWeekends",
+          "allowSorting"
+        ]
+      },
+      "description": "Demonstrates project and task-level calendar settings including working time intervals, holidays, and exceptions. Includes Hours-per-day to affect duration calculations"
     },
     {
       "url": "taskMode",
@@ -739,10 +763,12 @@
           "allowSelection",
           "highlightWeekends",
           "workUnit",
-          "enableContextMenu"
+          "enableContextMenu",
+          "tooltipSettings"
         ]
       },
-      "description": "This demo explains how to interrupt the already scheduled tasks using the Syncfusion<sup>®</sup> TypeScript Gantt control."
+      "description": "This demo explains how to interrupt the already scheduled tasks using the Syncfusion<sup>®</sup> TypeScript Gantt control.",
+      "type": "update"
     },
     {
       "url": "constraints",
@@ -795,57 +821,190 @@
       "description": "This example demonstrates the unscheduled tasks in Gantt with custom toolbar item and dynamic add support."
     },
     {
-         "url": "dependency-types",
-         "name": "Dependency Types",
-         "category": "Dependency",
-         "type": "new",
-         "api": {
-            "Gantt": [
-               "dataSource",
-               "taskFields",
-               "treeColumnIndex",
-               "height",
-               "rowHeight",
-               "taskbarHeight",
-               "projectStartDate",
-               "projectEndDate",
-               "toolbar",
-               "allowSelection",
-               "editSettings",
-               "columns",
-               "labelSettings",
-               "splitterSettings",
-               "highlightWeekends",
-               "gridLines",
-               "allowedDependencyTypes"
-            ]
-         },
-         "description": "This example demonstrates how dependency relationship types can be controlled and restricted when editing task links in Gantt"
+      "url": "inactive-task",
+      "name": "Inactive Task",
+      "category": "Scheduling",
+      "type": "new",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "height",
+          "rowHeight",
+          "taskbarHeight",
+          "taskFields",
+          "columns",
+          "treeColumnIndex",
+          "splitterSettings",
+          "projectStartDate",
+          "projectEndDate"
+        ]
       },
-      {
+      "description": "This sample demonstrates how inactive tasks remain visible in the project hierarchy without participating in scheduling operations."
+    },
+    {
+      "url": "progress-line",
+      "name": "Progress Line",
+      "category": "Scheduling",
+      "type": "new",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "height",
+          "rowHeight",
+          "taskbarHeight",
+          "taskFields",
+          "progressLine",
+          "columns",
+          "treeColumnIndex",
+          "splitterSettings",
+          "projectStartDate",
+          "projectEndDate"
+        ]
+      },
+      "description": "This sample demonstrates the progress line at a configured status date across scheduled, completed, and delayed activities."
+    },
+    {
+      "url": "scurve",
+      "name": "S-Curve",
+      "category": "Scheduling",
+      "type": "new",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "height",
+          "rowHeight",
+          "taskbarHeight",
+          "taskFields",
+          "sCurveSettings",
+          "columns",
+          "treeColumnIndex",
+          "splitterSettings",
+          "projectStartDate",
+          "projectEndDate"
+        ]
+      },
+      "description": "This sample demonstrates duration-based and progress-based cumulative S-curves for a hierarchical office fit-out project."
+    },
+    {
+      "url": "resource-allocation",
+      "name": "Resource Allocation",
+      "category": "Resource Management",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "taskFields",
+          "treeColumnIndex",
+          "height",
+          "projectStartDate",
+          "projectEndDate",
+          "resources",
+          "resourceInfo"
+        ]
+      },
+      "description": "This example demonstrates how to allocate available resources to the task based on their skills and availability"
+    },
+    {
+      "url": "dependency-types",
+      "name": "Dependency Types",
+      "category": "Dependency",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "taskFields",
+          "treeColumnIndex",
+          "height",
+          "rowHeight",
+          "taskbarHeight",
+          "projectStartDate",
+          "projectEndDate",
+          "toolbar",
+          "allowSelection",
+          "editSettings",
+          "columns",
+          "labelSettings",
+          "splitterSettings",
+          "highlightWeekends",
+          "gridLines",
+          "allowedDependencyTypes"
+        ]
+      },
+      "description": "This example demonstrates how dependency relationship types can be controlled and restricted when editing task links in Gantt"
+    },
+    {
       "url": "dependency-offset",
       "name": "Dependency Offset",
       "category": "Dependency",
       "api": {
-         "Gantt": [
-            "dataSource",
-            "taskFields",
-            "treeColumnIndex",
-            "height",
-            "rowHeight",
-            "taskbarHeight",
-            "projectStartDate",
-            "allowSelection",
-            "editSettings",
-            "columns",
-            "labelSettings",
-            "splitterSettings",
-            "highlightWeekends",
-            "gridLines"
-         ]
+        "Gantt": [
+          "dataSource",
+          "taskFields",
+          "treeColumnIndex",
+          "height",
+          "rowHeight",
+          "taskbarHeight",
+          "projectStartDate",
+          "allowSelection",
+          "editSettings",
+          "columns",
+          "labelSettings",
+          "splitterSettings",
+          "highlightWeekends",
+          "gridLines"
+        ]
       },
       "description": "This sample illustrates how lead and lag offsets are expressed in task predecessor definitions to delay or overlap dependent tasks"
+    },
+    {
+      "url": "resource-view",
+      "name": "Resource View",
+      "category": "Resource Management",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "taskFields",
+          "treeColumnIndex",
+          "height",
+          "projectStartDate",
+          "projectEndDate",
+          "resourceFields",
+          "resources",
+          "resourceInfo",
+          "viewType",
+          "showOverAllocation"
+        ]
       },
+      "description": "This sample explains the Resource break down view in the Gantt chart that is how to visualize the list of tasks assigned to each resource in hierarchy manner."
+    },
+    {
+      "url": "resource-multi-taskbar",
+      "name": "Resource Multi Taskbar",
+      "category": "Resource Management",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "taskFields",
+          "enableMultiTaskbar",
+          "treeColumnIndex",
+          "height",
+          "projectStartDate",
+          "projectEndDate",
+          "resourceFields",
+          "resources",
+          "resourceInfo",
+          "viewType",
+          "editSettings",
+          "columns",
+          "toolbar",
+          "labelSettings",
+          "splitterSettings",
+          "allowResizing",
+          "allowSelection",
+          "highlightWeekends",
+          "showOverAllocation"
+        ]
+      },
+      "description": "This sample explains how to visualize the list of tasks assigned to each resource on a single parent row while collapsing the parent record."
+    },
     {
       "url": "critical-path",
       "name": "Critical Path",
@@ -892,74 +1051,24 @@
       "description": "Baselines are enabled to view the deviation between the planned dates of tasks and actual progress of task dates"
     },
     {
-      "url": "resource-allocation",
-      "name": "Resource Allocation",
-      "category": "Resource Management",
+      "url": "multiple-baseline",
+      "name": "Multiple Baseline",
+      "category": "Project Tracking",
+      "type": "new",
       "api": {
         "Gantt": [
           "dataSource",
+          "baselineTemplate",
+          "renderBaseline",
           "taskFields",
-          "treeColumnIndex",
-          "height",
-          "projectStartDate",
-          "projectEndDate",
-          "resources",
-          "resourceInfo"
-        ]
-      },
-      "description": "This example demonstrates how to allocate available resources to the task based on their skills and availability"
-    },
-    {
-      "url": "resource-view",
-      "name": "Resource View",
-      "category": "Resource Management",
-      "api": {
-        "Gantt": [
-          "dataSource",
-          "taskFields",
-          "treeColumnIndex",
-          "height",
-          "projectStartDate",
-          "projectEndDate",
-          "resourceFields",
-          "resources",
-          "resourceInfo",
-          "viewType",
-          "showOverAllocation"
-        ]
-      },
-      "description": "This sample explains the Resource break down view in the Gantt chart that is how to visualize the list of tasks assigned to each resource in hierarchy manner."
-    },
-    {
-      "url": "resource-multi-taskbar",
-      "name": "Resource Multi Taskbar",
-      "category": "Resource Management",
-
-      "api": {
-        "Gantt": [
-          "dataSource",
-          "taskFields",
-          "enableMultiTaskbar",
-          "treeColumnIndex",
-          "height",
-          "projectStartDate",
-          "projectEndDate",
-          "resourceFields",
-          "resources",
-          "resourceInfo",
-          "viewType",
-          "editSettings",
           "columns",
-          "toolbar",
-          "labelSettings",
-          "splitterSettings",
-          "allowResizing",
-          "allowSelection",
-          "highlightWeekends",
-          "showOverAllocation"
+          "treeColumnIndex",
+          "height",
+          "projectStartDate",
+          "projectEndDate"
         ]
       },
-      "description": "This sample explains how to visualize the list of tasks assigned to each resource on a single parent row while collapsing the parent record."
+      "description": "Compare three planned schedules using individual visibility checkboxes and a baseline rendering switch"
     },
     {
       "url": "taskbar-template",
@@ -1170,26 +1279,26 @@
       "description": "This example illustrates binding large data and smooth scrolling with large data using the Virtual Scroll feature in the Syncfusion<sup>®</sup> Gantt chart."
     },
     {
-        "url": "render-optimization",
-        "name": "Render Optimization",
-        "category": "Performance",
-        "api": {
-          "Gantt": [
-              "dataSource",
-              "taskFields",
-              "enableVirtualization",
-              "allowSelection",
-              "projectStartDate",
-              "projectEndDate",
-              "columns",
-              "labelSettings",
-              "splitterSettings",
-              "highlightWeekends",
-              "rowHeight",
-              "taskbarHeight"
-          ]
-        },
-        "description": "This example demonstrates row virtualization in the Gantt Chart to efficiently render and scroll through thousands of records. It allows switching between different dataset sizes and measures the loading time to showcase rendering performance."
+      "url": "render-optimization",
+      "name": "Render Optimization",
+      "category": "Performance",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "taskFields",
+          "enableVirtualization",
+          "allowSelection",
+          "projectStartDate",
+          "projectEndDate",
+          "columns",
+          "labelSettings",
+          "splitterSettings",
+          "highlightWeekends",
+          "rowHeight",
+          "taskbarHeight"
+        ]
+      },
+      "description": "This example demonstrates row virtualization in the Gantt Chart to efficiently render and scroll through thousands of records. It allows switching between different dataset sizes and measures the loading time to showcase rendering performance."
     },
     {
       "url": "infinite-timeline-scrolling",
@@ -1249,6 +1358,8 @@
           "taskFields",
           "toolbar",
           "allowExcelExport",
+          "allowPdfExport",
+          "allowIcsExport",
           "treeColumnIndex",
           "allowSelection",
           "gridLines",
@@ -1259,16 +1370,17 @@
           "labelSettings",
           "projectStartDate",
           "projectEndDate",
-          "toolbarClick"
+          "toolbarClick",
+          "splitterSettings"
         ]
       },
-      "description": "This demo explains how to export Gantt content to Excel and CSV documents using the Syncfusion<sup>®</sup> TypeScript Gantt control."
+      "description": "This demo explains how to export Gantt content to Excel, CSV, PDF, and ICS documents using the Syncfusion<sup>®</sup> TypeScript Gantt control.",
+      "type": "update"
     },
     {
       "url": "advanced-exporting",
       "name": "Advanced Exporting",
       "category": "Exporting",
-
       "api": {
         "Gantt": [
           "dataSource",
@@ -1291,6 +1403,64 @@
         ]
       },
       "description": "This demo explains how to export Gantt chart content with customization to PDF documents using the Syncfusion<sup>®</sup> TypeScript Gantt control."
+    },
+    {
+      "url": "aggregate-column",
+      "name": "Default Aggregate",
+      "category": "Aggregates",
+      "type": "new",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "height",
+          "taskFields",
+          "editSettings",
+          "aggregates",
+          "columns",
+          "allowSelection",
+          "treeColumnIndex",
+          "highlightWeekends",
+          "labelSettings",
+          "projectStartDate",
+          "projectEndDate",
+          "allowSorting",
+          "toolbar",
+          "allowRowDragAndDrop",
+          "allowFiltering",
+          "allowPdfExport",
+          "splitterSettings"
+        ]
+      },
+      "description": "This example demonstrates the default aggregate functionality in Syncfusion<sup>®</sup> Essential JS2 Gantt"
+    },
+    {
+      "url": "custom-aggregate-column",
+      "name": "Custom Aggregate",
+      "category": "Aggregates",
+      "type": "new",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "height",
+          "taskFields",
+          "editSettings",
+          "aggregates",
+          "columns",
+          "allowSelection",
+          "treeColumnIndex",
+          "highlightWeekends",
+          "labelSettings",
+          "projectStartDate",
+          "projectEndDate",
+          "allowSorting",
+          "toolbar",
+          "allowRowDragAndDrop",
+          "allowFiltering",
+          "allowPdfExport",
+          "splitterSettings"
+        ]
+      },
+      "description": "This example demonstrates the custom aggregate functionality in Syncfusion<sup>®</sup> Essential JS2 Gantt"
     },
     {
       "url": "selection",
@@ -1316,7 +1486,6 @@
       "url": "checkbox-selection",
       "name": "Checkbox Selection",
       "category": "Selection",
-      "type": "new",
       "api": {
         "Gantt": [
           "dataSource",
@@ -1397,6 +1566,28 @@
         ]
       },
       "description": "This demo demonstrates the key combinations used to perform corresponding Gantt actions in Syncfusion<sup>®</sup> Essential JS2 Gantt."
+    },
+    {
+      "url": "rollup-task",
+      "name": "Rollup Tasks",
+      "category": "Miscellaneous",
+      "type": "new",
+      "api": {
+        "Gantt": [
+          "dataSource",
+          "height",
+          "rowHeight",
+          "taskbarHeight",
+          "showRollups",
+          "taskFields",
+          "columns",
+          "treeColumnIndex",
+          "splitterSettings",
+          "projectStartDate",
+          "projectEndDate"
+        ]
+      },
+      "description": "This sample demonstrates rollup taskbars and milestones displayed on their parent summary tasks."
     }
   ]
 }

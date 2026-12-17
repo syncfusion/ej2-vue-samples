@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
         <div align='center'>
-            <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
+            <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title'
                 :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea' :width='width'
                 :legendSettings='legendSettings' :crosshair='crosshair' :tooltip='tooltip'>
                 <e-series-collection>
@@ -108,6 +108,9 @@ export default {
         chart: [HiloSeries, Category, Tooltip, DateTime, Zoom, Logarithmic, Crosshair]
     },
     methods: {
+        load: function (args) {
+            loadChartTheme(args);
+        }
     },
 
 };

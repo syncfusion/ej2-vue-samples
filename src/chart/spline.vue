@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-      <ejs-chart style='display:block' :theme='theme' align='center' id='chartSpline' :title='title' :subTitle='subTitle'
+      <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartSpline' :title='title' :subTitle='subTitle'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea' :width='width'
         :tooltip='tooltip' :legendSettings='legend' :crosshair='crosshair'>
         <e-annotations>
@@ -179,6 +179,9 @@ export default {
     chart: [SplineSeries, Legend, Category, Tooltip, ChartAnnotation, Highlight, Crosshair]
   },
   methods: {
+    load: function (args) {
+      loadChartTheme(args);
+    },
   },
 };
 </script>

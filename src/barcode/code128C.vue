@@ -20,7 +20,7 @@
           class="allowedText"
           style=" margin-left: 14px;margin-right: 17px;margin-top: 14px;width: auto;height: auto;"
         >
-          <span style="font-weight: 600;"> Allowed Input characters :</span> Support  even number of digits.
+          <span style="font-weight: 600;">Allowed Input Characters:</span> Supports an even number of digits.
         </div>
       </div>
     </div>
@@ -245,7 +245,7 @@ padding-left: 18px;">
     </div>
     <div id="description">
       <p>
-        This sample shows how to create the Code 128C barcode type with alphanumeric characters. The `type` property can be used to set the barcode type as `Code128C`.
+        This sample shows how to create the Code 128C barcode type with alphanumeric characters. The <code>type</code> property can be used to set the barcode type as <code>Code128C</code>.
         
       </p>
 

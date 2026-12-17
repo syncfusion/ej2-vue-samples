@@ -379,12 +379,8 @@ body.material3-dark,
     }
 }
 
-.sdk-wrapper {
+.material3-dark .sdk-wrapper {
     background:none;
-}
-.material3-dark .sf-axe-msg.e-message {
-    background-color: #1C1B1F;
-    border: 2px solid #36343B;
 }
 .material3-dark .sf-axe-desc{
     font-size: 14px !important;

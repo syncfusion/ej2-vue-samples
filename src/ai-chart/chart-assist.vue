@@ -9,6 +9,7 @@
         :promptSuggestions="suggestions"
         promptSuggestionsHeader="Suggested Prompts"
         :promptRequest="onPromptRequest"
+        :uiTemplates="uiTemplates"
         :toolbarSettings="toolbarSettings"
         bannerTemplate="bannerTemplate"
         @created="onAssistCreated"
@@ -19,15 +20,6 @@
             <h2>AI-Powered Chart Creation and Editing</h2>
             <p>Generate chart code, create visual previews, and modify charts using natural language.</p>
           </div>
-        </template>
-        <template #chartToolTemplate>
-          <div class="gc-chart-container"></div>
-        </template>
-        <template #codeToolTemplate>
-          <div class="gc-code-tool-container"></div>
-        </template>
-        <template #changeSummaryToolTemplate>
-          <div class="gc-change-summary-container"></div>
         </template>
       </ejs-aiassistview>
 
@@ -63,7 +55,7 @@
   </div>
   <div id="description">
     <p>
-      The <code>registerToolUI()</code> method registers a response-specific <code>chart-tool</code>. Each tool block
+      The <code>uiTemplates</code> option registers a response-specific <code>chart-tool</code>. Each tool block
       mounts an isolated Vue chart component, so later prompts and history restoration do not replace earlier charts.
       Supported features include multiple series, zooming, crosshair, strip lines, annotations, selection,
       highlighting, data labels, error bars, trendlines, technical indicators, export, print, and theme adaptation.
@@ -93,6 +85,8 @@ const PALETTE = [
 const CIRCULAR_TYPES = ["pie", "doughnut", "donut", "funnel", "pyramid"];
 const HISTORY_STORAGE_KEY = "vue-ai-chart-history-sessions";
 const SELECTED_HISTORY_STORAGE_KEY = "vue-ai-chart-selected-history-session";
+const TOOL_PAYLOADS = {};
+let toolObserver = null;
 const CHART_SYSTEM_PROMPT = [
   "You are an expert Syncfusion Vue Chart assistant.",
   "Return only one valid JSON object with exactly two blocks: one text block followed by one chart-tool block.",
@@ -119,6 +113,11 @@ export default {
         "Show the market share of top smartphone brands in a pie chart"
       ],
       restoredPrompts: [],
+      uiTemplates: {
+        "chart-tool": '<div class="gc-chart-container" data-ui-type="chart-tool" data-ui-id="${data.toolId}"></div>',
+        "code-tool": '<div class="gc-code-tool-container" data-ui-type="code-tool" data-ui-id="${data.toolId}"></div>',
+        "change-summary-tool": '<div class="gc-change-summary-container" data-ui-type="change-summary-tool" data-ui-id="${data.toolId}"></div>'
+      },
       showAssist: true,
       showHistory: false,
       histories: this.loadHistory(),
@@ -145,6 +144,8 @@ export default {
     this.restoredPrompts = [];
   },
   beforeUnmount() {
+    toolObserver?.disconnect();
+    toolObserver = null;
     this.requestSequence += 1;
     this.requestController?.abort();
     this.unmountToolApps();
@@ -164,6 +165,42 @@ export default {
     },
     clone(value) {
       return JSON.parse(JSON.stringify(value));
+    },
+    getBlocksText(blocks) {
+      return blocks.filter((block) => block.blockType === "text").map((block) => block.content).join("\n\n");
+    },
+    writeResponseBlocks(writer, blocks) {
+      const text = this.getBlocksText(blocks);
+      writer.addPromptResponse(text, false);
+      blocks.filter((block) => block.blockType === "tool").forEach((block) => {
+        const toolId = this.createId("tool");
+        TOOL_PAYLOADS[toolId] = this.clone(block.props);
+        writer.showUi({ type: block.toolName, data: { toolId } }, false);
+      });
+      writer.addPromptResponse(text, true);
+    },
+    watchToolHosts(root) {
+      toolObserver?.disconnect();
+      toolObserver = new MutationObserver(() => this.mountPendingTools(root));
+      toolObserver.observe(root, { childList: true, subtree: true });
+      this.mountPendingTools(root);
+    },
+    mountPendingTools(root) {
+      root.querySelectorAll("[data-ui-type]:not([data-mounted])").forEach((host) => {
+        const payload = TOOL_PAYLOADS[host.getAttribute("data-ui-id")];
+        if (!payload) {
+          return;
+        }
+        host.setAttribute("data-mounted", "true");
+        const type = host.getAttribute("data-ui-type");
+        if (type === "chart-tool") {
+          this.mountChartTool(host, payload);
+        } else if (type === "code-tool") {
+          this.mountCodeTool(host, payload);
+        } else if (type === "change-summary-tool") {
+          this.mountChangeSummaryTool(host, payload);
+        }
+      });
     },
     clearStoredHistory() {
       try {
@@ -221,7 +258,7 @@ export default {
       }
       this.restoredPrompts = selectedHistory.messages.map((message) => ({
         prompt: message.prompt,
-        blocks: this.clone(message.blocks)
+        response: this.getBlocksText(message.blocks)
       }));
       const latest = [...selectedHistory.messages].reverse().find((message) => message.chartConfig);
       this.latestChartConfig = latest?.chartConfig ? this.clone(latest.chartConfig) : null;
@@ -233,24 +270,10 @@ export default {
     async onAssistCreated() {
       await this.$nextTick();
       const instance = this.getAssistInstance();
-      if (!instance || typeof instance.registerToolUI !== "function") {
+      if (!instance) {
         return;
       }
-      instance.registerToolUI({
-        toolName: "code-tool",
-        template: "codeToolTemplate",
-        handler: (container, args) => this.mountCodeTool(container, args)
-      });
-      instance.registerToolUI({
-        toolName: "chart-tool",
-        template: "chartToolTemplate",
-        handler: (container, args) => this.mountChartTool(container, args)
-      });
-      instance.registerToolUI({
-        toolName: "change-summary-tool",
-        template: "changeSummaryToolTemplate",
-        handler: (container, args) => this.mountChangeSummaryTool(container, args)
-      });
+      this.watchToolHosts(instance.element);
       if (this.restoredPrompts.length) {
         instance.prompts = this.clone(this.restoredPrompts);
         instance.dataBind();
@@ -850,9 +873,8 @@ export default {
       return null;
     },
     async onPromptRequest(args) {
-      const instance = this.getAssistInstance();
       const prompt = String(args?.prompt || "").trim();
-      if (!instance || !prompt) {
+      if (!prompt) {
         return;
       }
       this.requestController?.abort();
@@ -862,7 +884,7 @@ export default {
       if (previous && this.isCodeRequest(prompt.toLowerCase())) {
         const codeText = `Here is the complete Vue code for "${previous.title || "the current chart"}".`;
         const blocks = this.buildResponseBlocks(codeText, null, previous, prompt);
-        instance.addPromptResponse({ blocks: this.clone(blocks) });
+        this.writeResponseBlocks(args.responseWriter, blocks);
         this.appendSessionMessage(prompt, blocks, previous);
         return;
       }
@@ -906,17 +928,15 @@ export default {
         console.error("Unable to generate chart:", error);
       }
       if (!normalized) {
-        instance.addPromptResponse({
-          blocks: [{
-            blockType: "text",
-            content: previous
-              ? "The requested modification could not be applied because the AI response was invalid. The existing chart was preserved."
-              : "The AI response did not contain usable chart data. Please try again with chart data or a supported chart request."
-          }]
-        });
+        this.writeResponseBlocks(args.responseWriter, [{
+          blockType: "text",
+          content: previous
+            ? "The requested modification could not be applied because the AI response was invalid. The existing chart was preserved."
+            : "The AI response did not contain usable chart data. Please try again with chart data or a supported chart request."
+        }]);
         return;
       }
-      instance.addPromptResponse({ blocks: this.clone(normalized.blocks) });
+      this.writeResponseBlocks(args.responseWriter, normalized.blocks);
       this.latestChartConfig = this.clone(normalized.config);
       this.appendSessionMessage(prompt, normalized.blocks, normalized.config);
     },
@@ -967,7 +987,7 @@ export default {
       this.showHistory = false;
       this.restoredPrompts = history.messages.map((message) => ({
         prompt: message.prompt,
-        blocks: this.clone(message.blocks)
+        response: this.getBlocksText(message.blocks)
       }));
       await this.recreateAssist();
     },

@@ -3,6 +3,7 @@
   "directory": "pivot-table",
   "category": "Grids",
   "ftName": "pivot-table",
+  "type": "update",
   "samples": [{
       "url": "overview",
       "name": "Overview",
@@ -25,6 +26,15 @@
       "category": "Pivot Table",
       "hideOnDevice": false,
       "description": "This sample demonstrates the classic (also known as tabular) layout view option of the pivot table.",
+      "api": {}
+    },
+    {
+      "url": "flat-layout",
+      "name": "Flat Layout",
+      "category": "Pivot Table",
+      "type": "new",
+      "hideOnDevice": false,
+      "description": "This sample demonstrates the flat layout of the pivot table, which renders relational raw data as a grid with sorting, filtering, resizing and reordering options.",
       "api": {}
     },
     {
@@ -125,6 +135,7 @@
       "url": "field-list",
       "name": "Field List",
       "category": "User Interaction",
+      "type": "update",
       "hideOnDevice": false,
       "description": "This demo for Essential<sup>®</sup> JS2 Pivot Table control demonstrate the field list feature of the pivot table",
       "api": {}
@@ -181,6 +192,7 @@
       "url": "toolbar",
       "name": "Toolbar",
       "category": "User Interaction",
+      "type": "update",
       "hideOnDevice": false,
       "api": {},
       "description": "This demo for Essential<sup>®</sup> JS2 Pivot Table control demonstrate the toolbar feature of the pivot table"
@@ -253,6 +265,7 @@
       "url": "value-filtering",
       "name": "Value Filtering",
       "category": "Filtering",
+      "type": "update",
       "hideOnDevice": false,
       "description": "This demo for Essential<sup>®</sup> JS2 Pivot Table control demonstrate the filtering of field headers based on the grand total (value based)",
       "api": {}
@@ -324,8 +337,9 @@
       "url": "exporting",
       "name": "Default Export",
       "category": "Exporting",
+      "type": "update",
       "hideOnDevice": false,
-      "description": "This demo for Essential<sup>®</sup> JS2 Pivot Table control demonstrate client-side exporting of the pivot table to Excel, CSV and PDF formats",
+      "description": "This demo for Essential<sup>®</sup> JS2 Pivot Table control demonstrate client-side exporting of the pivot table to Excel, CSV, PDF and HTML, PNG, JPEG, SVG image formats. Keywords: html export, image export, png export, jpeg export, svg export",
       "api": {}
     },
     {

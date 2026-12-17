@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis'
+        <ejs-chart style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title' :subTitle='subTitle' :primaryXAxis='primaryXAxis'
          :primaryYAxis='primaryYAxis' :chartArea='chartArea' :width='width' :tooltip='tooltip' :legendSettings='legendSettings' :tooltipRender='tooltipRender'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='Column' xName='Year' yName='USA_Total' name='USA Total Medals' :marker='marker' groupName='USA' columnWidth= 0.7 columnSpacing= 0.1 :cornerRadius='cornerRadius' legendShape='Rectangle'> </e-series>
@@ -95,6 +95,9 @@ export default {
     chart: [ColumnSeries, Legend, DataLabel, Category, Tooltip]
   },
   methods: {
+    load: function (args) {
+      loadChartTheme(args);
+    },
     tooltipRender: function (args) {
         let seriesName = args.series.name;
         let groupName = args.series.groupName || '';

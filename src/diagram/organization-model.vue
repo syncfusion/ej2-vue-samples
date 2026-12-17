@@ -2,7 +2,7 @@
 <div class="diagram-organization">
  <div class="col-lg-8 control-section">
     <div class="content-wrapper">
-        <ejs-diagram style='display:block' ref="diagramObj" id="diagram" :width='width' :height='height' :snapSettings='snapSettings' :tool='tool' :layout='layout' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :dataSourceSettings='dataSourceSettings'></ejs-diagram>
+        <ejs-diagram style='display:block' @created='created' ref="diagramObj" id="diagram" :width='width' :height='height' :snapSettings='snapSettings' :tool='tool' :layout='layout' :getNodeDefaults='getNodeDefaults' :getConnectorDefaults='getConnectorDefaults' :dataSourceSettings='dataSourceSettings'></ejs-diagram>
     </div>
 </div>
 <div class="col-lg-4 property-section diagram-organization">
@@ -290,6 +290,11 @@ export default {
         diagramInstance.doLayout();
       }
     };
+  },
+  methods: {
+    created() {
+      this.$refs.diagramObj.ej2Instances.fitToPage();
+    }
   },
   provide: {
     diagram: [DataBinding, HierarchicalTree, LayoutAnimation]

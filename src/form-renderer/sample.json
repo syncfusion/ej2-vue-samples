@@ -3,7 +3,7 @@
     "directory": "form-renderer",
     "ftName" :"form-renderer",
     "category": "Forms",
-    "type": "preview",
+    "type": "update",
     "samples": [
         {
             "url": "default",
@@ -19,10 +19,20 @@
             "url": "custom-components",
             "name": "Custom Components",
             "category": "Form Renderer",
-            "type": "new",
             "description": "This example demonstrates the custom components rendering in the Form Renderer component.",
             "sourceFiles":[
                 { "displayName": "custom-components.vue", "path":"src/form-renderer/custom-components.vue" },
+                { "displayName": "datasource.ts", "path":"src/form-renderer/datasource.ts" }
+            ]
+        },
+        {
+            "url": "multi-page-wizard",
+            "name": "Multi-Page Wizard",
+            "category": "Form Renderer",
+            "type": "new",
+            "description": "This example demonstrates a multi-page wizard form with progress tracking in the Form Renderer component.",
+            "sourceFiles":[
+                { "displayName": "multi-page-wizard.vue", "path":"src/form-renderer/multi-page-wizard.vue" },
                 { "displayName": "datasource.ts", "path":"src/form-renderer/datasource.ts" }
             ]
         }

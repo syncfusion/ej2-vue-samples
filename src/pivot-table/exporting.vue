@@ -2,7 +2,7 @@
 <div>
     <div class="col-lg-8 control-section">
         <div class="content-wrapper">
-            <ejs-pivotview id="pivotview" ref="pivotview" :dataSourceSettings="dataSourceSettings" :gridSettings="gridSettings" :width="width" :height="height" :allowExcelExport="allowExcelExport" :allowPdfExport="allowPdfExport" :showFieldList="showFieldList" :allowConditionalFormatting="allowConditionalFormatting">        
+            <ejs-pivotview id="pivotview" ref="pivotview" :dataSourceSettings="dataSourceSettings" :gridSettings="gridSettings" :width="width" :height="height" :allowExcelExport="allowExcelExport" :allowPdfExport="allowPdfExport" :allowHtmlExport="allowHtmlExport" :allowImageExport="allowImageExport" :showToolbar="showToolbar" :toolbar="toolbar" :exportComplete="exportComplete" :showFieldList="showFieldList" :allowConditionalFormatting="allowConditionalFormatting">        
             </ejs-pivotview>
         </div>
     </div>
@@ -34,15 +34,17 @@
     </div>
     
     <div id="action-description">
-        <p>This sample demonstrates client-side exporting of the pivot table to Excel, CSV and PDF formats.</p>
+        <p>This sample demonstrates client-side exporting of the pivot table to Excel, CSV, PDF, HTML and image (PNG, JPEG, SVG) formats.</p>
     </div>
     <div id="description">
         <p>
-            The pivot table supports client-side exporting and allows data to be exported in Excel, CSV, and PDF formats
+            The pivot table supports client-side exporting and allows data to be exported in Excel, CSV, PDF, HTML, and image (PNG, JPEG, SVG) formats
             using the
             <code>excelExport</code>,
             <code>csvExport</code>, and
-            <code>pdfExport</code> methods.
+            <code>pdfExport</code>,
+            <code>exportToHtml</code> and
+            <code>exportToImage</code> methods.
             To perform an export, the desired document type can be selected from the dropdown list in the property panel,
             followed by clicking the "Export" button.
         </p>
@@ -72,7 +74,7 @@
 </template>
 
 <script lang="ts">
-import { PivotViewComponent, FieldList, IDataSet, ExcelExport, ExcelExportProperties, PdfExportProperties, ConditionalFormatting, PDFExport } from "@syncfusion/ej2-vue-pivotview";
+import { PivotViewComponent, FieldList, IDataSet, ExcelExport, ExcelExportProperties, PdfExportProperties, ConditionalFormatting, PDFExport, Toolbar, HtmlExport, ImageExportType, ExportCompleteEventArgs } from "@syncfusion/ej2-vue-pivotview";
 import {
   DropDownListComponent,
   ChangeEventArgs
@@ -196,12 +198,19 @@ export default {
       gridSettings: { columnWidth: 140 },
       allowExcelExport: true,
       allowPdfExport: true,
+      allowHtmlExport: true,
+      allowImageExport: true,
+      showToolbar: true,
+      toolbar: ["Export", "FieldList"],
       showFieldList: true,
-      modeData: ["Excel", "CSV", "PDF"],
+      modeData: ["Excel", "CSV", "PDF", "HTML", "PNG", "JPEG", "SVG"],
       allowConditionalFormatting: true
     };
   },
   methods: {
+    exportComplete: function(args: ExportCompleteEventArgs) {
+      console.log("Export completed: " + args.type);
+    },
     btnClick: function(args: ChangeEventArgs) {
       let ddlObj = ((this as any).$refs.typeddl).ej2Instances; 
       let pivotObj = ((this as any).$refs.pivotview).ej2Instances;
@@ -230,6 +239,10 @@ export default {
         pivotObj.excelExport(excelExportProperties);
       } else if (ddlObj.value === "CSV") {
         pivotObj.csvExport();
+      } else if (ddlObj.value === "HTML") {
+        pivotObj.exportToHTML();
+      } else if (["PNG", "JPEG", "SVG"].indexOf(ddlObj.value) > -1) {
+        pivotObj.exportToImage(ddlObj.value as ImageExportType);
       } else {
         let pdfExportProperties: PdfExportProperties = {
             header: {
@@ -281,7 +294,7 @@ export default {
     }
   },
   provide: {
-    pivotview: [FieldList, ExcelExport, ConditionalFormatting, PDFExport]
+    pivotview: [FieldList, ExcelExport, ConditionalFormatting, PDFExport, Toolbar, HtmlExport]
   }
 }
 </script>

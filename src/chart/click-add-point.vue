@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align='center'>
-        <ejs-chart ref="chart" style='display:block' :axisRangeCalculated='axisRangeCalculated' :theme='theme' align='center' id='AddPoint' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
+        <ejs-chart :load='load' ref="chart" style='display:block' :axisRangeCalculated='axisRangeCalculated' :theme='theme' align='center' id='AddPoint' :title='title' :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis'
             :chartArea='chartArea' :width='width' :chartMouseClick='chartMouseClick' :tooltip='tooltip'>
             <e-series-collection>
                 <e-series :dataSource='seriesData' type='Line' xName='x' yName='y' width=3 :marker='marker'> </e-series>
@@ -86,6 +86,7 @@ export default {
     chart: [LineSeries, DataLabel, Tooltip, Highlight]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     chartMouseClick: function(args) {
         let isRemoved = false;
         if (args.axisData) {

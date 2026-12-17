@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="col-md-8 control-section sb-property-border">
-            <ejs-chart style='display:block;' ref="chart" :legendSettings='legend' id='chartcontainer'
+            <ejs-chart :load='load' style='display:block;' ref="chart" :legendSettings='legend' id='chartcontainer'
                 :primaryXAxis='primaryXAxis' :tooltip='tooltip' :primaryYAxis='primaryYAxis' :title='title'
                 :theme='theme'>
                 <e-series-collection>
@@ -161,6 +161,7 @@ export default {
         chart: [LineSeries, ScatterSeries, SplineSeries, Tooltip, Legend, Highlight]
     },
     methods: {
+        load: function (args) { loadChartTheme(args); },
         check: function (e) {
             let value = e.target.checked;
             if (this.axis.index === 0) {

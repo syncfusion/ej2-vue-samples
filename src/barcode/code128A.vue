@@ -20,7 +20,7 @@
           class="allowedText"
           style=" margin-left: 14px;margin-right: 17px;margin-top: 14px;width: auto;height: auto;"
         >
-          <span style="font-weight: 600;"> Allowed Input characters :</span> support 0-9 A-Z and special character.
+          <span style="font-weight: 600;">Allowed Input Characters:</span> supports 0-9 A-Z and special characters.
         </div>
       </div>
     </div>
@@ -245,7 +245,7 @@ padding-left: 18px;">
     </div>
     <div id="description">
       <p>
-        This sample shows how to create the Code 128A barcode type with alphanumeric characters. The `type` property can be used to set the barcode type as ` Code128A`.
+        This sample shows how to create the Code 128A barcode type with alphanumeric characters. The <code>type</code> property can be used to set the barcode type as <code>Code128A</code>.
      
       </p>
 

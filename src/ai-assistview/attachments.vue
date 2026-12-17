@@ -1,12 +1,12 @@
 <template>
     <div class="col-lg-12 control-section">
         <div class="attachment-aiassistview">
-            <ejs-aiassistview id="aiAssistView" ref="aiassist" :promptSuggestions="suggestion" :enableStreaming="true" :promptRequest="onPromptRequest" :toolbarSettings="assistToolbars" bannerTemplate="bannerTemplate" :enableAttachments="true" :attachmentSettings="attachmentSettings">
+            <ejs-aiassistview id="aiAssistView" ref="aiassist" conversationStorage="Memory" :promptSuggestions="suggestion" :promptRequest="onPromptRequest" bannerTemplate="bannerTemplate" :enableAttachments="true" :attachmentSettings="attachmentSettings" :showConversationHistory="true">
                 <template v-slot:bannerTemplate="{data}">
                     <div class="banner-content">
                         <div class="e-icons e-assistview-icon"></div>
                         <h3>AI Assistance</h3>
-                        <i>Type your message or attach files to get started.</i>
+                        <p>Type your message or attach files to get started.</p>
                     </div>
                 </template>
             </ejs-aiassistview>
@@ -16,7 +16,7 @@
         <p>This sample demonstrates how users can attach files while interacting with the AI AssistView. The control enables file uploads to enhance the context of conversations and responses.</p>
     </div>
     <div id="description">
-        <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#enableattachments">enableAttachments</a> property is set to <code>true</code> to enable file attachments. By, using the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#attachmentsettings">attachmentSettings</a> configure the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/attachmentSettings/#saveurl">saveUrl</a> and <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/attachmentSettings/#removeurl">removeUrl</a> to allow file uploads for the attached files. Additionally, the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#bannertemplate">bannerTemplate</a> customizes the banner message, and <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#toolbarsettings">toolbarSettings</a> includes a right-aligned <code>Refresh</code> button. The <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#promptsuggestions">promptSuggestions</a> feature offers suggested prompts, while <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#promptrequest">promptRequest</a> handles user queries.</p>
+        <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#enableattachments">enableAttachments</a> property is set to <code>true</code> to enable file attachments. By, using the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#attachmentsettings">attachmentSettings</a> configure the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/attachmentSettings/#saveurl">saveUrl</a> and <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/attachmentSettings/#removeurl">removeUrl</a> to allow file uploads for the attached files. Additionally, the <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#bannertemplate">bannerTemplate</a> customizes the banner message. The <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#promptsuggestions">promptSuggestions</a> feature offers suggested prompts, while <a target="_blank" href="https://ej2.syncfusion.com/vue/documentation/api/ai-assistview/#promptrequest">promptRequest</a> handles user queries.</p>
     </div>
 </template>
 <script>
@@ -33,10 +33,6 @@ export default {
             items: [{ text: 'Profile' }, { text: 'Settings' }, { separator: true }, { text: 'Log out' }],
             suggestion: data['defaultSuggestions'],
             prompts: data['defaultPromptResponseData'],
-            assistToolbars: {
-                items: [ { iconCss: 'e-icons e-refresh', align: 'Right' } ],
-                itemClicked:  (args) => { this.toolbarItemClicked(args); }
-            },
             attachmentSettings: {
                 saveUrl: "https://services.syncfusion.com/vue/production/api/FileUploader/Save",
                 removeUrl: "https://services.syncfusion.com/vue/production/api/FileUploader/Remove"
@@ -58,13 +54,6 @@ export default {
                     defaultAiassist.promptSuggestions = this.suggestion;
                 }
             }, 2000);
-        },
-        toolbarItemClicked: function (args) {
-            let defaultAiassist = this.$refs.aiassist.ej2Instances;
-            if (args.item.iconCss === 'e-icons e-refresh') {
-                defaultAiassist.prompts = [];
-                defaultAiassist.promptSuggestions = this.suggestion;
-            }
         }
     }
 };
@@ -72,21 +61,13 @@ export default {
 
 <style>
     .attachment-aiassistview {
-        height: 600px;
-        width: 60vw;
+        height: 620px;
+        width: 70vw;
         margin: 0 auto;
     }
 
     .attachment-aiassistview .banner-content .e-assistview-icon:before {
         font-size: 35px;
-    }
-
-    .attachment-aiassistview .banner-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        height: 330px;
-        text-align: center;
     }
 
     @media only screen and (max-width: 750px) {

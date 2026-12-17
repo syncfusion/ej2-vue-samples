@@ -111,10 +111,6 @@
         ]
     },
     {
-        "blockType": "text",
-        "content": "**Weekly Weather Overview**<p>The chart below shows temperature variations across the week. The column series represents daily temperature highs, while the spline series reflects a smoother trend of average temperatures.</p>"
-    },
-    {
         "blockType": "tool",
         "toolName": "weather-chart",
         "props": {

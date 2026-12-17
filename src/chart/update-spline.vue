@@ -121,6 +121,7 @@ let splineData = [
     },
     methods: {
         load: function (args) {
+            loadChartTheme(args);
             this.clearInterval();
             this.intervalId = setInterval(() => {
                 if (document.getElementById('spline')) {

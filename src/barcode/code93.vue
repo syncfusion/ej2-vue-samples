@@ -20,7 +20,7 @@
           class="allowedText"
           style=" margin-left: 14px;margin-right: 17px;margin-top: 14px;width: auto;height: auto;"
         >
-          <span style="font-weight: 600;">Allowed input characters:</span> This barcode supports digits 0-9, hyphens (-), and apostrophes (').
+          <span style="font-weight: 600;">Allowed Input Characters:</span> This barcode supports 0-9, commas, hyphens, and apostrophes.
         </div>
       </div>
     </div>
@@ -245,7 +245,7 @@ padding-left: 18px;">
     </div>
     <div id="description">
       <p>
-        This sample shows how to create the Code 93 barcode with two check characters. The `type` property can be used to set the barcode type as `Code93`. By default, `enableCheckSum` is set as true, but the checksum can be disabled by assigning false to it.
+        This sample shows how to create the Code 93 barcode with two check characters. The <code>type</code> property can be used to set the barcode type as <code>Code93</code>. By default, <code>enableCheckSum</code> is set as <strong>true</strong>, but the checksum can be disabled by assigning <strong>false</strong> to it.
       
       </p>
  <br>

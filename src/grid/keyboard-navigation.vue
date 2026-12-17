@@ -1,20 +1,37 @@
 <style scoped>
-.keydescription{
-    padding-left: 20px;
+#description > ul > li > ul > li {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
 }
-.keys{
+
+.keys {
     display: inline-block;
-    width: 230px;
+    width: 100%;
+    max-width: 230px;
+}
+
+.keydescription {
+    min-width: 0;
+    padding-left: 0.6em;
+    text-indent: -0.6em;
+}
+
+@media (max-width: 600px) {
+    #description > ul > li > ul > li {
+        grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    }
 }
 </style>
 <template>
 <div class="col-lg-12 control-section">
     <div id="action-description">
-        <p>Keyboard shortcuts can be used to interact with DataGrid functionality. In the example below, various key combinations can be used to interact with the grid.</p>
+        <p>Keyboard shortcuts can be used to interact with Data Grid functionality. In the example below, various key combinations can be used to interact with the grid.</p>
     </div>
     <div>
         <ejs-grid :dataSource="data" :allowPaging='true' :pageSettings='pageSettings' :editSettings='editSettings' :toolbar='toolbar'
-        :allowSorting='true' :allowGrouping='true' :allowFiltering='true' :filterSettings='filterOptions' :selectionSettings='selectOptions'>
+        :allowSorting='true' :allowGrouping='true' :allowFiltering='true' :allowResizing='true' :filterSettings='filterOptions' :selectionSettings='selectOptions'>
             <e-columns>
             <e-column field='OrderID' headerText='Order ID' width='120' textAlign='Right' :isPrimaryKey='true' :validationRules='orderidrules'></e-column>
             <e-column field='CustomerID' headerText='Customer ID' width='120' :validationRules='customeridrules'></e-column>
@@ -30,8 +47,8 @@
             <ul>
               <li><span class="keys"><kbd>Home</kbd></span><span class="keydescription">- Moves the focus to the first cell of the focused row.</span></li>
               <li><span class="keys"><kbd>End</kbd></span><span class="keydescription">- Moves the focus to the last cell of the focused row.</span></li>
-              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>Home</kbd></span><span class="keydescription">- Moves the focus to the first Cell of the first row in our DataGrid component.</span> </li>
-              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>End</kbd></span><span class="keydescription">- Moves the focus to the last Cell of the last row in our DataGrid component.</span> </li>
+              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>Home</kbd></span><span class="keydescription">- Moves the focus to the first Cell of the first row in our Data Grid component.</span> </li>
+              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>End</kbd></span><span class="keydescription">- Moves the focus to the last Cell of the last row in our Data Grid component.</span> </li>
               <li><span class="keys"><kbd>Down arrow</kbd></span><span class="keydescription">- Moves the cell focus downward from the focused cell.</span></li>
               <li><span class="keys"><kbd>Up arrow</kbd></span><span class="keydescription">- Moves the cell focus upward from the focused cell.</span> </li>
               <li><span class="keys"><kbd>Right arrow</kbd>/<kbd>Tab</kbd></span><span class="keydescription">- Moves the cell focus right side from the focused cell.</span></li>
@@ -57,6 +74,15 @@
         </ul>
         <hr />
         <ul>
+            <li><b> COLUMN RESIZING</b>
+                <ul>
+                    <li><span class="keys"><kbd>Alt</kbd>+<kbd>Left arrow</kbd></span><span class="keydescription">- Resizes the focused column to a smaller width.</span></li>
+                    <li><span class="keys"><kbd>Alt</kbd>+<kbd>Right arrow</kbd></span><span class="keydescription">- Resizes the focused column to a larger width.</span></li>
+                </ul>
+            </li>
+        </ul>
+        <hr />
+        <ul>
           <li><b>SELECTION</b>
             <ul>
               <li><span class="keys"><kbd>Shift</kbd>+<kbd>Down arrow</kbd></span><span class="keydescription">- Extends the row/cell selection downwards from the selected row/cell.</span></li>
@@ -78,12 +104,12 @@
           <li><b>EDITING</b>
             <ul>
               <li><span class="keys"><kbd>F2</kbd></span><span class="keydescription">- Starts editing of selected row if Mode is Normal/Dialog or Starts editing of selected cell if Mode is Batch.</span></li>
-              <li><span class="keys"><kbd>Enter</kbd></span><span class="keydescription"></span>- Saves the current form it the Mode is Normal or Dialog / Saves the current cell and starts editing the next row cell if Mode is Batch.</li>
-              <li><span class="keys"><kbd>Del</kbd></span><span class="keydescription"></span>- Deletes the current selected record.</li>
-              <li><span class="keys"><kbd>Insert</kbd></span><span class="keydescription"></span>- Creates a new add form depending on the NewRowPosition.</li>
-              <li><span class="keys"><kbd>Tab</kbd></span><span class="keydescription"></span>- Navigates to the next editable cell if the Mode is Normal or Dialog / Saves the current cell and starts editing the next cell is Mode is Batch.</li>
-              <li><span class="keys"><kbd>Shift</kbd>+<kbd>Tab</kbd></span><span class="keydescription"></span>- Navigates to the previous editable cell if the Mode is Normal or Dialog / Saves the current cell and starts editing the previous cell is Mode is Batch</li>
-              <li><span class="keys"><kbd>Shift</kbd>+<kbd>Enter</kbd></span><span class="keydescription"></span>- Saves the current cell and starts editing the previous row cell if Mode is Batch.</li>
+              <li><span class="keys"><kbd>Enter</kbd></span><span class="keydescription">- Saves the current form it the Mode is Normal or Dialog / Saves the current cell and starts editing the next row cell if Mode is Batch.</span></li>
+              <li><span class="keys"><kbd>Del</kbd></span><span class="keydescription">- Deletes the current selected record.</span></li>
+              <li><span class="keys"><kbd>Insert</kbd></span><span class="keydescription">- Creates a new add form depending on the NewRowPosition.</span></li>
+              <li><span class="keys"><kbd>Tab</kbd></span><span class="keydescription">- Navigates to the next editable cell if the Mode is Normal or Dialog / Saves the current cell and starts editing the next cell is Mode is Batch.</span></li>
+              <li><span class="keys"><kbd>Shift</kbd>+<kbd>Tab</kbd></span><span class="keydescription">- Navigates to the previous editable cell if the Mode is Normal or Dialog / Saves the current cell and starts editing the previous cell is Mode is Batch</span></li>
+              <li><span class="keys"><kbd>Shift</kbd>+<kbd>Enter</kbd></span><span class="keydescription">- Saves the current cell and starts editing the previous row cell if Mode is Batch.</span></li>
             </ul>
           </li>
         </ul>
@@ -109,10 +135,10 @@
         <ul>
           <li><b>GROUPING</b>
             <ul>
-              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>Down arrow</kbd></span><span class="keydescription"></span>- Expands all the Visible Group.</li>
-              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>Up arrow</kbd></span><span class="keydescription"></span>- Collapses all the visible groups.</li>
-              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span><span class="keydescription"></span>- Performs grouping when focused on a header element.</li>
-              <li><span class="keys"><kbd>Enter</kbd></span><span class="keydescription"></span>- If the current cell is an expand/collapse cell then expands/collapses the current group/detailrow/childgrid.</li>
+              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>Down arrow</kbd></span><span class="keydescription">- Expands all the Visible Group.</span></li>
+              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>Up arrow</kbd></span><span class="keydescription">- Collapses all the visible groups.</span></li>
+              <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span><span class="keydescription">- Performs grouping when focused on a header element.</span></li>
+              <li><span class="keys"><kbd>Enter</kbd></span><span class="keydescription">- If the current cell is an expand/collapse cell then expands/collapses the current group/detailrow/childgrid.</span></li>
             </ul>
           </li>
         </ul>

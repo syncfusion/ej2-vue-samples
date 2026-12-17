@@ -1,7 +1,7 @@
 <template>
   <div class="control-section">
     <div align ='center'>
-        <ejs-chart  ref="chart" style='display:block;' :width='width' :chartArea='chartArea'  align='center' :primaryYAxis='primaryYAxis' :primaryXAxis='primaryXAxis' :title='title' :theme='theme'
+        <ejs-chart :load='load'  ref="chart" style='display:block;' :width='width' :chartArea='chartArea'  align='center' :primaryYAxis='primaryYAxis' :primaryXAxis='primaryXAxis' :title='title' :theme='theme'
         :legendSettings='legendSettings'>
             <e-series-collection>
                 <e-series :marker='marker' :dataSource='series' type='Area' xName='x' yName='y' :fill='fill'  :border='border' > </e-series>
@@ -284,6 +284,9 @@ export default {
         },
         legendSettings: { visible: false }
     };
+  },
+  methods: {
+    load: function (args) { loadChartTheme(args); }
   },
   provide: {
     chart: [AreaSeries, DateTime, Legend]

@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="col-lg-9 control-section sb-property-border">
-      <ejs-chart ref="chart" style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
+      <ejs-chart ref="chart" style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :tooltip='tooltip' :legendSettings='legendSettings'
         :pointRender='pointRender' :chartArea='chartArea'>
         <e-series-collection>
@@ -160,6 +160,7 @@ export default {
     chart: [ColumnSeries, Category, Legend, DataLabel]
   },
   methods: {
+    load: function (args) { loadChartTheme(args); },
     print: function (args) {
       this.$refs.chart.print();
     },

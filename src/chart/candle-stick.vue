@@ -1,7 +1,7 @@
 <template>
     <div class="control-section">
         <div align='center'>
-            <ejs-chart ref='chart' :chartArea='chartArea' id='chartCandle' :width='width' align='center' :title='title'
+            <ejs-chart :load='load' ref='chart' :chartArea='chartArea' id='chartCandle' :width='width' align='center' :title='title'
                 style="display:block;" :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :tooltip='tooltip'
                 :axes='axes' :rows='rows'  :legendSettings='legendSettings' :theme='theme' :axisLabelRender='axisLabelRender'>
                 <e-series-collection>
@@ -112,6 +112,7 @@ export default {
         chart: [CandleSeries, StripLine, Category, Tooltip, DateTime, Zoom, ColumnSeries, Logarithmic, Crosshair]
     },
     methods: {
+        load: function (args) { loadChartTheme(args); },
         axisLabelRender: function (args) {
             args.text = args.text.replace('0000000M', 'M')
     }

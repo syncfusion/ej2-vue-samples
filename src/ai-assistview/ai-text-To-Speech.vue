@@ -6,11 +6,10 @@
           id="aiAssistView"
           ref="aiAssist"
           :prompts="prompts"
+          conversationStorage="Memory"
           @promptRequest="onPromptRequest"
-          :toolbarSettings="toolbarSettings"
           :responseToolbarSettings="responseToolbarSettings"
-          :stop-responding-click="stopRespondingClick"
-        >
+          :stop-responding-click="stopRespondingClick" :showConversationHistory="true">
         </ejs-aiassistview>
       </div>
     </div>
@@ -32,9 +31,6 @@
         </li>
         <li>
           The <code>SpeechSynthesisUtterance</code> interface is used to manage speech playback, including toggling between play and stop states.
-        </li>
-        <li>
-          The <code>toolbarSettings</code> adds a right-aligned <code>Refresh</code> button to clear previous prompts.
         </li>
         <li>
           Responses are streamed dynamically using the <code>addPromptResponse</code> method, and the <code>scrollToBottom</code> method ensures the latest response is always visible.
@@ -66,28 +62,15 @@ export default {
       prompts: [
         {
           prompt: 'What is AI?',
-          response: '<div>AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making.</div>',
+          response: 'AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making.',
         },
       ],
-      toolbarSettings: {
-        items: [
-          {
-            iconCss: 'e-icons e-refresh',
-            align: 'Right',
-            tooltip: 'Clear Prompts',
-          },
-        ],
-        itemClicked: () => {
-          this.$refs.aiAssist.ej2Instances.prompts = [];
-          this.stopStreaming = true;
-        },
-      },
       responseToolbarSettings: {
         items: [
-          { type: 'Button', iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
-          { type: 'Button', iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
-          { type: 'Button', iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
-          { type: 'Button', iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
+          { iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
+          { iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
+          { iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
+          { iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
         ],
       },
     };
@@ -139,8 +122,8 @@ export default {
 
 <style>
 .integration-texttospeech-section {
-  height: 450px;
-  width: 450px;
+  height: 620px;
+  width: 70vw;
   margin: 0 auto;
 }
 @media only screen and (max-width: 750px) {

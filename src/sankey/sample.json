@@ -3,6 +3,7 @@
   "directory": "sankey",
   "category": "Data Visualization",
   "ftName": "sankey",
+  "type": "new",
   "samples": [
     {
       "url": "default",

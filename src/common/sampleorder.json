@@ -20,12 +20,17 @@
     "Arc Gauge",
     "Circular Gauge",
     "Diagram",
+    "Workflow Designer",
     "HeatMap Chart",
     "Linear Gauge",
     "Maps",
     "Range Selector",
     "Smith Chart",
     "Barcode",
+    "QR Code",
+    "Data Matrix",
+    "DotCode",
+    "Aztec",
     "Sparkline Charts",
     "TreeMap",
     "Bullet Chart",
@@ -103,7 +108,8 @@
     "InPlaceEditor",
     "Rating",
     "OTP Input",
-    "Speech To Text"
+    "Speech To Text",
+    "Emoji Picker"
   ],
   "Layout": [
     "Avatar",

@@ -44,8 +44,20 @@
             </ejs-grid>
     </div>
     </div>
-     <div id="description" style="padding-top: 32px">
-     <p>
+</div>
+<div class="col-lg-3 property-section">
+    <table id="property" title="Properties" style="width: 100%">
+        <tr>
+            <div class="checkbox-control" style="padding-left: 0px">
+                <div class="row" style="padding-left: 5px">
+                    <ejs-checkbox label='Enable horizontal row mode' labelPosition='Before' :change="onChange"></ejs-checkbox>
+                </div>
+            </div>
+        </tr>
+    </table>
+</div>
+<div id="description" style="padding-top: 32px">
+    <p>
         The <code><a target="_blank" class="code"
             href="https://ej2.syncfusion.com/vue/documentation/api/grid/#enableadaptiveui">
             enableAdaptiveUI</a></code> property is used to render the grid filter, sort, edit, pager and toolbars like column chooser, pdf export, excel export, etc... dialogs adaptively and
@@ -73,19 +85,6 @@
         <a target="_blank" href="https://www.syncfusion.com/vue-components/vue-data-grid">
             Vue Data Grid component</a> page.
     </p>
-      
-    </div>
-</div>
-<div class="col-lg-3 property-section">
-    <table id="property" title="Properties" style="width: 100%">
-        <tr>
-            <div class="checkbox-control" style="padding-left: 0px">
-                <div class="row" style="padding-left: 5px">
-                    <ejs-checkbox label='Enable horizontal row mode' labelPosition='Before' :change="onChange"></ejs-checkbox>
-                 </div>
-            </div>
-        </tr>
-    </table>
 </div>
 </div>
 </template>

@@ -104,7 +104,7 @@
 </div>
 </template>
 <script>
-import { InPlaceEditorComponent, TimePicker, DateRangePicker } from "@syncfusion/ej2-vue-inplace-editor";
+import { InPlaceEditorComponent, DatePicker, DateTimePicker, TimePicker, DateRangePicker } from "@syncfusion/ej2-vue-inplace-editor";
 import { DropDownListComponent } from "@syncfusion/ej2-vue-dropdowns";
 
 export default {
@@ -173,7 +173,7 @@ export default {
         }
   },
   provide:{
-        "inplaceeditor":[TimePicker, DateRangePicker]
+        "inplaceeditor":[DatePicker, DateTimePicker, TimePicker, DateRangePicker]
   }
 }
 </script>

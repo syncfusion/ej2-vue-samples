@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="col-md-10 control-section sb-property-border">
-      <ejs-chart ref="chart" style='display:block' :theme='theme' align='center' id='chartcontainer' :title='title'
+      <ejs-chart ref="chart" style='display:block' :theme='theme' :load='load' align='center' id='chartcontainer' :title='title'
         :primaryXAxis='primaryXAxis' :primaryYAxis='primaryYAxis' :chartArea='chartArea'>
         <e-series-collection>
           <e-series :dataSource='GDP_2015' :type='seriesType' xName='Country' yName='GDPGrowthRate' name='2015' width=2
@@ -142,6 +142,9 @@ export default {
     });
   },
   methods: {
+    load: function (args) {
+      loadChartTheme(args);
+    },
     indexed: function (args) {
       let element = document.getElementById("box");
       let primaryXAxis = extend({}, this.primaryXAxis);

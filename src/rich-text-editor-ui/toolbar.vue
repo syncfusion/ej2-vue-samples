@@ -6,6 +6,7 @@
                     <div class="default-section">
                         <ejs-richtexteditor-ui
                             ref="editor"
+                            :extensions="extensions"
                             height="350px"
                             :value="value"
                             :toolbarSettings="toolbarSettings">
@@ -113,7 +114,7 @@
 </template>
 
 <script>
-import { RichTextEditorUIComponent } from '@syncfusion/ej2-vue-richtexteditor-ui';
+import { RichTextEditorUIComponent, basicExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, clearFormatExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, checklistExtension } from '@syncfusion/ej2-vue-richtexteditor-ui';
 import { DropDownListComponent } from '@syncfusion/ej2-vue-dropdowns';
 import { CheckBoxComponent } from '@syncfusion/ej2-vue-buttons';
 
@@ -128,6 +129,7 @@ export default {
 
     data() {
         return {
+            extensions: [basicExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, clearFormatExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension,checklistExtension],
             value: TOOLBAR_CONTENT,
 
             fields: {
@@ -136,7 +138,7 @@ export default {
             },
 
             toolbarSettings: {
-                items: ['Undo','Redo','|','Bold','Italic','Underline','Strikethrough','|','FontColor','BackgroundColor','|','Formats','Alignment','|','Table','Image','Link','|','FontName','FontSize','|','NumberFormatList','BulletFormatList','|','Subscript','Superscript','|','ClearFormat'
+                items: ['Undo','Redo','|','Bold','Italic','Underline','Strikethrough','|','FontColor','BackgroundColor','|','Formats','Alignment','|','Table','Image','Link','|','FontName','FontSize','|','NumberFormatList','BulletFormatList','Checklist','|','Subscript','Superscript','|','ClearFormat'
                 ],
                 type: 'Expanded',
                 position: 'Top',

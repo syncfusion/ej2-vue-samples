@@ -1,0 +1,81 @@
+{
+    "name": "Emoji Picker",
+    "directory": "emoji-picker",
+    "category": "Inputs",
+    "ftName": "emoji-picker",
+    "type": "preview",
+    "samples": [
+        {
+            "url": "overview",
+            "name": "Overview",
+            "category": "Emoji Picker",
+            "api": {
+                "EmojiPicker": [
+                    "select",
+                    "enableSearch",
+                    "showRecent"
+                ]
+            },
+            "description": "Explore the Syncfusion Vue Emoji Picker with built-in categories, search, recent emoji, and selected emoji details.",
+            "sourceFiles": [
+                {
+                    "displayName": "overview.vue",
+                    "path": "src/emoji-picker/overview.vue"
+                }
+            ]
+        },
+        {
+            "url": "chat-ui",
+            "name": "Chat UI",
+            "category": "Emoji Picker",
+            "api": {
+                "EmojiPicker": [
+                    "items",
+                    "enableSearch",
+                    "showRecent",
+                    "popupWidth",
+                    "select"
+                ]
+            },
+            "description": "Integrate the Emoji Picker with Chat UI to insert emojis into the message composer and add reactions to individual messages.",
+            "sourceFiles": [
+                {
+                    "displayName": "chat-ui.vue",
+                    "path": "src/emoji-picker/chat-ui.vue"
+                }
+            ]
+        },
+        {
+            "url": "api",
+            "name": "API",
+            "category": "Emoji Picker",
+            "api": {
+                "EmojiPicker": [
+                    "enableSearch",
+                    "showRecent",
+                    "disabled",
+                    "enableRtl",
+                    "enablePersistence",
+                    "items",
+                    "iconCss",
+                    "cssClass",
+                    "popupWidth",
+                    "popupHeight",
+                    "locale",
+                    "show",
+                    "hide",
+                    "toggle",
+                    "focusIn",
+                    "destroy"
+                ]
+            },
+            "description": "Explore Emoji Picker properties, methods, events, custom item sets, and German and Arabic localization in a live API playground.",
+            "sourceFiles": [
+                {
+                    "displayName": "api.vue",
+                    "path": "src/emoji-picker/api.vue"
+                }
+            ]
+        }
+    ]
+}
